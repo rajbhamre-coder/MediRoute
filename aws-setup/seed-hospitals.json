@@ -3,109 +3,206 @@
     {
       "PutRequest": {
         "Item": {
-          "hospitalId": { "S": "H-101" },
-          "name": { "S": "Virginia Central Heart & Trauma Hospital" },
-          "lat": { "N": "38.8816" },
-          "lon": { "N": "-77.1105" },
-          "phone": { "S": "+1-703-555-0101" },
-          "capabilities": { "SS": ["cath_lab", "trauma", "ot", "er"] },
+          "hospitalId": { "S": "H01" },
+          "name": { "S": "Sanjeevani Multispeciality Hospital" },
+          "lat": { "N": "18.5308" },
+          "lon": { "N": "73.8475" },
+          "phone": { "S": "+91 20 5550 0101" },
+          "capabilities": { "SS": ["cath_lab", "trauma", "ot", "er", "ct_scan", "mri", "blood_bank"] },
           "doctors": {
             "M": {
               "cardiologist": { "BOOL": true },
-              "surgeon": { "BOOL": true },
-              "physician": { "BOOL": true }
+              "surgeon": { "BOOL": false },
+              "physician": { "BOOL": true },
+              "neurologist": { "BOOL": true },
+              "emergency": { "BOOL": true }
             }
           },
           "beds": {
             "M": {
               "icu": { "N": "4" },
-              "trauma": { "N": "2" },
-              "general": { "N": "12" }
+              "cardiac_icu": { "N": "2" },
+              "trauma": { "N": "3" },
+              "general": { "N": "35" }
             }
           },
-          "lastUpdated": { "S": "2026-11-29T10:00:00Z" }
+          "lastUpdated": { "S": "2026-11-29T09:58:00Z" }
         }
       }
     },
     {
       "PutRequest": {
         "Item": {
-          "hospitalId": { "S": "H-102" },
-          "name": "Arlington Surgical & Emergency Center",
-          "name": { "S": "Arlington Surgical & Emergency Center" },
-          "lat": { "N": "38.8951" },
-          "lon": { "N": "-77.0754" },
-          "phone": { "S": "+1-703-555-0102" },
-          "capabilities": { "SS": ["trauma", "er"] },
-          "doctors": {
-            "M": {
-              "cardiologist": { "BOOL": false },
-              "surgeon": { "BOOL": true },
-              "physician": { "BOOL": true }
-            }
-          },
-          "beds": {
-            "M": {
-              "icu": { "N": "0" },
-              "trauma": { "N": "5" },
-              "general": { "N": "10" }
-            }
-          },
-          "lastUpdated": { "S": "2026-11-29T09:45:00Z" }
-        }
-      }
-    },
-    {
-      "PutRequest": {
-        "Item": {
-          "hospitalId": { "S": "H-103" },
-          "name": { "S": "Potomac Multispeciality Hospital" },
-          "lat": { "N": "38.8402" },
-          "lon": { "N": "-77.0512" },
-          "phone": { "S": "+1-703-555-0103" },
-          "capabilities": { "SS": ["cath_lab", "trauma", "er"] },
+          "hospitalId": { "S": "H02" },
+          "name": { "S": "Heartline Cardiac Centre" },
+          "lat": { "N": "18.5158" },
+          "lon": { "N": "73.8412" },
+          "phone": { "S": "+91 20 5550 0102" },
+          "capabilities": { "SS": ["cath_lab", "er", "ct_scan", "blood_bank", "ot"] },
           "doctors": {
             "M": {
               "cardiologist": { "BOOL": true },
               "surgeon": { "BOOL": false },
-              "physician": { "BOOL": true }
+              "physician": { "BOOL": true },
+              "emergency": { "BOOL": true }
             }
           },
           "beds": {
             "M": {
               "icu": { "N": "2" },
-              "trauma": { "N": "1" },
-              "general": { "N": "6" }
+              "cardiac_icu": { "N": "5" },
+              "trauma": { "N": "0" },
+              "general": { "N": "14" }
             }
           },
-          "lastUpdated": { "S": "2026-11-29T10:15:00Z" }
+          "lastUpdated": { "S": "2026-11-29T09:57:00Z" }
         }
       }
     },
     {
       "PutRequest": {
         "Item": {
-          "hospitalId": { "S": "H-104" },
-          "name": { "S": "Metro Urgent Care & Clinic" },
-          "lat": { "N": "38.8901" },
-          "lon": { "N": "-77.1350" },
-          "phone": { "S": "+1-703-555-0104" },
-          "capabilities": { "SS": ["er"] },
+          "hospitalId": { "S": "H03" },
+          "name": { "S": "Lifebridge Trauma Centre" },
+          "lat": { "N": "18.5530" },
+          "lon": { "N": "73.8870" },
+          "phone": { "S": "+91 20 5550 0103" },
+          "capabilities": { "SS": ["trauma", "er", "ct_scan", "blood_bank", "ot"] },
           "doctors": {
             "M": {
               "cardiologist": { "BOOL": false },
-              "surgeon": { "BOOL": false },
-              "physician": { "BOOL": true }
+              "surgeon": { "BOOL": true },
+              "physician": { "BOOL": false },
+              "emergency": { "BOOL": true }
             }
           },
           "beds": {
             "M": {
-              "icu": { "N": "0" },
-              "trauma": { "N": "0" },
-              "general": { "N": "4" }
+              "icu": { "N": "3" },
+              "cardiac_icu": { "N": "0" },
+              "trauma": { "N": "6" },
+              "general": { "N": "10" }
             }
           },
-          "lastUpdated": { "S": "2026-11-29T08:30:00Z" }
+          "lastUpdated": { "S": "2026-11-29T09:59:00Z" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "hospitalId": { "S": "H05" },
+          "name": { "S": "Apex Neuro & Multispeciality Hospital" },
+          "lat": { "N": "18.5590" },
+          "lon": { "N": "73.8077" },
+          "phone": { "S": "+91 20 5550 0105" },
+          "capabilities": { "SS": ["trauma", "er", "ct_scan", "mri", "blood_bank", "ot"] },
+          "doctors": {
+            "M": {
+              "cardiologist": { "BOOL": false },
+              "surgeon": { "BOOL": false },
+              "neurologist": { "BOOL": true },
+              "physician": { "BOOL": false },
+              "emergency": { "BOOL": true }
+            }
+          },
+          "beds": {
+            "M": {
+              "icu": { "N": "5" },
+              "cardiac_icu": { "N": "0" },
+              "trauma": { "N": "2" },
+              "general": { "N": "18" }
+            }
+          },
+          "lastUpdated": { "S": "2026-11-29T09:58:00Z" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "hospitalId": { "S": "H06" },
+          "name": { "S": "Riverside Cardiac Institute" },
+          "lat": { "N": "18.5136" },
+          "lon": { "N": "73.8800" },
+          "phone": { "S": "+91 20 5550 0106" },
+          "capabilities": { "SS": ["er", "ct_scan", "blood_bank", "ot"] },
+          "doctors": {
+            "M": {
+              "cardiologist": { "BOOL": true },
+              "surgeon": { "BOOL": false },
+              "physician": { "BOOL": false },
+              "emergency": { "BOOL": true }
+            }
+          },
+          "beds": {
+            "M": {
+              "icu": { "N": "1" },
+              "cardiac_icu": { "N": "0" },
+              "trauma": { "N": "0" },
+              "general": { "N": "9" }
+            }
+          },
+          "lastUpdated": { "S": "2026-11-29T09:56:00Z" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "hospitalId": { "S": "H07" },
+          "name": { "S": "Metro Trauma & Ortho Centre" },
+          "lat": { "N": "18.5089" },
+          "lon": { "N": "73.9260" },
+          "phone": { "S": "+91 20 5550 0107" },
+          "capabilities": { "SS": ["trauma", "er", "ct_scan", "blood_bank", "ot"] },
+          "doctors": {
+            "M": {
+              "cardiologist": { "BOOL": false },
+              "surgeon": { "BOOL": true },
+              "physician": { "BOOL": false },
+              "emergency": { "BOOL": true }
+            }
+          },
+          "beds": {
+            "M": {
+              "icu": { "N": "2" },
+              "cardiac_icu": { "N": "0" },
+              "trauma": { "N": "7" },
+              "general": { "N": "12" }
+            }
+          },
+          "lastUpdated": { "S": "2026-11-29T09:59:00Z" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "hospitalId": { "S": "H09" },
+          "name": { "S": "Careway Multispeciality Hospital" },
+          "lat": { "N": "18.5590" },
+          "lon": { "N": "73.7868" },
+          "phone": { "S": "+91 20 5550 0109" },
+          "capabilities": { "SS": ["cath_lab", "trauma", "er", "ct_scan", "mri", "blood_bank", "ot"] },
+          "doctors": {
+            "M": {
+              "cardiologist": { "BOOL": true },
+              "surgeon": { "BOOL": true },
+              "physician": { "BOOL": true },
+              "neurologist": { "BOOL": false },
+              "emergency": { "BOOL": true }
+            }
+          },
+          "beds": {
+            "M": {
+              "icu": { "N": "6" },
+              "cardiac_icu": { "N": "3" },
+              "trauma": { "N": "4" },
+              "general": { "N": "48" }
+            }
+          },
+          "lastUpdated": { "S": "2026-11-29T09:57:00Z" }
         }
       }
     }

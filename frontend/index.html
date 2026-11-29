@@ -255,8 +255,9 @@
             <label for="instant-condition">Condition</label>
             <select id="instant-condition" name="condition">
               <option value="heart">Heart attack / Cardiac</option>
-              <option value="trauma">Accident / Surgery</option>
-              <option value="other">Other emergency</option>
+              <option value="trauma">Accident / Trauma</option>
+              <option value="neuro">Stroke / Neurological</option>
+              <option value="other">General medical emergency</option>
             </select>
             <label for="instant-location">Location</label>
             <div class="instant-loc-row">
@@ -383,7 +384,7 @@
           </div>
 
           <div class="condition-grid" role="group" aria-label="Select emergency condition">
-            <button type="button" class="condition-btn" data-condition="heart">
+            <button type="button" class="condition-btn is-selected" data-condition="heart">
               <span class="icon-tile" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6.3a5 5 0 0 1 7.5 6.3Z"/>
@@ -398,7 +399,17 @@
                   <path d="M12 3v18M3 12h18"/>
                 </svg>
               </span>
-              <span>Accident / surgery</span>
+              <span>Accident / Trauma</span>
+            </button>
+
+            <button type="button" class="condition-btn" data-condition="neuro">
+              <span class="icon-tile" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 3"/>
+                </svg>
+              </span>
+              <span>Stroke / Neuro</span>
             </button>
 
             <button type="button" class="condition-btn" data-condition="other">
@@ -408,7 +419,7 @@
                   <path d="M12 8v4M12 16h.01"/>
                 </svg>
               </span>
-              <span>Other emergency</span>
+              <span>General medical</span>
             </button>
           </div>
 

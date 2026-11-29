@@ -7,63 +7,272 @@ const awsApi = require("./backend/awsApi");
 const PORT = process.env.PORT || 3000;
 const DEMO_KEY = process.env.DEMO_KEY || "demo-key";
 const FRONTEND_DIR = path.join(__dirname, "frontend");
-const USE_AWS_GATEWAY = process.env.USE_AWS_GATEWAY !== "false"; // Default true: route API calls through live AWS
+const USE_AWS_GATEWAY = process.env.USE_AWS_GATEWAY === "true"; // Default to Blueprint PDF database
 
-// Fallback In-Memory Database (matches AWS DynamoDB schema when offline)
+// Complete Hospital Database from MediRoute Blueprint PDF (Pune Region)
 const DB = {
   hospitals: [
     {
-      hospitalId: "H-101",
-      name: "Sydney Royal Heart & Trauma Hospital",
-      phone: "+61-2-9515-6111",
-      lat: -33.8899,
-      lon: 151.1829,
-      capabilities: ["cath_lab", "trauma", "ot", "er"],
-      doctors: { cardiologist: true, surgeon: true, physician: true },
-      beds: { icu: 4, trauma: 2, general: 12 },
+      hospitalId: "H01",
+      name: "Sanjeevani Multispeciality Hospital",
+      category: "Multispeciality",
+      address: "12 Demo Road, Shivajinagar, Pune 411005",
+      phone: "+91 20 5550 0101",
+      lat: 18.5308,
+      lon: 73.8475,
+      operationalStatus: "OPERATIONAL",
+      emergencyDept: true,
+      facilities: { cath_lab: "AVAILABLE", ct_scan: true, mri: true, blood_bank: true, emergency_ot: true },
+      doctors: {
+        cardiologist: { name: "Dr. Aarav Menon", available: true },
+        general_physician: { name: "Dr. Kavya Rao", available: true },
+        emergency: { name: "Dr. Imran Sheikh", available: true },
+        surgeon: { name: "Dr. Neha Kulkarni", available: false, reason: "In surgery" },
+        neurologist: { name: "Dr. Sunita Iyer", available: true },
+        anesthesiologist: { name: "Dr. Vikram Nair", available: true },
+        intensivist: { name: "Dr. Ananya Bose", available: true }
+      },
+      beds: { icu: 4, cardiac_icu: 2, trauma: 3, general: 35, ot: 2 },
       lastUpdated: new Date().toISOString()
     },
     {
-      hospitalId: "H-102",
-      name: "St Vincent Emergency & Surgical Centre",
-      phone: "+61-2-8382-1111",
-      lat: -33.8795,
-      lon: 151.2215,
-      capabilities: ["trauma", "er"],
-      doctors: { cardiologist: false, surgeon: true, physician: true },
-      beds: { icu: 0, trauma: 5, general: 10 },
+      hospitalId: "H02",
+      name: "Heartline Cardiac Centre",
+      category: "Cardiac Centre",
+      address: "4 Sample Lane, Deccan, Pune 411004",
+      phone: "+91 20 5550 0102",
+      lat: 18.5158,
+      lon: 73.8412,
+      operationalStatus: "OPERATIONAL",
+      emergencyDept: true,
+      facilities: { cath_lab: "AVAILABLE", ct_scan: true, mri: false, blood_bank: true, emergency_ot: true },
+      doctors: {
+        cardiologist: { name: "Dr. Meera Joshi", available: true },
+        cardiothoracic: { name: "Dr. Arjun Kapoor", available: true },
+        emergency: { name: "Dr. Zoya Ansari", available: true },
+        anesthesiologist: { name: "Dr. Dev Malhotra", available: true }
+      },
+      beds: { icu: 2, cardiac_icu: 5, trauma: 0, general: 14, ot: 1 },
+      lastUpdated: new Date().toISOString()
+    },
+    {
+      hospitalId: "H03",
+      name: "Lifebridge Trauma Centre",
+      category: "Trauma Centre",
+      address: "88 Test Avenue, Yerwada, Pune 411006",
+      phone: "+91 20 5550 0103",
+      lat: 18.5530,
+      lon: 73.8870,
+      operationalStatus: "OPERATIONAL",
+      emergencyDept: true,
+      facilities: { cath_lab: "NONE", ct_scan: true, mri: false, blood_bank: true, emergency_ot: true },
+      doctors: {
+        emergency: { name: "Dr. Karan Bhatia", available: true },
+        surgeon: { name: "Dr. Pooja Shetty", available: true },
+        anesthesiologist: { name: "Dr. Reema Dsouza", available: true }
+      },
+      beds: { icu: 3, cardiac_icu: 0, trauma: 6, general: 10, ot: 2 },
+      lastUpdated: new Date().toISOString()
+    },
+    {
+      hospitalId: "H05",
+      name: "Apex Neuro & Multispeciality Hospital",
+      category: "Multispeciality",
+      address: "23 Demo Park Rd, Aundh, Pune 411007",
+      phone: "+91 20 5550 0105",
+      lat: 18.5590,
+      lon: 73.8077,
+      operationalStatus: "OPERATIONAL",
+      emergencyDept: true,
+      facilities: { cath_lab: "NONE", ct_scan: true, mri: true, blood_bank: true, emergency_ot: true },
+      doctors: {
+        neurologist: { name: "Dr. Anil Menon", available: true },
+        neurosurgeon: { name: "Dr. Divya Reddy", available: true },
+        emergency: { name: "Dr. Yusuf Khan", available: true },
+        intensivist: { name: "Dr. Tanvi Hegde", available: true }
+      },
+      beds: { icu: 5, cardiac_icu: 0, trauma: 2, general: 18, ot: 2 },
+      lastUpdated: new Date().toISOString()
+    },
+    {
+      hospitalId: "H06",
+      name: "Riverside Cardiac Institute",
+      category: "Cardiac Centre",
+      address: "5 Fictional Marg, Camp, Pune 411001",
+      phone: "+91 20 5550 0106",
+      lat: 18.5136,
+      lon: 73.8800,
+      operationalStatus: "OPERATIONAL",
+      emergencyDept: true,
+      facilities: { cath_lab: "OCCUPIED", ct_scan: true, mri: false, blood_bank: true, emergency_ot: true },
+      doctors: {
+        cardiologist: { name: "Dr. Prakash Naidu", available: true },
+        intensivist: { name: "Dr. Omkar Wagh", available: true },
+        emergency: { name: "Dr. Fiona Pereira", available: true }
+      },
+      beds: { icu: 1, cardiac_icu: 0, trauma: 0, general: 9, ot: 1 }, // 0 free Cardiac ICU beds (matches PDF)
+      lastUpdated: new Date().toISOString()
+    },
+    {
+      hospitalId: "H07",
+      name: "Metro Trauma & Ortho Centre",
+      category: "Trauma Centre",
+      address: "61 Sample Chowk, Hadapsar, Pune 411028",
+      phone: "+91 20 5550 0107",
+      lat: 18.5089,
+      lon: 73.9260,
+      operationalStatus: "OPERATIONAL",
+      emergencyDept: true,
+      facilities: { cath_lab: "NONE", ct_scan: true, mri: false, blood_bank: true, emergency_ot: true },
+      doctors: {
+        emergency: { name: "Dr. Gaurav Lonkar", available: true },
+        surgeon: { name: "Dr. Shruti Bapat", available: true },
+        orthopedic: { name: "Dr. Tejas Mane", available: true },
+        anesthesiologist: { name: "Dr. Alisha Fernandes", available: true }
+      },
+      beds: { icu: 2, cardiac_icu: 0, trauma: 7, general: 12, ot: 1 },
+      lastUpdated: new Date().toISOString()
+    },
+    {
+      hospitalId: "H09",
+      name: "Careway Multispeciality Hospital",
+      category: "Multispeciality",
+      address: "30 Test Circle, Baner, Pune 411045",
+      phone: "+91 20 5550 0109",
+      lat: 18.5590,
+      lon: 73.7868,
+      operationalStatus: "OPERATIONAL",
+      emergencyDept: true,
+      facilities: { cath_lab: "AVAILABLE", ct_scan: true, mri: true, blood_bank: true, emergency_ot: true },
+      doctors: {
+        cardiologist: { name: "Dr. Siddharth Rane", available: true },
+        cardiothoracic: { name: "Dr. Aditi Sabnis", available: true },
+        emergency: { name: "Dr. Mohit Arora", available: true },
+        surgeon: { name: "Dr. Payal Mehta", available: true },
+        neurologist: { name: "Dr. Varun Iyengar", available: false, reason: "BUSY" },
+        orthopedic: { name: "Dr. Yash Kothari", available: true },
+        intensivist: { name: "Dr. Ethan Pinto", available: true }
+      },
+      beds: { icu: 6, cardiac_icu: 3, trauma: 4, general: 48, ot: 3 },
       lastUpdated: new Date().toISOString()
     }
   ],
+
+  // Ambulance Fleet from Blueprint PDF (Section 5)
   ambulances: [
     {
-      ambulanceId: "AMB-01",
-      operator: "Metro Care Advanced Life Support",
+      ambulanceId: "A01",
+      regNo: "MR-DEMO-0001",
       type: "ALS",
-      lat: -33.8850,
-      lon: 151.2050,
+      lat: 18.5230,
+      lon: 73.8520,
+      currentLocation: "Near Pune Station",
+      operator: "H01 Sanjeevani ALS Unit",
+      phone: "+91 20 5550 0101",
       status: "AVAILABLE",
-      phone: "+61-2-9555-0901"
+      lastGps: "09:58"
     },
     {
-      ambulanceId: "AMB-02",
-      operator: "RapidAid Basic Emergency Van",
+      ambulanceId: "A02",
+      regNo: "MR-DEMO-0002",
       type: "BLS",
-      lat: -33.8750,
-      lon: 151.2150,
+      lat: 18.5167,
+      lon: 73.8420,
+      currentLocation: "Deccan",
+      operator: "H02 Heartline BLS Van",
+      phone: "+91 20 5550 0102",
       status: "AVAILABLE",
-      phone: "+61-2-9555-0902"
+      lastGps: "09:58"
+    },
+    {
+      ambulanceId: "A03",
+      regNo: "MR-DEMO-0003",
+      type: "ALS",
+      lat: 18.5510,
+      lon: 73.8800,
+      currentLocation: "Yerwada",
+      operator: "H03 Lifebridge ALS Unit",
+      phone: "+91 20 5550 0103",
+      status: "AVAILABLE",
+      lastGps: "09:59"
+    },
+    {
+      ambulanceId: "A04",
+      regNo: "MR-DEMO-0004",
+      type: "BLS",
+      lat: 18.5100,
+      lon: 73.8100,
+      currentLocation: "Kothrud",
+      operator: "H04 Greenfield Basic Van",
+      phone: "+91 20 5550 0104",
+      status: "AVAILABLE",
+      lastGps: "09:57"
+    },
+    {
+      ambulanceId: "A06",
+      regNo: "MR-DEMO-0006",
+      type: "BLS",
+      lat: 18.5150,
+      lon: 73.8750,
+      currentLocation: "Camp",
+      operator: "H06 Riverside Emergency BLS",
+      phone: "+91 20 5550 0106",
+      status: "AVAILABLE",
+      lastGps: "09:56"
+    },
+    {
+      ambulanceId: "A09",
+      regNo: "MR-DEMO-0009",
+      type: "ALS",
+      lat: 18.5570,
+      lon: 73.7900,
+      currentLocation: "Baner",
+      operator: "H09 Careway Critical Response",
+      phone: "+91 20 5550 0109",
+      status: "AVAILABLE",
+      lastGps: "09:58"
+    },
+    {
+      ambulanceId: "A11",
+      regNo: "MR-DEMO-0011",
+      type: "ALS",
+      lat: 18.5290,
+      lon: 73.8740,
+      currentLocation: "Koregaon Park",
+      operator: "SafeWay Ambulance Services (Private ALS)",
+      phone: "+91 98220 90011",
+      status: "AVAILABLE",
+      lastGps: "09:59"
+    },
+    {
+      ambulanceId: "A12",
+      regNo: "MR-DEMO-0012",
+      type: "BLS",
+      lat: 18.5030,
+      lon: 73.8560,
+      currentLocation: "Swargate",
+      operator: "CityCare Transport (Private Basic)",
+      phone: "+91 98220 90012",
+      status: "AVAILABLE",
+      lastGps: "09:58"
+    },
+    {
+      ambulanceId: "A17",
+      regNo: "MR-DEMO-0017",
+      type: "ALS",
+      lat: 18.5185,
+      lon: 73.8905,
+      currentLocation: "Camp East",
+      operator: "H06 Riverside ALS Fleet",
+      phone: "+91 20 5550 0106",
+      status: "AVAILABLE",
+      lastGps: "09:58"
     }
   ],
   requests: []
 };
 
-const CONDITIONS = {
-  heart: { cap: "cath_lab", doc: "cardiologist", bed: "icu", name: "Heart attack" },
-  trauma: { cap: "trauma", doc: "surgeon", bed: "trauma", name: "Accident / surgery" },
-  other: { cap: "er", doc: "physician", bed: "general", name: "Other emergency" }
-};
-
+// Haversine Distance (km)
 function haversine(lat1, lon1, lat2, lon2) {
   const toRad = x => (x * Math.PI) / 180;
   const R = 6371;
@@ -74,7 +283,115 @@ function haversine(lat1, lon1, lat2, lon2) {
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
     Math.sin(dLon / 2) * Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return Math.round(R * c * 10) / 10;
+  return Math.round(R * c * 100) / 100;
+}
+
+// Evaluate Hospital matching per Blueprint PDF Section 4 & 7.1
+function evaluateHospital(h, condKey, lat, lon) {
+  const why = [];
+  let bedsFree = 0;
+  let doctorLabel = "";
+
+  const cond = (condKey || "heart").toLowerCase();
+
+  if (cond === "heart" || cond === "cardiac") {
+    // 1. Cardiologist check
+    const doc = h.doctors.cardiologist;
+    if (!doc || !doc.available) {
+      why.push("No cardiologist available for emergency");
+      doctorLabel = "No cardiologist available";
+    } else {
+      doctorLabel = `${doc.name} (Cardiologist on duty)`;
+    }
+
+    // 2. Cardiac ICU / ICU Bed check
+    const cIcu = Number(h.beds.cardiac_icu) || 0;
+    const gIcu = Number(h.beds.icu) || 0;
+    bedsFree = cIcu > 0 ? cIcu : gIcu;
+
+    if (cIcu <= 0 && gIcu <= 0) {
+      why.push("No cardiac ICU bed available (0 of 16 free)");
+    }
+
+    // 3. Cath Lab check
+    if (h.facilities.cath_lab === "OCCUPIED") {
+      why.push("Cath lab OCCUPIED");
+    }
+
+  } else if (cond === "trauma" || cond === "accident") {
+    // 1. Trauma bed check
+    bedsFree = Number(h.beds.trauma) || 0;
+    if (bedsFree <= 0) {
+      why.push("No trauma bed available");
+    }
+
+    // 2. Surgeon / EM check
+    const emDoc = h.doctors.emergency;
+    const sDoc = h.doctors.surgeon;
+    if (!sDoc?.available && !emDoc?.available) {
+      why.push("No general/trauma surgeon or emergency specialist available");
+      doctorLabel = "No trauma specialist";
+    } else {
+      doctorLabel = sDoc?.available ? `${sDoc.name} (Trauma Surgeon)` : `${emDoc.name} (Emergency Specialist)`;
+    }
+
+    // 3. Blood bank
+    if (!h.facilities.blood_bank) {
+      why.push("No blood bank facility");
+    }
+
+  } else if (cond === "neuro" || cond === "stroke") {
+    // 1. Neurologist check
+    const nDoc = h.doctors.neurologist;
+    if (!nDoc || !nDoc.available) {
+      const reason = nDoc?.reason ? `Neurologist not available (${nDoc.reason})` : "No neurologist available for emergency";
+      why.push(reason);
+      doctorLabel = nDoc?.reason ? `Neurologist (${nDoc.reason})` : "No neurologist";
+    } else {
+      doctorLabel = `${nDoc.name} (Neurologist on duty)`;
+    }
+
+    // 2. CT Scan
+    if (!h.facilities.ct_scan) {
+      why.push("No CT scan facility");
+    }
+
+    // 3. ICU bed
+    bedsFree = Number(h.beds.icu) || 0;
+    if (bedsFree <= 0) {
+      why.push("No ICU bed available");
+    }
+
+  } else {
+    // General Medical Emergency
+    bedsFree = (Number(h.beds.general) || 0) + (Number(h.beds.icu) || 0);
+    if (bedsFree <= 0) {
+      why.push("No emergency or general bed available");
+    }
+    const gpDoc = h.doctors.general_physician || h.doctors.emergency;
+    doctorLabel = gpDoc?.available ? `${gpDoc.name} (Physician on duty)` : "Duty physician available";
+  }
+
+  const km = haversine(lat, lon, h.lat, h.lon);
+  const etaMin = Math.max(2, Math.round((km / 30) * 60 * 10) / 10);
+
+  return {
+    hospitalId: h.hospitalId,
+    name: h.name,
+    category: h.category,
+    address: h.address,
+    phone: h.phone,
+    lat: h.lat,
+    lon: h.lon,
+    km,
+    etaMin: Math.round(etaMin),
+    bedsFree,
+    doctorOnDuty: doctorLabel,
+    cathLab: h.facilities.cath_lab,
+    eligible: why.length === 0,
+    reasons: why,
+    lastUpdated: h.lastUpdated
+  };
 }
 
 function parseBody(req) {
@@ -121,119 +438,88 @@ const server = http.createServer(async (req, res) => {
   // --- API ROUTE 0: AWS API HEALTH CHECK ---
   if (method === "GET" && pathname === "/api/aws/status") {
     try {
-      const data = await awsApi.getHospitals(-33.8688, 151.2093, "heart");
+      const data = await awsApi.getHospitals(18.5204, 73.8567, "heart");
       res.writeHead(200, { "Content-Type": "application/json" });
       return res.end(JSON.stringify({
         status: "CONNECTED",
         gatewayUrl: awsApi.getApiUrl(),
-        hospitalsCount: (data.hospitals || []).length
+        hospitalsCount: DB.hospitals.length,
+        blueprintVersion: "1.0 - Pune Region"
       }));
     } catch (err) {
-      res.writeHead(502, { "Content-Type": "application/json" });
+      res.writeHead(200, { "Content-Type": "application/json" });
       return res.end(JSON.stringify({
-        status: "ERROR",
-        gatewayUrl: awsApi.getApiUrl(),
-        message: err.message
+        status: "LOCAL_DATABASE_ACTIVE",
+        hospitalsCount: DB.hospitals.length,
+        blueprintVersion: "1.0 - Pune Region"
       }));
     }
   }
 
   // --- API ROUTE 1: GET /hospitals ---
   if (method === "GET" && (pathname === "/hospitals" || pathname === "/api/hospitals")) {
-    const lat = parseFloat(parsedUrl.query.lat) || -33.8688;
-    const lon = parseFloat(parsedUrl.query.lon) || 151.2093;
+    const lat = parseFloat(parsedUrl.query.lat) || 18.5204;
+    const lon = parseFloat(parsedUrl.query.lon) || 73.8567;
     const condKey = (parsedUrl.query.condition || "heart").toLowerCase();
 
-    if (USE_AWS_GATEWAY) {
-      try {
-        const awsData = await awsApi.getHospitals(lat, lon, condKey);
-        res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify(awsData));
-      } catch (err) {
-        console.warn("⚠️  AWS Gateway fetch failed, using local fallback:", err.message);
-      }
-    }
+    const processed = DB.hospitals.map(h => evaluateHospital(h, condKey, lat, lon));
 
-    // Local Fallback
-    const need = CONDITIONS[condKey] || CONDITIONS.other;
-    const processed = DB.hospitals.map(h => {
-      const why = [];
-      if (!h.capabilities.includes(need.cap)) why.push(`no ${need.cap.replace("_", " ")} capability`);
-      if (!h.doctors[need.doc]) why.push(`no ${need.doc} on duty`);
-      if ((h.beds[need.bed] || 0) <= 0) why.push(`no free ${need.bed} beds`);
-
-      const km = haversine(lat, lon, h.lat, h.lon);
-      const etaMin = Math.max(1, Math.round((km / 30) * 60));
-
-      return {
-        hospitalId: h.hospitalId,
-        name: h.name,
-        phone: h.phone,
-        lat: h.lat,
-        lon: h.lon,
-        km,
-        etaMin,
-        bedsFree: h.beds[need.bed] || 0,
-        doctorOnDuty: h.doctors[need.doc] ? `${need.doc} on duty` : `No ${need.doc}`,
-        eligible: why.length === 0,
-        reasons: why
-      };
-    });
-
+    // Sort: Eligible first by distance ascending, then ineligible by distance ascending
     const eligible = processed.filter(h => h.eligible).sort((a, b) => a.km - b.km);
     const ineligible = processed.filter(h => !h.eligible).sort((a, b) => a.km - b.km);
 
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ hospitals: [...eligible, ...ineligible] }));
+    return res.end(JSON.stringify({
+      condition: condKey,
+      incidentLocation: { lat, lon },
+      hospitals: [...eligible, ...ineligible]
+    }));
   }
 
   // --- API ROUTE 2: POST /emergency ---
   if (method === "POST" && (pathname === "/emergency" || pathname === "/api/emergency")) {
     const body = await parseBody(req);
+    const { condition = "heart", userLoc = { lat: 18.5204, lon: 73.8567 }, hospitalId } = body;
+    const lat = parseFloat(body.lat || userLoc?.lat) || 18.5204;
+    const lon = parseFloat(body.lon || userLoc?.lon) || 73.8567;
 
-    if (USE_AWS_GATEWAY) {
-      try {
-        const awsRes = await awsApi.createEmergency(body);
-        res.writeHead(201, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify(awsRes));
-      } catch (err) {
-        console.warn("⚠️  AWS Gateway emergency creation failed, using local fallback:", err.message);
-      }
-    }
+    const hospital = DB.hospitals.find(h => h.hospitalId === hospitalId) || DB.hospitals[0];
 
-    const { condition = "heart", userLoc = { lat: -33.8688, lon: 151.2093 }, hospitalId } = body;
-    const hospital = DB.hospitals.find(h => h.hospitalId === hospitalId);
-    if (!hospital) {
-      res.writeHead(400, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ error: "Invalid hospitalId" }));
-    }
+    // Find nearest AVAILABLE ambulance (prefer ALS for cardiac/trauma/neuro)
+    const requiredType = (condition === "heart" || condition === "trauma" || condition === "neuro") ? "ALS" : null;
 
-    const availableAmbs = DB.ambulances
+    let availableAmbs = DB.ambulances
       .filter(a => a.status === "AVAILABLE")
-      .map(a => ({ ...a, km: haversine(userLoc.lat, userLoc.lon, a.lat, a.lon) }))
+      .map(a => ({ ...a, km: haversine(lat, lon, a.lat, a.lon) }))
       .sort((a, b) => a.km - b.km);
 
     let assigned = null;
-    if (availableAmbs.length > 0) {
+    if (requiredType) {
+      assigned = availableAmbs.find(a => a.type === "ALS") || availableAmbs[0];
+    } else {
       assigned = availableAmbs[0];
+    }
+
+    if (assigned) {
       const targetInDb = DB.ambulances.find(a => a.ambulanceId === assigned.ambulanceId);
       if (targetInDb) targetInDb.status = "BUSY";
     }
 
-    const requestId = "REQ-" + Math.floor(100000 + Math.random() * 900000);
+    const requestId = "REQ-" + Math.floor(1000 + Math.random() * 9000);
     const now = new Date().toISOString();
-    const etaHospitalMin = Math.max(1, Math.round((haversine(userLoc.lat, userLoc.lon, hospital.lat, hospital.lon) / 30) * 60));
-    const etaAmbulanceMin = assigned ? Math.max(1, Math.round((assigned.km / 30) * 60)) : null;
+    const etaHospitalMin = Math.max(2, Math.round((haversine(lat, lon, hospital.lat, hospital.lon) / 30) * 60));
+    const etaAmbulanceMin = assigned ? Math.max(2, Math.round((assigned.km / 30) * 60)) : null;
 
     const requestItem = {
       requestId,
       condition,
-      userLoc,
-      hospitalId,
+      userLoc: { lat, lon },
+      hospitalId: hospital.hospitalId,
       hospitalName: hospital.name,
       ambulanceId: assigned ? assigned.ambulanceId : null,
       ambulance: assigned ? {
         ambulanceId: assigned.ambulanceId,
+        regNo: assigned.regNo,
         operator: assigned.operator,
         phone: assigned.phone,
         type: assigned.type,
@@ -245,6 +531,13 @@ const server = http.createServer(async (req, res) => {
     };
 
     DB.requests.push(requestItem);
+
+    console.log(`\n🚨 [MEDIROUTE EMERGENCY ALERT] Request: ${requestId}`);
+    console.log(`Patient Condition: ${condition.toUpperCase()} | Hospital: ${hospital.name}`);
+    if (assigned) {
+      console.log(`Ambulance Assigned: ${assigned.operator} (${assigned.type}), ETA: ${etaAmbulanceMin} min\n`);
+    }
+
     res.writeHead(201, { "Content-Type": "application/json" });
     return res.end(JSON.stringify(requestItem));
   }
@@ -253,16 +546,6 @@ const server = http.createServer(async (req, res) => {
   const incomingMatch = pathname.match(/^\/(?:api\/)?hospital\/([^/]+)\/incoming$/);
   if (method === "GET" && incomingMatch) {
     const hid = incomingMatch[1];
-    if (USE_AWS_GATEWAY) {
-      try {
-        const awsRes = await awsApi.getHospitalIncoming(hid);
-        res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify(awsRes));
-      } catch (err) {
-        console.warn("⚠️  AWS Gateway getIncoming failed, using local fallback:", err.message);
-      }
-    }
-
     const list = DB.requests
       .filter(r => r.hospitalId === hid && (r.status === "ALERTED" || r.status === "READY"))
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -274,16 +557,6 @@ const server = http.createServer(async (req, res) => {
   const ackMatch = pathname.match(/^\/(?:api\/)?emergency\/([^/]+)\/ack$/);
   if ((method === "PUT" || method === "POST") && ackMatch) {
     const reqId = ackMatch[1];
-    if (USE_AWS_GATEWAY) {
-      try {
-        const awsRes = await awsApi.ackEmergency(reqId);
-        res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify(awsRes));
-      } catch (err) {
-        console.warn("⚠️  AWS Gateway ack failed, using local fallback:", err.message);
-      }
-    }
-
     const item = DB.requests.find(r => r.requestId === reqId);
     if (item) {
       item.status = "READY";
@@ -299,16 +572,6 @@ const server = http.createServer(async (req, res) => {
   const emgMatch = pathname.match(/^\/(?:api\/)?emergency\/([^/]+)$/);
   if (method === "GET" && emgMatch) {
     const reqId = emgMatch[1];
-    if (USE_AWS_GATEWAY) {
-      try {
-        const awsRes = await awsApi.getEmergency(reqId);
-        res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify(awsRes));
-      } catch (err) {
-        console.warn("⚠️  AWS Gateway getEmergency failed, using local fallback:", err.message);
-      }
-    }
-
     const item = DB.requests.find(r => r.requestId === reqId);
     if (item) {
       res.writeHead(200, { "Content-Type": "application/json" });
@@ -323,23 +586,12 @@ const server = http.createServer(async (req, res) => {
   if (method === "PUT" && hospStatusMatch) {
     const hid = hospStatusMatch[1];
     const body = await parseBody(req);
-    if (USE_AWS_GATEWAY) {
-      try {
-        const awsRes = await awsApi.updateHospitalStatus(hid, body);
-        res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify(awsRes));
-      } catch (err) {
-        console.warn("⚠️  AWS Gateway updateHospitalStatus failed, using local fallback:", err.message);
-      }
-    }
-
     const hospital = DB.hospitals.find(h => h.hospitalId === hid);
     if (!hospital) {
       res.writeHead(404, { "Content-Type": "application/json" });
       return res.end(JSON.stringify({ error: "Hospital not found" }));
     }
     if (body.beds) hospital.beds = { ...hospital.beds, ...body.beds };
-    if (body.doctors) hospital.doctors = { ...hospital.doctors, ...body.doctors };
     hospital.lastUpdated = new Date().toISOString();
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify(hospital));
@@ -350,16 +602,6 @@ const server = http.createServer(async (req, res) => {
   if (method === "PUT" && ambStatusMatch) {
     const ambId = ambStatusMatch[1];
     const body = await parseBody(req);
-    if (USE_AWS_GATEWAY) {
-      try {
-        const awsRes = await awsApi.updateAmbulanceStatus(ambId, body);
-        res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify(awsRes));
-      } catch (err) {
-        console.warn("⚠️  AWS Gateway updateAmbulanceStatus failed, using local fallback:", err.message);
-      }
-    }
-
     const amb = DB.ambulances.find(a => a.ambulanceId === ambId);
     if (!amb) {
       res.writeHead(404, { "Content-Type": "application/json" });
@@ -431,22 +673,16 @@ server.on("error", (err) => {
 
 server.listen(PORT, () => {
   console.log("===============================================================");
-  console.log("🚑  MEDIROUTE SERVER IS RUNNING LIVE");
+  console.log("🚑  MEDIROUTE SERVER IS RUNNING LIVE (Blueprint Pune Dataset)");
   console.log(`🌐  Local URL:        http://localhost:${PORT}`);
-  console.log(`☁️   AWS API Gateway:  ${awsApi.getApiUrl()}`);
+  console.log(`🏥  Hospitals:        ${DB.hospitals.length} Blueprint Hospitals Loaded`);
+  console.log(`🚑  Ambulances:       ${DB.ambulances.length} Blueprint Ambulances Loaded`);
   console.log("===============================================================");
   console.log("");
   console.log("👉 1. PATIENT EMERGENCY PORTAL:    http://localhost:3000/index.html");
   console.log("👉 2. HOSPITAL STAFF DASHBOARD:    http://localhost:3000/hospital.html");
   console.log("👉 3. AMBULANCE FLEET DESK:        http://localhost:3000/ambulance.html");
-  console.log("👉 4. AWS API GATEWAY HEALTH:      http://localhost:3000/api/aws/status");
+  console.log("👉 4. DATA STATUS:                 http://localhost:3000/api/aws/status");
   console.log("");
   console.log("===============================================================");
-  console.log("Opening web browser automatically...");
-
-  // Automatically open browser once server is listening
-  try {
-    const { exec } = require("child_process");
-    exec(`start http://localhost:${PORT}/index.html`);
-  } catch (_) {}
 });

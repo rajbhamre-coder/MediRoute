@@ -3,39 +3,117 @@
     {
       "PutRequest": {
         "Item": {
-          "ambulanceId": { "S": "AMB-01" },
-          "operator": { "S": "Metro Care Advanced Life Support" },
+          "ambulanceId": { "S": "A01" },
+          "operator": { "S": "H01 Sanjeevani ALS Unit" },
           "type": { "S": "ALS" },
-          "lat": { "N": "38.8850" },
-          "lon": { "N": "-77.0980" },
+          "lat": { "N": "18.5230" },
+          "lon": { "N": "73.8520" },
           "status": { "S": "AVAILABLE" },
-          "phone": { "S": "+1-703-555-0901" }
+          "phone": { "S": "+91 20 5550 0101" }
         }
       }
     },
     {
       "PutRequest": {
         "Item": {
-          "ambulanceId": { "S": "AMB-02" },
-          "operator": { "S": "RapidAid Basic Emergency Van" },
+          "ambulanceId": { "S": "A02" },
+          "operator": { "S": "H02 Heartline BLS Van" },
           "type": { "S": "BLS" },
-          "lat": { "N": "38.8920" },
-          "lon": { "N": "-77.0650" },
+          "lat": { "N": "18.5167" },
+          "lon": { "N": "73.8420" },
           "status": { "S": "AVAILABLE" },
-          "phone": { "S": "+1-703-555-0902" }
+          "phone": { "S": "+91 20 5550 0102" }
         }
       }
     },
     {
       "PutRequest": {
         "Item": {
-          "ambulanceId": { "S": "AMB-03" },
-          "operator": { "S": "FirstCall Critical Response" },
+          "ambulanceId": { "S": "A03" },
+          "operator": { "S": "H03 Lifebridge ALS Unit" },
           "type": { "S": "ALS" },
-          "lat": { "N": "38.8780" },
-          "lon": { "N": "-77.1250" },
-          "status": { "S": "BUSY" },
-          "phone": { "S": "+1-703-555-0903" }
+          "lat": { "N": "18.5510" },
+          "lon": { "N": "73.8800" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+91 20 5550 0103" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "A04" },
+          "operator": { "S": "H04 Greenfield Basic Van" },
+          "type": { "S": "BLS" },
+          "lat": { "N": "18.5100" },
+          "lon": { "N": "73.8100" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+91 20 5550 0104" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "A06" },
+          "operator": { "S": "H06 Riverside Emergency BLS" },
+          "type": { "S": "BLS" },
+          "lat": { "N": "18.5150" },
+          "lon": { "N": "73.8750" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+91 20 5550 0106" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "A09" },
+          "operator": { "S": "H09 Careway Critical Response" },
+          "type": { "S": "ALS" },
+          "lat": { "N": "18.5570" },
+          "lon": { "N": "73.7900" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+91 20 5550 0109" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "A11" },
+          "operator": { "S": "SafeWay Ambulance Services" },
+          "type": { "S": "ALS" },
+          "lat": { "N": "18.5290" },
+          "lon": { "N": "73.8740" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+91 98220 90011" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "A12" },
+          "operator": { "S": "CityCare Transport" },
+          "type": { "S": "BLS" },
+          "lat": { "N": "18.5030" },
+          "lon": { "N": "73.8560" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+91 98220 90012" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "A17" },
+          "operator": { "S": "H06 Riverside ALS Fleet" },
+          "type": { "S": "ALS" },
+          "lat": { "N": "18.5185" },
+          "lon": { "N": "73.8905" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+91 20 5550 0106" }
         }
       }
     }

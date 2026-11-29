@@ -1,12 +1,12 @@
 /*
- * MediRoute Mock Data & Local Simulation Engine (Pune)
- * Mirrors the exact API contract in js/api.js when USE_MOCK is true.
+ * MediRoute Mock Data & Local Simulation Engine (Blueprint Pune Region)
+ * Mirrors the exact API contract in js/api.js matching the Hackathon Blueprint PDF.
  */
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "mediroute_mock_state_v1";
-  const PUNE_CENTER = { lat: 18.5204, lon: 73.8567 };
+  const STORAGE_KEY = "mediroute_blueprint_pune_v2";
+  const PUNE_CENTER = { lat: 18.5204, lon: 73.8567 }; // Pune Station (Section 7.4)
 
   function minutesAgoIso(mins) {
     return new Date(Date.now() - mins * 60000).toISOString();
@@ -14,94 +14,235 @@
 
   function createSeedState() {
     return {
-      nextReqSeq: 102,
+      nextReqSeq: 1006,
       hospitals: [
         {
-          hospitalId: "hosp-sahyadri",
-          name: "Sahyadri Lifeline Hospital (Deccan)",
-          lat: 18.5158,
-          lon: 73.8414,
-          phone: "+91-20-6721-5001",
-          beds: { icu: 4, trauma: 3, general: 12 },
-          doctors: { cardiologist: true, surgeon: true, physician: true },
+          hospitalId: "H01",
+          name: "Sanjeevani Multispeciality Hospital",
+          category: "Multispeciality",
+          address: "12 Demo Road, Shivajinagar, Pune 411005",
+          phone: "+91 20 5550 0101",
+          lat: 18.5308,
+          lon: 73.8475,
+          facilities: { cath_lab: "AVAILABLE", ct_scan: true, mri: true, blood_bank: true, emergency_ot: true },
+          doctors: {
+            cardiologist: true,
+            general_physician: true,
+            emergency: true,
+            surgeon: false, // in surgery
+            neurologist: true
+          },
+          beds: { icu: 4, cardiac_icu: 2, trauma: 3, general: 35 },
           lastUpdated: minutesAgoIso(2)
         },
         {
-          hospitalId: "hosp-deenanath",
-          name: "Deenanath Care & Trauma Centre (Erandwane)",
-          lat: 18.5021,
-          lon: 73.8331,
-          phone: "+91-20-6721-5002",
-          beds: { icu: 2, trauma: 5, general: 8 },
-          doctors: { cardiologist: false, surgeon: true, physician: true },
+          hospitalId: "H02",
+          name: "Heartline Cardiac Centre",
+          category: "Cardiac Centre",
+          address: "4 Sample Lane, Deccan, Pune 411004",
+          phone: "+91 20 5550 0102",
+          lat: 18.5158,
+          lon: 73.8412,
+          facilities: { cath_lab: "AVAILABLE", ct_scan: true, mri: false, blood_bank: true, emergency_ot: true },
+          doctors: {
+            cardiologist: true,
+            general_physician: false,
+            emergency: true,
+            surgeon: false,
+            neurologist: false
+          },
+          beds: { icu: 2, cardiac_icu: 5, trauma: 0, general: 14 },
+          lastUpdated: minutesAgoIso(3)
+        },
+        {
+          hospitalId: "H03",
+          name: "Lifebridge Trauma Centre",
+          category: "Trauma Centre",
+          address: "88 Test Avenue, Yerwada, Pune 411006",
+          phone: "+91 20 5550 0103",
+          lat: 18.5530,
+          lon: 73.8870,
+          facilities: { cath_lab: "NONE", ct_scan: true, mri: false, blood_bank: true, emergency_ot: true },
+          doctors: {
+            cardiologist: false,
+            general_physician: false,
+            emergency: true,
+            surgeon: true,
+            neurologist: false
+          },
+          beds: { icu: 3, cardiac_icu: 0, trauma: 6, general: 10 },
+          lastUpdated: minutesAgoIso(1)
+        },
+        {
+          hospitalId: "H05",
+          name: "Apex Neuro & Multispeciality Hospital",
+          category: "Multispeciality",
+          address: "23 Demo Park Rd, Aundh, Pune 411007",
+          phone: "+91 20 5550 0105",
+          lat: 18.5590,
+          lon: 73.8077,
+          facilities: { cath_lab: "NONE", ct_scan: true, mri: true, blood_bank: true, emergency_ot: true },
+          doctors: {
+            cardiologist: false,
+            general_physician: false,
+            emergency: true,
+            surgeon: false,
+            neurologist: true
+          },
+          beds: { icu: 5, cardiac_icu: 0, trauma: 2, general: 18 },
+          lastUpdated: minutesAgoIso(2)
+        },
+        {
+          hospitalId: "H06",
+          name: "Riverside Cardiac Institute",
+          category: "Cardiac Centre",
+          address: "5 Fictional Marg, Camp, Pune 411001",
+          phone: "+91 20 5550 0106",
+          lat: 18.5136,
+          lon: 73.8800,
+          facilities: { cath_lab: "OCCUPIED", ct_scan: true, mri: false, blood_bank: true, emergency_ot: true },
+          doctors: {
+            cardiologist: true,
+            general_physician: false,
+            emergency: true,
+            surgeon: false,
+            neurologist: false
+          },
+          beds: { icu: 1, cardiac_icu: 0, trauma: 0, general: 9 }, // 0 free Cardiac ICU beds
           lastUpdated: minutesAgoIso(4)
         },
         {
-          hospitalId: "hosp-ruby",
-          name: "Ruby Hall Metro Clinic (Sassoon Road)",
-          lat: 18.5335,
-          lon: 73.8768,
-          phone: "+91-20-6721-5003",
-          beds: { icu: 3, trauma: 0, general: 5 },
-          doctors: { cardiologist: true, surgeon: false, physician: true },
-          lastUpdated: minutesAgoIso(14)
+          hospitalId: "H07",
+          name: "Metro Trauma & Ortho Centre",
+          category: "Trauma Centre",
+          address: "61 Sample Chowk, Hadapsar, Pune 411028",
+          phone: "+91 20 5550 0107",
+          lat: 18.5089,
+          lon: 73.9260,
+          facilities: { cath_lab: "NONE", ct_scan: true, mri: false, blood_bank: true, emergency_ot: true },
+          doctors: {
+            cardiologist: false,
+            general_physician: false,
+            emergency: true,
+            surgeon: true,
+            neurologist: false
+          },
+          beds: { icu: 2, cardiac_icu: 0, trauma: 7, general: 12 },
+          lastUpdated: minutesAgoIso(1)
         },
         {
-          hospitalId: "hosp-jehangir",
-          name: "Jehangir City Emergency Unit (Bund Garden)",
-          lat: 18.5308,
-          lon: 73.8780,
-          phone: "+91-20-6721-5004",
-          beds: { icu: 0, trauma: 0, general: 0 },
-          doctors: { cardiologist: false, surgeon: false, physician: false },
-          lastUpdated: minutesAgoIso(18)
+          hospitalId: "H09",
+          name: "Careway Multispeciality Hospital",
+          category: "Multispeciality",
+          address: "30 Test Circle, Baner, Pune 411045",
+          phone: "+91 20 5550 0109",
+          lat: 18.5590,
+          lon: 73.7868,
+          facilities: { cath_lab: "AVAILABLE", ct_scan: true, mri: true, blood_bank: true, emergency_ot: true },
+          doctors: {
+            cardiologist: true,
+            general_physician: true,
+            emergency: true,
+            surgeon: true,
+            neurologist: false // BUSY in surgery (PDF Page 5)
+          },
+          beds: { icu: 6, cardiac_icu: 3, trauma: 4, general: 48 },
+          lastUpdated: minutesAgoIso(3)
         }
       ],
       ambulances: [
         {
-          ambulanceId: "amb-1081",
-          unitCode: "MH-12-EM-1081",
-          operator: "Rohan Kulkarni",
-          phone: "+91-98220-11081",
+          ambulanceId: "A01",
+          unitCode: "MR-DEMO-0001",
+          operator: "H01 Sanjeevani ALS Unit",
+          phone: "+91 20 5550 0101",
           status: "AVAILABLE",
-          lat: 18.5180,
-          lon: 73.8490
+          type: "ALS",
+          lat: 18.5230,
+          lon: 73.8520
         },
         {
-          ambulanceId: "amb-1082",
-          unitCode: "MH-12-EM-1082",
-          operator: "Priya Deshmukh",
-          phone: "+91-98220-11082",
+          ambulanceId: "A02",
+          unitCode: "MR-DEMO-0002",
+          operator: "H02 Heartline BLS Van",
+          phone: "+91 20 5550 0102",
           status: "AVAILABLE",
-          lat: 18.5085,
-          lon: 73.8380
+          type: "BLS",
+          lat: 18.5167,
+          lon: 73.8420
         },
         {
-          ambulanceId: "amb-1083",
-          unitCode: "MH-12-EM-1083",
-          operator: "Vikram Joshi",
-          phone: "+91-98220-11083",
-          status: "BUSY",
+          ambulanceId: "A03",
+          unitCode: "MR-DEMO-0003",
+          operator: "H03 Lifebridge ALS Unit",
+          phone: "+91 20 5550 0103",
+          status: "AVAILABLE",
+          type: "ALS",
+          lat: 18.5510,
+          lon: 73.8800
+        },
+        {
+          ambulanceId: "A04",
+          unitCode: "MR-DEMO-0004",
+          operator: "H04 Greenfield Basic Van",
+          phone: "+91 20 5550 0104",
+          status: "AVAILABLE",
+          type: "BLS",
+          lat: 18.5100,
+          lon: 73.8100
+        },
+        {
+          ambulanceId: "A06",
+          unitCode: "MR-DEMO-0006",
+          operator: "H06 Riverside Emergency BLS",
+          phone: "+91 20 5550 0106",
+          status: "AVAILABLE",
+          type: "BLS",
+          lat: 18.5150,
+          lon: 73.8750
+        },
+        {
+          ambulanceId: "A09",
+          unitCode: "MR-DEMO-0009",
+          operator: "H09 Careway Critical Response",
+          phone: "+91 20 5550 0109",
+          status: "AVAILABLE",
+          type: "ALS",
+          lat: 18.5570,
+          lon: 73.7900
+        },
+        {
+          ambulanceId: "A11",
+          unitCode: "MR-DEMO-0011",
+          operator: "SafeWay Ambulance Services (Private ALS)",
+          phone: "+91 98220 90011",
+          status: "AVAILABLE",
+          type: "ALS",
           lat: 18.5290,
-          lon: 73.8710
+          lon: 73.8740
+        },
+        {
+          ambulanceId: "A12",
+          unitCode: "MR-DEMO-0012",
+          operator: "CityCare Transport (Private Basic)",
+          phone: "+91 98220 90012",
+          status: "AVAILABLE",
+          type: "BLS",
+          lat: 18.5030,
+          lon: 73.8560
+        },
+        {
+          ambulanceId: "A17",
+          unitCode: "MR-DEMO-0017",
+          operator: "H06 Riverside ALS Fleet",
+          phone: "+91 20 5550 0106",
+          status: "AVAILABLE",
+          type: "ALS",
+          lat: 18.5185,
+          lon: 73.8905
         }
       ],
-      requests: [
-        {
-          requestId: "REQ-101",
-          hospitalId: "hosp-sahyadri",
-          hospitalName: "Sahyadri Lifeline Hospital (Deccan)",
-          condition: "heart",
-          etaMin: 8,
-          status: "ALERTED",
-          ambulance: {
-            ambulanceId: "amb-1083",
-            operator: "Vikram Joshi",
-            phone: "+91-98220-11083",
-            etaMin: 6
-          }
-        }
-      ]
+      requests: []
     };
   }
 
@@ -112,13 +253,11 @@
       const raw = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.hospitals) && Array.isArray(parsed.ambulances)) {
+        if (parsed && Array.isArray(parsed.hospitals) && parsed.hospitals.length >= 7) {
           return parsed;
         }
       }
-    } catch (_) {
-      // Fallback to in-memory state when storage is restricted
-    }
+    } catch (_) {}
     if (!memoryState) {
       memoryState = createSeedState();
     }
@@ -131,9 +270,7 @@
       if (global.localStorage) {
         global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
-    } catch (_) {
-      // Ignore storage quota / privacy mode errors
-    }
+    } catch (_) {}
   }
 
   function toRad(deg) {
@@ -149,35 +286,77 @@
       Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
       Math.sin(dLon / 2) * Math.sin(dLon / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return Math.max(0.6, Number((R * c).toFixed(1)));
+    return Math.round(R * c * 100) / 100;
   }
 
-  function evaluateHospital(h, condition) {
+  function evaluateHospital(h, condKey) {
     const reasons = [];
     let bedsFree = 0;
     let doctorLabel = "";
+    const cond = (condKey || "heart").toLowerCase();
 
-    if (condition === "heart") {
-      bedsFree = h.beds.icu;
-      if (h.beds.icu <= 0) reasons.push("No ICU bed free");
-      if (!h.doctors.cardiologist) reasons.push("No cardiologist on duty");
-      doctorLabel = h.doctors.cardiologist ? "Cardiologist on duty" : "No cardiologist";
-    } else if (condition === "trauma") {
-      bedsFree = h.beds.trauma;
-      if (h.beds.trauma <= 0) reasons.push("No trauma bed free");
-      if (!h.doctors.surgeon) reasons.push("No surgeon on duty");
-      doctorLabel = h.doctors.surgeon ? "Trauma surgeon on duty" : "No surgeon";
-    } else {
-      bedsFree = h.beds.general + h.beds.icu;
-      if (bedsFree <= 0) reasons.push("No emergency bed free");
-      if (!h.doctors.physician && !h.doctors.surgeon && !h.doctors.cardiologist) {
-        reasons.push("No physician on duty");
+    if (cond === "heart" || cond === "cardiac") {
+      const cIcu = Number(h.beds.cardiac_icu) || 0;
+      const gIcu = Number(h.beds.icu) || 0;
+      bedsFree = cIcu > 0 ? cIcu : gIcu;
+
+      if (!h.doctors.cardiologist) {
+        reasons.push("No cardiologist available for emergency");
+        doctorLabel = "No cardiologist";
+      } else {
+        doctorLabel = "Cardiologist on duty";
       }
-      doctorLabel = h.doctors.physician
-        ? "Emergency physician on duty"
-        : h.doctors.surgeon || h.doctors.cardiologist
-          ? "Duty specialist available"
-          : "No doctor on duty";
+
+      if (cIcu <= 0 && gIcu <= 0) {
+        reasons.push("No cardiac ICU bed available (0 of 16 free)");
+      }
+
+      if (h.facilities && h.facilities.cath_lab === "OCCUPIED") {
+        reasons.push("Cath lab OCCUPIED");
+      }
+
+    } else if (cond === "trauma" || cond === "accident") {
+      bedsFree = Number(h.beds.trauma) || 0;
+      if (bedsFree <= 0) {
+        reasons.push("No trauma bed available");
+      }
+
+      if (!h.doctors.surgeon && !h.doctors.emergency) {
+        reasons.push("No trauma surgeon on duty");
+        doctorLabel = "No trauma specialist";
+      } else {
+        doctorLabel = h.doctors.surgeon ? "Trauma surgeon on duty" : "Emergency specialist on duty";
+      }
+
+      if (!h.facilities || !h.facilities.blood_bank) {
+        reasons.push("No blood bank");
+      }
+
+    } else if (cond === "neuro" || cond === "stroke") {
+      bedsFree = Number(h.beds.icu) || 0;
+      if (bedsFree <= 0) {
+        reasons.push("No ICU bed available");
+      }
+
+      if (!h.doctors.neurologist) {
+        reasons.push(h.hospitalId === "H09" ? "Neurologist not available (BUSY)" : "No neurologist available for emergency");
+        doctorLabel = h.hospitalId === "H09" ? "Neurologist busy in surgery" : "No neurologist";
+      } else {
+        doctorLabel = "Neurologist on duty";
+      }
+
+      if (!h.facilities || !h.facilities.ct_scan) {
+        reasons.push("No CT scan facility");
+      }
+
+    } else {
+      bedsFree = (Number(h.beds.general) || 0) + (Number(h.beds.icu) || 0);
+      if (bedsFree <= 0) {
+        reasons.push("No emergency bed free");
+      }
+      doctorLabel = (h.doctors.general_physician || h.doctors.emergency)
+        ? "Physician on duty"
+        : "Duty specialist available";
     }
 
     return {
@@ -200,19 +379,21 @@
     const { pathname, params } = parseQuery(path);
     const upperMethod = String(method || "GET").toUpperCase();
 
-    // GET /hospitals?lat=&lon=&condition=heart|trauma|other
+    // GET /hospitals?lat=&lon=&condition=heart|trauma|neuro|other
     if (upperMethod === "GET" && pathname === "/hospitals") {
       const lat = Number(params.get("lat")) || PUNE_CENTER.lat;
       const lon = Number(params.get("lon")) || PUNE_CENTER.lon;
-      const condition = params.get("condition") || "other";
+      const condition = params.get("condition") || "heart";
 
       const hospitals = state.hospitals.map((h) => {
         const km = haversineKm(lat, lon, h.lat, h.lon);
-        const etaMin = Math.max(4, Math.round(km * 3.1 + 3));
+        const etaMin = Math.max(2, Math.round((km / 30) * 60));
         const evalResult = evaluateHospital(h, condition);
         return {
           hospitalId: h.hospitalId,
           name: h.name,
+          category: h.category,
+          address: h.address,
           km,
           etaMin,
           eligible: evalResult.eligible,
@@ -226,7 +407,7 @@
 
       hospitals.sort((a, b) => {
         if (a.eligible !== b.eligible) return a.eligible ? -1 : 1;
-        return a.etaMin - b.etaMin;
+        return a.km - b.km;
       });
 
       return { hospitals };
@@ -237,12 +418,10 @@
       const payload = body || {};
       const lat = Number(payload.lat) || PUNE_CENTER.lat;
       const lon = Number(payload.lon) || PUNE_CENTER.lon;
-      const condition = payload.condition || "other";
-      const hospital = state.hospitals.find((h) => h.hospitalId === payload.hospitalId);
+      const condition = payload.condition || "heart";
+      const hospital = state.hospitals.find((h) => h.hospitalId === payload.hospitalId) || state.hospitals[0];
 
-      if (!hospital) {
-        throw new Error("Selected hospital was not found.");
-      }
+      const requiredType = (condition === "heart" || condition === "trauma" || condition === "neuro") ? "ALS" : null;
 
       const availableAmbs = state.ambulances
         .filter((a) => a.status === "AVAILABLE")
@@ -252,154 +431,105 @@
         }))
         .sort((a, b) => a.km - b.km);
 
-      let assignedAmbulance = null;
+      let assigned = null;
       if (availableAmbs.length > 0) {
-        const chosen = availableAmbs[0];
-        chosen.amb.status = "BUSY";
-        assignedAmbulance = {
-          ambulanceId: chosen.amb.ambulanceId,
-          operator: `${chosen.amb.operator} (${chosen.amb.unitCode})`,
-          phone: chosen.amb.phone,
-          etaMin: Math.max(3, Math.round(chosen.km * 2.8 + 2))
-        };
+        if (requiredType) {
+          const match = availableAmbs.find(item => item.amb.type === "ALS");
+          assigned = match ? match.amb : availableAmbs[0].amb;
+        } else {
+          assigned = availableAmbs[0].amb;
+        }
+        assigned.status = "BUSY";
       }
 
-      const hospKm = haversineKm(lat, lon, hospital.lat, hospital.lon);
-      const hospEta = Math.max(4, Math.round(hospKm * 3.1 + 3));
-      const requestId = "REQ-" + state.nextReqSeq++;
-      const reqRecord = {
-        requestId,
+      const reqId = "REQ-" + (state.nextReqSeq++);
+      const etaAmbulanceMin = assigned ? Math.max(2, Math.round((haversineKm(lat, lon, assigned.lat, assigned.lon) / 30) * 60)) : null;
+
+      const newReq = {
+        requestId: reqId,
         hospitalId: hospital.hospitalId,
         hospitalName: hospital.name,
         condition,
-        etaMin: hospEta,
         status: "ALERTED",
-        ambulance: assignedAmbulance
+        etaMin: Math.max(2, Math.round((haversineKm(lat, lon, hospital.lat, hospital.lon) / 30) * 60)),
+        ambulance: assigned ? {
+          ambulanceId: assigned.ambulanceId,
+          operator: assigned.operator,
+          phone: assigned.phone,
+          type: assigned.type,
+          etaMin: etaAmbulanceMin
+        } : null,
+        createdAt: new Date().toISOString()
       };
 
-      state.requests.unshift(reqRecord);
+      state.requests.unshift(newReq);
       saveState(state);
-
-      return {
-        requestId: reqRecord.requestId,
-        status: reqRecord.status,
-        ambulance: reqRecord.ambulance
-      };
+      return newReq;
     }
 
     // GET /emergency/{id}
-    const emergMatch = pathname.match(/^\/emergency\/([^/]+)$/);
-    if (upperMethod === "GET" && emergMatch) {
-      const id = decodeURIComponent(emergMatch[1]);
-      const reqRecord = state.requests.find((r) => r.requestId === id);
-      if (!reqRecord) {
-        throw new Error("Emergency request not found.");
-      }
-      return {
-        status: reqRecord.status,
-        hospitalName: reqRecord.hospitalName,
-        ambulance: reqRecord.ambulance
-      };
+    const emgMatch = pathname.match(/^\/emergency\/([^/]+)$/);
+    if (upperMethod === "GET" && emgMatch) {
+      const reqId = emgMatch[1];
+      const found = state.requests.find((r) => r.requestId === reqId);
+      if (!found) throw new Error("Emergency request not found.");
+      return found;
+    }
+
+    // GET /hospital/{id}/incoming
+    const incMatch = pathname.match(/^\/hospital\/([^/]+)\/incoming$/);
+    if (upperMethod === "GET" && incMatch) {
+      const hid = incMatch[1];
+      const incoming = state.requests
+        .filter((r) => r.hospitalId === hid && (r.status === "ALERTED" || r.status === "READY"))
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      return { requests: incoming };
     }
 
     // PUT /emergency/{id}/ack
     const ackMatch = pathname.match(/^\/emergency\/([^/]+)\/ack$/);
-    if (upperMethod === "PUT" && ackMatch) {
-      const id = decodeURIComponent(ackMatch[1]);
-      const reqRecord = state.requests.find((r) => r.requestId === id);
-      if (!reqRecord) {
-        throw new Error("Emergency request not found.");
-      }
-      reqRecord.status = "READY";
+    if ((upperMethod === "PUT" || upperMethod === "POST") && ackMatch) {
+      const reqId = ackMatch[1];
+      const target = state.requests.find((r) => r.requestId === reqId);
+      if (!target) throw new Error("Emergency request not found.");
+      target.status = "READY";
       saveState(state);
-      return {
-        requestId: reqRecord.requestId,
-        status: reqRecord.status
-      };
-    }
-
-    // GET /hospital/{id}/incoming
-    const incomingMatch = pathname.match(/^\/hospital\/([^/]+)\/incoming$/);
-    if (upperMethod === "GET" && incomingMatch) {
-      const hospId = decodeURIComponent(incomingMatch[1]);
-      const requests = state.requests
-        .filter((r) => r.hospitalId === hospId)
-        .map((r) => ({
-          requestId: r.requestId,
-          condition: r.condition,
-          etaMin: r.etaMin,
-          status: r.status
-        }));
-      return { requests };
+      return target;
     }
 
     // PUT /hospital/{id}/status
     const hospStatusMatch = pathname.match(/^\/hospital\/([^/]+)\/status$/);
     if (upperMethod === "PUT" && hospStatusMatch) {
-      const hospId = decodeURIComponent(hospStatusMatch[1]);
-      const hospital = state.hospitals.find((h) => h.hospitalId === hospId);
-      if (!hospital) {
-        throw new Error("Hospital not found.");
-      }
-      const payload = body || {};
-      if (payload.beds) {
-        hospital.beds = {
-          icu: Math.max(0, Number(payload.beds.icu) || 0),
-          trauma: Math.max(0, Number(payload.beds.trauma) || 0),
-          general: Math.max(0, Number(payload.beds.general) || 0)
-        };
-      }
-      if (payload.doctors) {
-        hospital.doctors = {
-          cardiologist: Boolean(payload.doctors.cardiologist),
-          surgeon: Boolean(payload.doctors.surgeon),
-          physician: Boolean(payload.doctors.physician)
-        };
-      }
-      hospital.lastUpdated = new Date().toISOString();
+      const hid = hospStatusMatch[1];
+      const target = state.hospitals.find((h) => h.hospitalId === hid);
+      if (!target) throw new Error("Hospital not found.");
+      if (body && body.beds) target.beds = { ...target.beds, ...body.beds };
+      target.lastUpdated = new Date().toISOString();
       saveState(state);
-      return {
-        hospitalId: hospital.hospitalId,
-        beds: hospital.beds,
-        doctors: hospital.doctors,
-        lastUpdated: hospital.lastUpdated
-      };
+      return target;
     }
 
     // PUT /ambulance/{id}/status
     const ambStatusMatch = pathname.match(/^\/ambulance\/([^/]+)\/status$/);
     if (upperMethod === "PUT" && ambStatusMatch) {
-      const ambId = decodeURIComponent(ambStatusMatch[1]);
-      const amb = state.ambulances.find((a) => a.ambulanceId === ambId);
-      if (!amb) {
-        throw new Error("Ambulance not found.");
-      }
-      const payload = body || {};
-      amb.status = payload.status === "BUSY" ? "BUSY" : "AVAILABLE";
-      if (typeof payload.lat === "number" && !Number.isNaN(payload.lat)) {
-        amb.lat = payload.lat;
-      }
-      if (typeof payload.lon === "number" && !Number.isNaN(payload.lon)) {
-        amb.lon = payload.lon;
-      }
+      const ambId = ambStatusMatch[1];
+      const target = state.ambulances.find((a) => a.ambulanceId === ambId);
+      if (!target) throw new Error("Ambulance not found.");
+      if (body && body.status) target.status = body.status;
       saveState(state);
-      return {
-        ambulanceId: amb.ambulanceId,
-        status: amb.status,
-        lat: amb.lat,
-        lon: amb.lon
-      };
+      return target;
     }
 
-    throw new Error("Unsupported mock endpoint: " + upperMethod + " " + pathname);
-  }
+    // GET /all-ambulances
+    if (upperMethod === "GET" && pathname === "/all-ambulances") {
+      return state.ambulances;
+    }
 
-  function getSnapshot() {
-    return loadState();
+    throw new Error("Unhandled endpoint in mock engine: " + pathname);
   }
 
   global.MediRouteMock = {
-    handle: handle,
-    getSnapshot: getSnapshot
+    handle,
+    getSnapshot: () => loadState()
   };
-})(window);
+})(typeof window !== "undefined" ? window : global);

@@ -6,49 +6,103 @@
 
   const SEED_AMBULANCES = [
     {
-      ambulanceId: "AMB-01",
-      unitCode: "NSW-ALS-01",
-      operator: "NSW Metro Care Critical Care (ALS)",
-      phone: "+61-2-9800-0901",
+      ambulanceId: "A01",
+      unitCode: "MR-DEMO-0001",
+      operator: "H01 Sanjeevani ALS Unit (Critical Care)",
+      phone: "+91 20 5550 0101",
       status: "AVAILABLE",
-      lat: -33.8750,
-      lon: 151.2050
+      type: "ALS",
+      lat: 18.5230,
+      lon: 73.8520,
+      location: "Near Pune Station"
     },
     {
-      ambulanceId: "AMB-02",
-      unitCode: "NSW-BLS-02",
-      operator: "RapidAid City Emergency Transport",
-      phone: "+61-2-9800-0902",
+      ambulanceId: "A02",
+      unitCode: "MR-DEMO-0002",
+      operator: "H02 Heartline BLS Van (Emergency)",
+      phone: "+91 20 5550 0102",
       status: "AVAILABLE",
-      lat: -33.8820,
-      lon: 151.2150
+      type: "BLS",
+      lat: 18.5167,
+      lon: 73.8420,
+      location: "Deccan Gymkhana"
     },
     {
-      ambulanceId: "amb-1081",
-      unitCode: "MH-12-EM-1081",
-      operator: "Rohan Kulkarni",
-      phone: "+91-98220-11081",
+      ambulanceId: "A03",
+      unitCode: "MR-DEMO-0003",
+      operator: "H03 Lifebridge ALS Unit (Trauma)",
+      phone: "+91 20 5550 0103",
       status: "AVAILABLE",
-      lat: 18.5180,
-      lon: 73.8490
+      type: "ALS",
+      lat: 18.5510,
+      lon: 73.8800,
+      location: "Yerwada"
     },
     {
-      ambulanceId: "amb-1082",
-      unitCode: "MH-12-EM-1082",
-      operator: "Priya Deshmukh",
-      phone: "+91-98220-11082",
+      ambulanceId: "A04",
+      unitCode: "MR-DEMO-0004",
+      operator: "H04 Greenfield Basic Emergency Van",
+      phone: "+91 20 5550 0104",
       status: "AVAILABLE",
-      lat: 18.5085,
-      lon: 73.8380
+      type: "BLS",
+      lat: 18.5100,
+      lon: 73.8100,
+      location: "Kothrud"
     },
     {
-      ambulanceId: "amb-1083",
-      unitCode: "MH-12-EM-1083",
-      operator: "Vikram Joshi",
-      phone: "+91-98220-11083",
-      status: "BUSY",
+      ambulanceId: "A06",
+      unitCode: "MR-DEMO-0006",
+      operator: "H06 Riverside Emergency BLS",
+      phone: "+91 20 5550 0106",
+      status: "AVAILABLE",
+      type: "BLS",
+      lat: 18.5150,
+      lon: 73.8750,
+      location: "Camp"
+    },
+    {
+      ambulanceId: "A09",
+      unitCode: "MR-DEMO-0009",
+      operator: "H09 Careway Critical Response ALS",
+      phone: "+91 20 5550 0109",
+      status: "AVAILABLE",
+      type: "ALS",
+      lat: 18.5570,
+      lon: 73.7900,
+      location: "Baner"
+    },
+    {
+      ambulanceId: "A11",
+      unitCode: "MR-DEMO-0011",
+      operator: "SafeWay Ambulance Services (Private ALS)",
+      phone: "+91 98220 90011",
+      status: "AVAILABLE",
+      type: "ALS",
       lat: 18.5290,
-      lon: 73.8710
+      lon: 73.8740,
+      location: "Koregaon Park"
+    },
+    {
+      ambulanceId: "A12",
+      unitCode: "MR-DEMO-0012",
+      operator: "CityCare Transport (Private Basic)",
+      phone: "+91 98220 90012",
+      status: "AVAILABLE",
+      type: "BLS",
+      lat: 18.5030,
+      lon: 73.8560,
+      location: "Swargate"
+    },
+    {
+      ambulanceId: "A17",
+      unitCode: "MR-DEMO-0017",
+      operator: "H06 Riverside ALS Fleet",
+      phone: "+91 20 5550 0106",
+      status: "AVAILABLE",
+      type: "ALS",
+      lat: 18.5185,
+      lon: 73.8905,
+      location: "Camp East"
     }
   ];
 

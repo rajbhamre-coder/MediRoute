@@ -6,47 +6,53 @@
 
   const SEED_HOSPITALS = [
     {
-      hospitalId: "H-101",
-      name: "Sydney Royal Heart & Trauma Hospital",
-      beds: { icu: 4, trauma: 2, general: 12 },
-      doctors: { cardiologist: true, surgeon: true, physician: true }
-    },
-    {
-      hospitalId: "H-102",
-      name: "St Vincent Emergency & Surgical Centre",
-      beds: { icu: 0, trauma: 5, general: 10 },
-      doctors: { cardiologist: false, surgeon: true, physician: true }
-    },
-    {
-      hospitalId: "hosp-sahyadri",
-      name: "Sahyadri Lifeline Hospital (Deccan)",
-      beds: { icu: 4, trauma: 3, general: 12 },
-      doctors: { cardiologist: true, surgeon: true, physician: true }
-    },
-    {
-      hospitalId: "hosp-deenanath",
-      name: "Deenanath Care & Trauma Centre (Erandwane)",
-      beds: { icu: 2, trauma: 5, general: 8 },
-      doctors: { cardiologist: false, surgeon: true, physician: true }
-    },
-    {
-      hospitalId: "hosp-ruby",
-      name: "Ruby Hall Metro Clinic (Sassoon Road)",
-      beds: { icu: 3, trauma: 0, general: 5 },
+      hospitalId: "H01",
+      name: "Sanjeevani Multispeciality Hospital (Shivajinagar)",
+      beds: { icu: 4, trauma: 3, general: 35 },
       doctors: { cardiologist: true, surgeon: false, physician: true }
     },
     {
-      hospitalId: "hosp-jehangir",
-      name: "Jehangir City Emergency Unit (Bund Garden)",
-      beds: { icu: 0, trauma: 0, general: 0 },
-      doctors: { cardiologist: false, surgeon: false, physician: false }
+      hospitalId: "H02",
+      name: "Heartline Cardiac Centre (Deccan)",
+      beds: { icu: 2, trauma: 0, general: 14 },
+      doctors: { cardiologist: true, surgeon: true, physician: true }
+    },
+    {
+      hospitalId: "H03",
+      name: "Lifebridge Trauma Centre (Yerwada)",
+      beds: { icu: 3, trauma: 6, general: 10 },
+      doctors: { cardiologist: false, surgeon: true, physician: true }
+    },
+    {
+      hospitalId: "H05",
+      name: "Apex Neuro & Multispeciality (Aundh)",
+      beds: { icu: 5, trauma: 2, general: 18 },
+      doctors: { cardiologist: false, surgeon: true, physician: true }
+    },
+    {
+      hospitalId: "H06",
+      name: "Riverside Cardiac Institute (Camp)",
+      beds: { icu: 1, trauma: 0, general: 9 },
+      doctors: { cardiologist: true, surgeon: false, physician: true }
+    },
+    {
+      hospitalId: "H07",
+      name: "Metro Trauma & Ortho Centre (Hadapsar)",
+      beds: { icu: 2, trauma: 7, general: 12 },
+      doctors: { cardiologist: false, surgeon: true, physician: true }
+    },
+    {
+      hospitalId: "H09",
+      name: "Careway Multispeciality Hospital (Baner)",
+      beds: { icu: 6, trauma: 4, general: 48 },
+      doctors: { cardiologist: true, surgeon: true, physician: true }
     }
   ];
 
   const state = {
-    selectedHospitalId: (typeof USE_MOCK !== "undefined" && !USE_MOCK) ? "H-101" : "hosp-sahyadri",
-    beds: { icu: 4, trauma: 2, general: 12 },
-    doctors: { cardiologist: true, surgeon: true, physician: true },
+    selectedHospitalId: "H01",
+    beds: { icu: 4, trauma: 3, general: 35 },
+    doctors: { cardiologist: true, surgeon: false, physician: true },
     pollTimer: null
   };
 
@@ -142,9 +148,10 @@
   }
 
   function formatConditionLabel(cond) {
-    if (cond === "heart") return "Heart attack";
-    if (cond === "trauma") return "Accident / surgery";
-    return "Other emergency";
+    if (cond === "heart") return "Heart attack / Cardiac";
+    if (cond === "trauma") return "Accident / Trauma";
+    if (cond === "neuro") return "Stroke / Neurological";
+    return "General medical emergency";
   }
 
   function renderIncoming(requests) {
