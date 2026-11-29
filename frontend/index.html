@@ -9,6 +9,9 @@
   <script defer src="js/config.js"></script>
   <script defer src="js/mock.js"></script>
   <script defer src="js/api.js"></script>
+  <script defer src="js/aws-auth-bundle.js?v=7"></script>
+  <script defer src="js/demo-profile.js"></script>
+  <script defer src="js/auth-controller.js?v=7"></script>
   <script defer src="js/patient.js"></script>
 </head>
 <body>
@@ -151,6 +154,23 @@
             </svg>
             <span>Find Hospital</span>
           </a>
+
+          <!-- Authentication & Medical Profile Actions -->
+          <button type="button" id="auth-login-btn" class="btn btn-login-nav" aria-label="Log in to MediRoute">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Log in</span>
+          </button>
+
+          <span id="auth-guest-pill" class="badge badge-guest" style="display:none;" title="Active Guest Session">Guest</span>
+
+          <div id="auth-profile-wrap" class="auth-profile-wrap" style="display:none;" title="View Medical Profile">
+            <button type="button" id="auth-profile-btn" class="profile-avatar-btn" aria-label="Open Medical History Profile">
+              <span id="auth-profile-initials">U</span>
+            </button>
+          </div>
 
           <button type="button" id="mobile-menu-btn" class="icon-btn menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -770,5 +790,471 @@
       <path d="m18 15-6-6-6 6"/>
     </svg>
   </button>
+
+  <!-- ========================================================================= -->
+  <!-- AUTHENTICATION & MEDICAL PROFILE MODALS (AWS COGNITO + DYNAMODB)          -->
+  <!-- ========================================================================= -->
+
+  <!-- Modal 1: Auth Hub (3 Options: Register, Use Demo, Use as Guest) -->
+  <div id="modal-auth-hub" class="auth-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="auth-modal-card">
+      <div class="auth-modal-header">
+        <div class="auth-modal-title-wrap">
+          <span class="auth-logo-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            MediRoute Auth
+          </span>
+          <h2 id="auth-modal-title" class="auth-modal-title">Emergency Access &amp; Profile</h2>
+        </div>
+        <button type="button" class="modal-close-trigger modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div id="auth-feedback" class="alert-banner" style="display:none;" role="alert"></div>
+
+      <!-- TAB 1: 3 Options Hub -->
+      <div id="tab-auth-select" class="auth-tab-panel is-active">
+        <p class="auth-subtext">Choose how you want to use MediRoute today:</p>
+        <div class="auth-options-grid">
+          <!-- Option A: Register -->
+          <div id="opt-open-register" class="auth-option-card" role="button" tabindex="0">
+            <div class="auth-option-icon auth-icon-primary">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <line x1="19" y1="8" x2="19" y2="14"/>
+                <line x1="22" y1="11" x2="16" y2="11"/>
+              </svg>
+            </div>
+            <div class="auth-option-body">
+              <div class="auth-option-title-row">
+                <span class="auth-option-title">1. Register / Sign In</span>
+                <span class="badge badge-primary">AWS Cloud</span>
+              </div>
+              <p class="auth-option-desc">Create a real account verified by AWS Cognito. Store your medical profile securely in DynamoDB so ER doctors receive critical triage alerts before you arrive.</p>
+            </div>
+          </div>
+
+          <!-- Option B: Demo Mode -->
+          <div id="opt-use-demo" class="auth-option-card" role="button" tabindex="0">
+            <div class="auth-option-icon auth-icon-warning">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 2v7.31L4.69 15.6a2 2 0 0 0 1.54 3.4h15.54a2 2 0 0 0 1.54-3.4L18 9.31V2"/>
+                <line x1="8" y1="2" x2="16" y2="2"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+            </div>
+            <div class="auth-option-body">
+              <div class="auth-option-title-row">
+                <span class="auth-option-title">2. Use Demo</span>
+                <span class="badge badge-ready">Instant Preview</span>
+              </div>
+              <p class="auth-option-desc">Explore the complete website immediately with Rahul Sharma's sample medical profile (blood group B+, severe Penicillin allergy, Warfarin, cardiac stent). No AWS calls.</p>
+            </div>
+          </div>
+
+          <!-- Option C: Guest Mode -->
+          <div id="opt-use-guest" class="auth-option-card" role="button" tabindex="0">
+            <div class="auth-option-icon auth-icon-info">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4"/>
+                <path d="M12 8h.01"/>
+              </svg>
+            </div>
+            <div class="auth-option-body">
+              <div class="auth-option-title-row">
+                <span class="auth-option-title">3. Use as Guest</span>
+                <span class="badge badge-warning">Zero Signup</span>
+              </div>
+              <p class="auth-option-desc">No email or password required. Enter your name and route straight to emergency hospital triage. Kept in temporary session memory only.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Register Form (AWS Cognito) -->
+      <div id="tab-register-form" class="auth-tab-panel">
+        <h3 class="auth-form-title">Create Account</h3>
+        <p class="auth-subtext">Step 1 of 3: Enter your email and choose a secure password.</p>
+        <form id="form-register" class="auth-form-fields" novalidate>
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email Address *</label>
+            <input type="email" id="reg-email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password *</label>
+            <input type="password" id="reg-password" class="form-input" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="new-password">
+            <small class="form-hint">Must be at least 8 characters with uppercase, lowercase, numbers, and symbols.</small>
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm-password" class="form-label">Confirm Password *</label>
+            <input type="password" id="reg-confirm-password" class="form-input" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="new-password">
+          </div>
+          <button type="submit" id="reg-submit-btn" class="btn btn-primary btn-block">Sign Up with Cognito</button>
+        </form>
+        <div class="auth-switch-links">
+          <span>Already have an account? <button type="button" id="link-switch-to-login" class="btn-text-link">Log in</button></span>
+          <button type="button" id="btn-back-to-select" class="btn-text-link">&larr; Back to all options</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: Sign In Form (AWS Cognito) -->
+      <div id="tab-login-form" class="auth-tab-panel">
+        <h3 class="auth-form-title">Log In to Your Account</h3>
+        <p class="auth-subtext">Sign in with your Cognito User Pool credentials.</p>
+        <form id="form-login" class="auth-form-fields" novalidate>
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email Address *</label>
+            <input type="email" id="login-email" class="form-input" placeholder="you@example.com" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <div class="label-with-link">
+              <label for="login-password" class="form-label">Password *</label>
+              <button type="button" id="link-forgot-password" class="btn-text-link">Forgot password?</button>
+            </div>
+            <input type="password" id="login-password" class="form-input" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="current-password">
+          </div>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Log In</button>
+        </form>
+        <div class="auth-switch-links">
+          <span>Don't have an account? <button type="button" id="link-switch-to-register" class="btn-text-link">Register</button></span>
+          <button type="button" class="btn-text-link modal-back-to-options">&larr; Back to all options</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: Email Verification Code (AWS Cognito) -->
+      <div id="tab-verify-code" class="auth-tab-panel">
+        <h3 class="auth-form-title">Verify Email Address</h3>
+        <p class="auth-subtext">Step 2 of 3: We sent a 6-digit confirmation code to <strong id="verify-email-display">your email</strong>. Enter it below to confirm your account.</p>
+        <form id="form-verify-code" class="auth-form-fields" novalidate>
+          <div class="form-group">
+            <label for="verification-code-input" class="form-label">Confirmation Code *</label>
+            <input type="text" id="verification-code-input" class="form-input code-input" placeholder="123456" maxlength="6" inputmode="numeric" required autofocus>
+          </div>
+          <button type="submit" id="verify-submit-btn" class="btn btn-primary btn-block">Confirm &amp; Continue</button>
+          <button type="button" id="btn-resend-code" class="btn btn-secondary-outline btn-block">Resend Code</button>
+        </form>
+      </div>
+
+      <!-- TAB 5: Forgot Password Reset (AWS Cognito) -->
+      <div id="tab-forgot-password" class="auth-tab-panel">
+        <h3 class="auth-form-title">Reset Your Password</h3>
+        <p class="auth-subtext">Enter your account email to receive a password reset verification code.</p>
+        <form id="form-forgot-password" class="auth-form-fields" novalidate>
+          <div class="form-group">
+            <label for="forgot-email" class="form-label">Email Address *</label>
+            <input type="email" id="forgot-email" class="form-input" placeholder="you@example.com" required>
+          </div>
+          <div id="forgot-reset-fields" style="display:none;">
+            <div class="form-group">
+              <label for="forgot-code" class="form-label">Reset Code *</label>
+              <input type="text" id="forgot-code" class="form-input code-input" placeholder="123456" maxlength="6" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label for="forgot-new-password" class="form-label">New Password *</label>
+              <input type="password" id="forgot-new-password" class="form-input" placeholder="New strong password">
+            </div>
+          </div>
+          <button type="submit" id="forgot-submit-btn" class="btn btn-primary btn-block">Send Reset Code / Update Password</button>
+        </form>
+        <div class="auth-switch-links">
+          <button type="button" class="btn-text-link modal-back-to-options">&larr; Back to login</button>
+        </div>
+      </div>
+
+      <!-- TAB 6: Guest Form -->
+      <div id="tab-guest-form" class="auth-tab-panel">
+        <h3 class="auth-form-title">Continue as Guest</h3>
+        <p class="auth-subtext">Provide your name to proceed directly with live emergency hospital routing.</p>
+        <form id="form-guest" class="auth-form-fields">
+          <div class="form-group">
+            <label for="guest-name-input" class="form-label">Patient / Contact Name *</label>
+            <input type="text" id="guest-name-input" class="form-input" placeholder="e.g. Ramesh Kulkarni" required>
+          </div>
+          <div class="form-group">
+            <label for="guest-phone-input" class="form-label">Emergency Phone (Optional)</label>
+            <input type="tel" id="guest-phone-input" class="form-input" placeholder="e.g. +91 98765 43210">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Start Emergency Routing &rarr;</button>
+        </form>
+        <div class="auth-switch-links">
+          <button type="button" class="btn-text-link modal-back-to-options">&larr; Back to all options</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Medical Profile Form (Step 3 / Edit) -->
+  <div id="modal-profile-form" class="auth-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="med-form-title">
+    <div class="auth-modal-card auth-modal-card-lg">
+      <div class="auth-modal-header">
+        <div class="auth-modal-title-wrap">
+          <span class="auth-logo-pill">ðŸ©º Self-Reported History</span>
+          <h2 id="med-form-title" class="auth-modal-title">Emergency Medical Profile</h2>
+        </div>
+        <button type="button" class="modal-close-trigger modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <p class="auth-subtext">
+        All fields are optional. Use the quick-tap chips with minimal typing. Stored directly in Amazon DynamoDB and transmitted to hospital triage only when an emergency is alerted.
+      </p>
+
+      <form id="form-medical-profile" class="med-profile-form">
+        <!-- 1. Demographics -->
+        <fieldset class="med-form-section">
+          <legend class="med-section-legend">1. Patient Information</legend>
+          <div class="med-inputs-grid-3">
+            <div class="form-group">
+              <label for="med-fullname" class="form-label">Full Name</label>
+              <input type="text" id="med-fullname" class="form-input" placeholder="e.g. Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label for="med-age" class="form-label">Age (Years)</label>
+              <input type="number" id="med-age" class="form-input" placeholder="e.g. 52" min="0" max="130">
+            </div>
+            <div class="form-group">
+              <label for="med-weight" class="form-label">Weight (kg)</label>
+              <input type="number" id="med-weight" class="form-input" placeholder="e.g. 78" min="0" max="300">
+            </div>
+          </div>
+          <div class="med-inputs-grid-2">
+            <div class="form-group">
+              <label for="med-gender" class="form-label">Gender</label>
+              <select id="med-gender" class="form-select">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say" selected>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="med-pregnancy" class="form-label">Pregnancy Status (if applicable)</label>
+              <select id="med-pregnancy" class="form-select">
+                <option value="None" selected>None / Not applicable</option>
+                <option value="1st Trimester">1st Trimester</option>
+                <option value="2nd Trimester">2nd Trimester</option>
+                <option value="3rd Trimester">3rd Trimester</option>
+                <option value="High Risk Pregnancy">High Risk Pregnancy</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. Blood Group -->
+        <fieldset class="med-form-section">
+          <legend class="med-section-legend">2. Blood Group (Single selection)</legend>
+          <div id="group-blood" class="med-chip-group" data-multi="false">
+            <button type="button" class="chip-btn" data-value="A+">A+</button>
+            <button type="button" class="chip-btn" data-value="A-">A-</button>
+            <button type="button" class="chip-btn" data-value="B+">B+</button>
+            <button type="button" class="chip-btn" data-value="B-">B-</button>
+            <button type="button" class="chip-btn" data-value="AB+">AB+</button>
+            <button type="button" class="chip-btn" data-value="AB-">AB-</button>
+            <button type="button" class="chip-btn" data-value="O+">O+</button>
+            <button type="button" class="chip-btn" data-value="O-">O-</button>
+            <button type="button" class="chip-btn is-selected" data-value="Don't know">Don't know</button>
+          </div>
+        </fieldset>
+
+        <!-- 3. Allergies -->
+        <fieldset class="med-form-section">
+          <legend class="med-section-legend">3. Known Allergies (Select all that apply)</legend>
+          <div id="group-allergies" class="med-chip-group" data-multi="true">
+            <button type="button" class="chip-btn" data-value="Penicillin">Penicillin</button>
+            <button type="button" class="chip-btn" data-value="Sulfa drugs">Sulfa drugs</button>
+            <button type="button" class="chip-btn" data-value="Aspirin / NSAIDs">Aspirin / NSAIDs</button>
+            <button type="button" class="chip-btn" data-value="Latex">Latex</button>
+            <button type="button" class="chip-btn" data-value="Insect stings">Insect stings</button>
+            <button type="button" class="chip-btn" data-value="Contrast dye">Contrast dye</button>
+            <button type="button" class="chip-btn" data-value="Peanuts / Nuts">Peanuts / Nuts</button>
+            <button type="button" class="chip-btn is-selected" data-value="None / Not sure">None / Not sure</button>
+          </div>
+          <div class="form-group" style="margin-top: 8px;">
+            <input type="text" id="med-allergies-other" class="form-input" placeholder="Other specific allergies (e.g. eggs, iodine, severe reactions)...">
+          </div>
+        </fieldset>
+
+        <!-- 4. Current Medicines -->
+        <fieldset class="med-form-section">
+          <legend class="med-section-legend">4. Current Medicines (Crucial for ER)</legend>
+          <div id="group-medicines" class="med-chip-group" data-multi="true">
+            <button type="button" class="chip-btn" data-value="Blood thinners (Warfarin/Heparin/Aspirin)">Blood thinners (Warfarin/Heparin)</button>
+            <button type="button" class="chip-btn" data-value="Insulin / Diabetes meds">Insulin / Diabetes meds</button>
+            <button type="button" class="chip-btn" data-value="Heart / BP tablets">Heart / BP tablets</button>
+            <button type="button" class="chip-btn" data-value="Asthma inhalers">Asthma inhalers</button>
+            <button type="button" class="chip-btn" data-value="Chemotherapy">Chemotherapy</button>
+            <button type="button" class="chip-btn" data-value="Anticonvulsants">Anticonvulsants</button>
+            <button type="button" class="chip-btn is-selected" data-value="None / Not sure">None / Not sure</button>
+          </div>
+          <div class="form-group" style="margin-top: 8px;">
+            <input type="text" id="med-medicines-other" class="form-input" placeholder="Other daily prescriptions &amp; dosages...">
+          </div>
+        </fieldset>
+
+        <!-- 5. Ongoing Conditions -->
+        <fieldset class="med-form-section">
+          <legend class="med-section-legend">5. Ongoing Conditions</legend>
+          <div id="group-conditions" class="med-chip-group" data-multi="true">
+            <button type="button" class="chip-btn" data-value="Diabetes">Diabetes</button>
+            <button type="button" class="chip-btn" data-value="Hypertension (High BP)">Hypertension (High BP)</button>
+            <button type="button" class="chip-btn" data-value="Asthma / COPD">Asthma / COPD</button>
+            <button type="button" class="chip-btn" data-value="Epilepsy / Seizures">Epilepsy / Seizures</button>
+            <button type="button" class="chip-btn" data-value="Heart disease">Heart disease</button>
+            <button type="button" class="chip-btn" data-value="Kidney disease">Kidney disease</button>
+            <button type="button" class="chip-btn" data-value="Thyroid disorder">Thyroid disorder</button>
+            <button type="button" class="chip-btn is-selected" data-value="None / Not sure">None / Not sure</button>
+          </div>
+          <div class="form-group" style="margin-top: 8px;">
+            <input type="text" id="med-conditions-other" class="form-input" placeholder="Other medical conditions...">
+          </div>
+        </fieldset>
+
+        <!-- 6. Major Past Illnesses & Surgeries -->
+        <fieldset class="med-form-section">
+          <legend class="med-section-legend">6. Major Past Illnesses / Surgeries (with Year)</legend>
+          <div id="group-surgeries" class="med-chip-group" data-multi="true">
+            <button type="button" class="chip-btn" data-value="Heart attack (MI)">Heart attack</button>
+            <button type="button" class="chip-btn" data-value="Stroke / TIA">Stroke</button>
+            <button type="button" class="chip-btn" data-value="Cancer">Cancer</button>
+            <button type="button" class="chip-btn" data-value="Tuberculosis (TB)">Tuberculosis (TB)</button>
+            <button type="button" class="chip-btn" data-value="Organ transplant">Organ transplant</button>
+            <button type="button" class="chip-btn" data-value="Major bypass / surgery">Major surgery / Bypass</button>
+            <button type="button" class="chip-btn is-selected" data-value="None / Not sure">None / Not sure</button>
+          </div>
+          <div class="form-group" style="margin-top: 8px;">
+            <input type="text" id="med-surgeries-other" class="form-input" placeholder="Details and years (e.g. Heart attack 2020, Appendectomy 2018)...">
+          </div>
+        </fieldset>
+
+        <!-- 7. Implants & Devices -->
+        <fieldset class="med-form-section">
+          <legend class="med-section-legend">7. Implants &amp; Medical Devices</legend>
+          <div id="group-implants" class="med-chip-group" data-multi="true">
+            <button type="button" class="chip-btn" data-value="Cardiac pacemaker">Cardiac pacemaker</button>
+            <button type="button" class="chip-btn" data-value="Coronary stent">Coronary stent</button>
+            <button type="button" class="chip-btn" data-value="Metal implant / Joint">Metal implant / Orthopedic</button>
+            <button type="button" class="chip-btn" data-value="Ventricular shunt">Ventricular shunt</button>
+            <button type="button" class="chip-btn" data-value="Cochlear implant">Cochlear implant</button>
+            <button type="button" class="chip-btn is-selected" data-value="None / Not sure">None / Not sure</button>
+          </div>
+          <div class="form-group" style="margin-top: 8px;">
+            <input type="text" id="med-implants-other" class="form-input" placeholder="Other implants (e.g. titanium pins, artificial heart valve)...">
+          </div>
+        </fieldset>
+
+        <!-- 8. Emergency Contact -->
+        <fieldset class="med-form-section">
+          <legend class="med-section-legend">8. Emergency Contact</legend>
+          <div class="med-inputs-grid-3">
+            <div class="form-group">
+              <label for="med-contact-name" class="form-label">Contact Name</label>
+              <input type="text" id="med-contact-name" class="form-input" placeholder="e.g. Priya Sharma">
+            </div>
+            <div class="form-group">
+              <label for="med-contact-phone" class="form-label">Phone Number</label>
+              <input type="tel" id="med-contact-phone" class="form-input" placeholder="e.g. +91 98220 12345">
+            </div>
+            <div class="form-group">
+              <label for="med-contact-relation" class="form-label">Relationship</label>
+              <input type="text" id="med-contact-relation" class="form-input" placeholder="e.g. Spouse / Parent">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 9. SEPARATE OPT-IN CONSENT CHECKBOX -->
+        <div class="med-consent-box">
+          <label class="med-consent-label">
+            <input type="checkbox" id="med-consent-checkbox" name="consent">
+            <span>
+              <strong>I explicitly consent</strong> to store my self-reported medical data in Amazon DynamoDB. I agree that this data will be transmitted solely to the hospital attending my emergency during live routing. I understand I can withdraw consent and delete all my data anytime from my profile page.
+            </span>
+          </label>
+          <p id="med-consent-error" class="consent-error-text" style="display:none;" role="alert">
+            âš ï¸  You must provide explicit opt-in consent to save your medical history in DynamoDB.
+          </p>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="med-form-actions">
+          <button type="submit" id="save-profile-btn" class="btn btn-primary btn-lg">Fill now / Save &amp; Continue</button>
+          <button type="button" id="btn-skip-profile" class="btn btn-secondary-outline btn-lg">I'll do it later</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Profile Display View -->
+  <div id="modal-profile-view" class="auth-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="view-profile-title">
+    <div class="auth-modal-card auth-modal-card-lg">
+      <div class="auth-modal-header">
+        <div class="auth-modal-title-wrap">
+          <span class="auth-logo-pill">ðŸ‘¤ User Profile</span>
+          <h2 id="view-profile-title" class="auth-modal-title">Medical History &amp; Alerts</h2>
+        </div>
+        <button type="button" class="modal-close-trigger modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div id="profile-display-card" class="profile-display-card">
+        <!-- Rendered dynamically by auth-controller.js -->
+      </div>
+
+      <div class="profile-card-actions">
+        <button type="button" id="btn-edit-profile" class="btn btn-secondary">Edit Medical Profile</button>
+        <button type="button" id="btn-logout-profile" class="btn btn-secondary-outline">Log Out</button>
+        <button type="button" id="btn-delete-data" class="btn btn-danger-outline">Delete My Data &amp; Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Emergency Pre-Arrival Summary (Emergency Integration) -->
+  <div id="modal-emergency-summary" class="auth-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <div class="auth-modal-card">
+      <div class="auth-modal-header">
+        <div class="auth-modal-title-wrap">
+          <span class="auth-logo-pill auth-icon-emergency">ðŸš‘ Emergency Transmission</span>
+          <h2 id="summary-title" class="auth-modal-title">Pre-Arrival Triage Summary</h2>
+        </div>
+        <button type="button" class="modal-close-trigger modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="summary-card-body">
+        <div id="summary-critical-alerts" class="critical-alerts-box" style="display:none;" role="alert"></div>
+
+        <div class="summary-target-info">
+          <span>Selected Emergency Facility:</span>
+          <strong id="summary-hospital-name" class="summary-hospital-highlight">Hospital</strong>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-field">
+            <span>Patient Name:</span>
+            <strong id="summary-patient-name">Patient</strong>
+          </div>
+          <div class="summary-field">
+            <span>Blood Group:</span>
+            <strong id="summary-blood-group">Unknown</strong>
+          </div>
+          <div class="summary-field" style="grid-column: 1 / -1;">
+            <span>Known Allergies:</span>
+            <strong id="summary-allergies">None reported</strong>
+          </div>
+          <div class="summary-field" style="grid-column: 1 / -1;">
+            <span>Current Medications:</span>
+            <strong id="summary-medicines">None reported</strong>
+          </div>
+        </div>
+
+        <p class="summary-notice">
+          âœ“ Self-reported background transmitting to hospital emergency department. Missing data will never block hospital routing.
+        </p>
+
+        <button type="button" id="summary-confirm-dispatch-btn" class="btn btn-emergency btn-lg btn-block">
+          Confirm &amp; Alert Hospital Now &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -4,6 +4,25 @@ const path = require("path");
 const url = require("url");
 const awsApi = require("./backend/awsApi");
 
+// Load environment variables from .env if present
+function loadEnv() {
+  const envPath = path.join(__dirname, ".env");
+  if (fs.existsSync(envPath)) {
+    const lines = fs.readFileSync(envPath, "utf-8").split(/\r?\n/);
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eqIdx = trimmed.indexOf("=");
+      if (eqIdx !== -1) {
+        const k = trimmed.slice(0, eqIdx).trim();
+        const v = trimmed.slice(eqIdx + 1).trim();
+        process.env[k] = v;
+      }
+    }
+  }
+}
+loadEnv();
+
 const PORT = process.env.PORT || 3000;
 const DEMO_KEY = process.env.DEMO_KEY || "demo-key";
 const FRONTEND_DIR = path.join(__dirname, "frontend");
@@ -433,6 +452,19 @@ const server = http.createServer(async (req, res) => {
   if (method === "OPTIONS") {
     res.writeHead(204);
     return res.end();
+  }
+
+  // --- API ROUTE: COGNITO & DYNAMODB AUTH CONFIG ---
+  if (method === "GET" && pathname === "/api/auth-config") {
+    loadEnv();
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({
+      region: process.env.AWS_REGION || "ap-southeast-2",
+      userPoolId: process.env.COGNITO_USER_POOL_ID || "",
+      clientId: process.env.COGNITO_APP_CLIENT_ID || process.env.COGNITO_CLIENT_ID || "",
+      identityPoolId: process.env.COGNITO_IDENTITY_POOL_ID || "",
+      dynamoDbTable: process.env.DYNAMODB_TABLE_NAME || process.env.DYNAMODB_TABLE || "MediRouteMedicalProfiles"
+    }));
   }
 
   // --- API ROUTE 0: AWS API HEALTH CHECK ---

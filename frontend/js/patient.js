@@ -596,35 +596,44 @@
 
   async function confirmAndAlertHospital(hospitalId, buttonEl) {
     if (!hospitalId || !window.MediRouteApi) return;
-    renderFeedback("", "");
-    if (buttonEl) {
-      buttonEl.disabled = true;
-      buttonEl.textContent = "Alerting...";
-    }
+    const chosenHosp = state.lastHospitals.find(function (h) { return h.hospitalId === hospitalId; }) || { name: hospitalId };
 
-    try {
-      const created = await window.MediRouteApi.createEmergency({
-        condition: state.condition,
-        lat: state.lat,
-        lon: state.lon,
-        hospitalId: hospitalId
-      });
-
-      const chosenHosp = state.lastHospitals.find(function (h) { return h.hospitalId === hospitalId; });
-      const initialData = {
-        status: created.status || "ALERTED",
-        hospitalName: chosenHosp ? chosenHosp.name : hospitalId,
-        ambulance: created.ambulance || null
-      };
-      startEmergencyPolling(created.requestId, initialData);
-      scrollToElement(document.getElementById("emergency-tracking"));
-    } catch (err) {
-      renderFeedback("error", err && err.message ? err.message : "Failed to alert the hospital. Please call 108 / 112.");
-    } finally {
+    const proceedWithAlert = async function () {
+      renderFeedback("", "");
       if (buttonEl) {
-        buttonEl.disabled = false;
-        buttonEl.textContent = "Confirm & Alert";
+        buttonEl.disabled = true;
+        buttonEl.textContent = "Alerting...";
       }
+
+      try {
+        const created = await window.MediRouteApi.createEmergency({
+          condition: state.condition,
+          lat: state.lat,
+          lon: state.lon,
+          hospitalId: hospitalId
+        });
+
+        const initialData = {
+          status: created.status || "ALERTED",
+          hospitalName: chosenHosp ? chosenHosp.name : hospitalId,
+          ambulance: created.ambulance || null
+        };
+        startEmergencyPolling(created.requestId, initialData);
+        scrollToElement(document.getElementById("emergency-tracking"));
+      } catch (err) {
+        renderFeedback("error", err && err.message ? err.message : "Failed to alert the hospital. Please call 108 / 112.");
+      } finally {
+        if (buttonEl) {
+          buttonEl.disabled = false;
+          buttonEl.textContent = "Confirm & Alert";
+        }
+      }
+    };
+
+    if (window.MediRouteAuth && typeof window.MediRouteAuth.showEmergencyPreArrivalSummary === "function") {
+      window.MediRouteAuth.showEmergencyPreArrivalSummary(chosenHosp, proceedWithAlert);
+    } else {
+      proceedWithAlert();
     }
   }
 

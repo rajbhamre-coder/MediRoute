@@ -7,8 +7,12 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.500.0",
-    "@aws-sdk/lib-dynamodb": "^3.500.0",
-    "@aws-sdk/client-sns": "^3.500.0"
+    "@aws-sdk/client-cognito-identity": "^3.1179.0",
+    "@aws-sdk/client-dynamodb": "^3.1179.0",
+    "@aws-sdk/client-sns": "^3.500.0",
+    "@aws-sdk/credential-providers": "^3.1179.0",
+    "@aws-sdk/lib-dynamodb": "^3.1179.0",
+    "amazon-cognito-identity-js": "^6.3.22",
+    "esbuild": "^0.28.2"
   }
 }
