@@ -1,0 +1,113 @@
+{
+  "Hospitals": [
+    {
+      "PutRequest": {
+        "Item": {
+          "hospitalId": { "S": "H-101" },
+          "name": { "S": "Virginia Central Heart & Trauma Hospital" },
+          "lat": { "N": "38.8816" },
+          "lon": { "N": "-77.1105" },
+          "phone": { "S": "+1-703-555-0101" },
+          "capabilities": { "SS": ["cath_lab", "trauma", "ot", "er"] },
+          "doctors": {
+            "M": {
+              "cardiologist": { "BOOL": true },
+              "surgeon": { "BOOL": true },
+              "physician": { "BOOL": true }
+            }
+          },
+          "beds": {
+            "M": {
+              "icu": { "N": "4" },
+              "trauma": { "N": "2" },
+              "general": { "N": "12" }
+            }
+          },
+          "lastUpdated": { "S": "2026-11-29T10:00:00Z" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "hospitalId": { "S": "H-102" },
+          "name": "Arlington Surgical & Emergency Center",
+          "name": { "S": "Arlington Surgical & Emergency Center" },
+          "lat": { "N": "38.8951" },
+          "lon": { "N": "-77.0754" },
+          "phone": { "S": "+1-703-555-0102" },
+          "capabilities": { "SS": ["trauma", "er"] },
+          "doctors": {
+            "M": {
+              "cardiologist": { "BOOL": false },
+              "surgeon": { "BOOL": true },
+              "physician": { "BOOL": true }
+            }
+          },
+          "beds": {
+            "M": {
+              "icu": { "N": "0" },
+              "trauma": { "N": "5" },
+              "general": { "N": "10" }
+            }
+          },
+          "lastUpdated": { "S": "2026-11-29T09:45:00Z" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "hospitalId": { "S": "H-103" },
+          "name": { "S": "Potomac Multispeciality Hospital" },
+          "lat": { "N": "38.8402" },
+          "lon": { "N": "-77.0512" },
+          "phone": { "S": "+1-703-555-0103" },
+          "capabilities": { "SS": ["cath_lab", "trauma", "er"] },
+          "doctors": {
+            "M": {
+              "cardiologist": { "BOOL": true },
+              "surgeon": { "BOOL": false },
+              "physician": { "BOOL": true }
+            }
+          },
+          "beds": {
+            "M": {
+              "icu": { "N": "2" },
+              "trauma": { "N": "1" },
+              "general": { "N": "6" }
+            }
+          },
+          "lastUpdated": { "S": "2026-11-29T10:15:00Z" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "hospitalId": { "S": "H-104" },
+          "name": { "S": "Metro Urgent Care & Clinic" },
+          "lat": { "N": "38.8901" },
+          "lon": { "N": "-77.1350" },
+          "phone": { "S": "+1-703-555-0104" },
+          "capabilities": { "SS": ["er"] },
+          "doctors": {
+            "M": {
+              "cardiologist": { "BOOL": false },
+              "surgeon": { "BOOL": false },
+              "physician": { "BOOL": true }
+            }
+          },
+          "beds": {
+            "M": {
+              "icu": { "N": "0" },
+              "trauma": { "N": "0" },
+              "general": { "N": "4" }
+            }
+          },
+          "lastUpdated": { "S": "2026-11-29T08:30:00Z" }
+        }
+      }
+    }
+  ]
+}

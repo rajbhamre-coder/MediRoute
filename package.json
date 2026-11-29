@@ -1,0 +1,14 @@
+{
+  "name": "mediroute",
+  "version": "1.0.0",
+  "description": "Minimal Serverless Prototype for Emergency Hospital Routing (Region: us-east-1)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.500.0",
+    "@aws-sdk/lib-dynamodb": "^3.500.0",
+    "@aws-sdk/client-sns": "^3.500.0"
+  }
+}

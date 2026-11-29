@@ -6,6 +6,18 @@
 
   const SEED_HOSPITALS = [
     {
+      hospitalId: "H-101",
+      name: "Sydney Royal Heart & Trauma Hospital",
+      beds: { icu: 4, trauma: 2, general: 12 },
+      doctors: { cardiologist: true, surgeon: true, physician: true }
+    },
+    {
+      hospitalId: "H-102",
+      name: "St Vincent Emergency & Surgical Centre",
+      beds: { icu: 0, trauma: 5, general: 10 },
+      doctors: { cardiologist: false, surgeon: true, physician: true }
+    },
+    {
       hospitalId: "hosp-sahyadri",
       name: "Sahyadri Lifeline Hospital (Deccan)",
       beds: { icu: 4, trauma: 3, general: 12 },
@@ -32,8 +44,8 @@
   ];
 
   const state = {
-    selectedHospitalId: "hosp-sahyadri",
-    beds: { icu: 4, trauma: 3, general: 12 },
+    selectedHospitalId: (typeof USE_MOCK !== "undefined" && !USE_MOCK) ? "H-101" : "hosp-sahyadri",
+    beds: { icu: 4, trauma: 2, general: 12 },
     doctors: { cardiologist: true, surgeon: true, physician: true },
     pollTimer: null
   };

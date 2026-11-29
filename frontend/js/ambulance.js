@@ -6,6 +6,24 @@
 
   const SEED_AMBULANCES = [
     {
+      ambulanceId: "AMB-01",
+      unitCode: "NSW-ALS-01",
+      operator: "NSW Metro Care Critical Care (ALS)",
+      phone: "+61-2-9800-0901",
+      status: "AVAILABLE",
+      lat: -33.8750,
+      lon: 151.2050
+    },
+    {
+      ambulanceId: "AMB-02",
+      unitCode: "NSW-BLS-02",
+      operator: "RapidAid City Emergency Transport",
+      phone: "+61-2-9800-0902",
+      status: "AVAILABLE",
+      lat: -33.8820,
+      lon: 151.2150
+    },
+    {
       ambulanceId: "amb-1081",
       unitCode: "MH-12-EM-1081",
       operator: "Rohan Kulkarni",

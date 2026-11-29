@@ -1,0 +1,43 @@
+{
+  "Ambulances": [
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "AMB-01" },
+          "operator": { "S": "Metro Care Advanced Life Support" },
+          "type": { "S": "ALS" },
+          "lat": { "N": "38.8850" },
+          "lon": { "N": "-77.0980" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+1-703-555-0901" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "AMB-02" },
+          "operator": { "S": "RapidAid Basic Emergency Van" },
+          "type": { "S": "BLS" },
+          "lat": { "N": "38.8920" },
+          "lon": { "N": "-77.0650" },
+          "status": { "S": "AVAILABLE" },
+          "phone": { "S": "+1-703-555-0902" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "ambulanceId": { "S": "AMB-03" },
+          "operator": { "S": "FirstCall Critical Response" },
+          "type": { "S": "ALS" },
+          "lat": { "N": "38.8780" },
+          "lon": { "N": "-77.1250" },
+          "status": { "S": "BUSY" },
+          "phone": { "S": "+1-703-555-0903" }
+        }
+      }
+    }
+  ]
+}

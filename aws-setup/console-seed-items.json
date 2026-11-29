@@ -1,0 +1,109 @@
+{
+  "hospitals": [
+    {
+      "hospitalId": "H-101",
+      "name": "Sydney Royal Heart & Trauma Hospital",
+      "lat": -33.8899,
+      "lon": 151.1829,
+      "phone": "+61-2-9515-6111",
+      "capabilities": ["cath_lab", "trauma", "ot", "er"],
+      "doctors": {
+        "cardiologist": true,
+        "surgeon": true,
+        "physician": true
+      },
+      "beds": {
+        "icu": 4,
+        "trauma": 2,
+        "general": 12
+      },
+      "lastUpdated": "2026-11-29T10:00:00Z"
+    },
+    {
+      "hospitalId": "H-102",
+      "name": "St Vincent Emergency & Surgical Centre",
+      "lat": -33.8795,
+      "lon": 151.2215,
+      "phone": "+61-2-8382-1111",
+      "capabilities": ["trauma", "er"],
+      "doctors": {
+        "cardiologist": false,
+        "surgeon": true,
+        "physician": true
+      },
+      "beds": {
+        "icu": 0,
+        "trauma": 5,
+        "general": 10
+      },
+      "lastUpdated": "2026-11-29T09:45:00Z"
+    },
+    {
+      "hospitalId": "H-103",
+      "name": "Prince of Wales Acute Care Hospital",
+      "lat": -33.9174,
+      "lon": 151.2417,
+      "phone": "+61-2-9382-2222",
+      "capabilities": ["cath_lab", "trauma", "er"],
+      "doctors": {
+        "cardiologist": true,
+        "surgeon": false,
+        "physician": true
+      },
+      "beds": {
+        "icu": 2,
+        "trauma": 1,
+        "general": 6
+      },
+      "lastUpdated": "2026-11-29T10:15:00Z"
+    },
+    {
+      "hospitalId": "H-104",
+      "name": "Sydney CBD Urgent Care & Clinic",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "phone": "+61-2-9231-0104",
+      "capabilities": ["er"],
+      "doctors": {
+        "cardiologist": false,
+        "surgeon": false,
+        "physician": true
+      },
+      "beds": {
+        "icu": 0,
+        "trauma": 0,
+        "general": 4
+      },
+      "lastUpdated": "2026-11-29T08:30:00Z"
+    }
+  ],
+  "ambulances": [
+    {
+      "ambulanceId": "AMB-01",
+      "operator": "NSW Metro Care Critical Care (ALS)",
+      "type": "ALS",
+      "lat": -33.8750,
+      "lon": 151.2050,
+      "status": "AVAILABLE",
+      "phone": "+61-2-9800-0901"
+    },
+    {
+      "ambulanceId": "AMB-02",
+      "operator": "RapidAid City Emergency Transport",
+      "type": "BLS",
+      "lat": -33.8820,
+      "lon": 151.2150,
+      "status": "AVAILABLE",
+      "phone": "+61-2-9800-0902"
+    },
+    {
+      "ambulanceId": "AMB-03",
+      "operator": "Sydney Coastal Rapid Response",
+      "type": "ALS",
+      "lat": -33.8950,
+      "lon": 151.2300,
+      "status": "BUSY",
+      "phone": "+61-2-9800-0903"
+    }
+  ]
+}

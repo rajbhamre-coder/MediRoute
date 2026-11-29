@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  const DEFAULT_COORDS = { lat: 18.5204, lon: 73.8567, label: "Pune Central (default)" };
+  const DEFAULT_COORDS = { lat: -33.8688, lon: 151.2093, label: "Sydney Central (default)" };
 
   const state = {
     lat: DEFAULT_COORDS.lat,

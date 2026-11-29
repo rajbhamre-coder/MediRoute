@@ -22,9 +22,12 @@
       return global.MediRouteMock.handle(upperMethod, path, body);
     }
 
-    const base = typeof API_URL === "string" ? API_URL.trim().replace(/\/+$/, "") : "";
+    let base = typeof API_URL === "string" ? API_URL.trim().replace(/\/+$/, "") : "";
+    if (!base && typeof window !== "undefined" && window.location && window.location.origin && window.location.origin !== "null" && !window.location.origin.startsWith("file:")) {
+      base = window.location.origin;
+    }
     if (!base) {
-      throw new Error("Backend not connected yet.");
+      base = "http://localhost:3000";
     }
 
     const headers = {};
