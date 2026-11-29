@@ -1,0 +1,254 @@
+/*
+ * MediRoute Hospital Portal Controller (hospital.html)
+ */
+(function () {
+  "use strict";
+
+  const SEED_HOSPITALS = [
+    {
+      hospitalId: "hosp-sahyadri",
+      name: "Sahyadri Lifeline Hospital (Deccan)",
+      beds: { icu: 4, trauma: 3, general: 12 },
+      doctors: { cardiologist: true, surgeon: true, physician: true }
+    },
+    {
+      hospitalId: "hosp-deenanath",
+      name: "Deenanath Care & Trauma Centre (Erandwane)",
+      beds: { icu: 2, trauma: 5, general: 8 },
+      doctors: { cardiologist: false, surgeon: true, physician: true }
+    },
+    {
+      hospitalId: "hosp-ruby",
+      name: "Ruby Hall Metro Clinic (Sassoon Road)",
+      beds: { icu: 3, trauma: 0, general: 5 },
+      doctors: { cardiologist: true, surgeon: false, physician: true }
+    },
+    {
+      hospitalId: "hosp-jehangir",
+      name: "Jehangir City Emergency Unit (Bund Garden)",
+      beds: { icu: 0, trauma: 0, general: 0 },
+      doctors: { cardiologist: false, surgeon: false, physician: false }
+    }
+  ];
+
+  const state = {
+    selectedHospitalId: "hosp-sahyadri",
+    beds: { icu: 4, trauma: 3, general: 12 },
+    doctors: { cardiologist: true, surgeon: true, physician: true },
+    pollTimer: null
+  };
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showFeedback(type, message) {
+    const box = document.getElementById("hospital-feedback");
+    if (!box) return;
+    if (!message) {
+      box.innerHTML = "";
+      return;
+    }
+    const cls = type === "error" ? "alert-error" : "alert-success";
+    box.innerHTML = '<div class="alert-banner ' + cls + '" role="alert">' + escapeHtml(message) + "</div>";
+  }
+
+  function initSharedChrome() {
+    const header = document.getElementById("site-header");
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileDrawer = document.getElementById("mobile-nav-drawer");
+
+    window.addEventListener("scroll", function () {
+      const y = window.scrollY || window.pageYOffset;
+      if (header) header.classList.toggle("is-scrolled", y > 10);
+      if (scrollTopBtn) scrollTopBtn.classList.toggle("is-visible", y > 320);
+    }, { passive: true });
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener("click", function () {
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      });
+    }
+
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener("click", function () {
+        const open = mobileDrawer.classList.toggle("is-open");
+        mobileBtn.setAttribute("aria-expanded", String(open));
+      });
+    }
+  }
+
+  function getHospitalList() {
+    if (typeof USE_MOCK !== "undefined" && USE_MOCK && window.MediRouteMock) {
+      const snap = window.MediRouteMock.getSnapshot();
+      if (snap && Array.isArray(snap.hospitals) && snap.hospitals.length > 0) {
+        return snap.hospitals;
+      }
+    }
+    return SEED_HOSPITALS;
+  }
+
+  function renderControls() {
+    document.getElementById("bed-count-icu").textContent = String(state.beds.icu);
+    document.getElementById("bed-count-trauma").textContent = String(state.beds.trauma);
+    document.getElementById("bed-count-general").textContent = String(state.beds.general);
+
+    document.querySelectorAll(".doctor-toggle").forEach(function (btn) {
+      const docKey = btn.getAttribute("data-doctor");
+      const active = Boolean(state.doctors[docKey]);
+      btn.setAttribute("aria-pressed", String(active));
+      const textEl = btn.querySelector(".doctor-toggle-text");
+      if (textEl) textEl.textContent = active ? "On Duty" : "Off Duty";
+    });
+  }
+
+  function loadSelectedHospital(hospitalId) {
+    state.selectedHospitalId = hospitalId;
+    const list = getHospitalList();
+    const found = list.find(function (h) { return h.hospitalId === hospitalId; }) || list[0];
+    if (found) {
+      state.beds = {
+        icu: Number(found.beds && found.beds.icu) || 0,
+        trauma: Number(found.beds && found.beds.trauma) || 0,
+        general: Number(found.beds && found.beds.general) || 0
+      };
+      state.doctors = {
+        cardiologist: Boolean(found.doctors && found.doctors.cardiologist),
+        surgeon: Boolean(found.doctors && found.doctors.surgeon),
+        physician: Boolean(found.doctors && found.doctors.physician)
+      };
+    }
+    renderControls();
+    fetchIncomingPatients();
+  }
+
+  function formatConditionLabel(cond) {
+    if (cond === "heart") return "Heart attack";
+    if (cond === "trauma") return "Accident / surgery";
+    return "Other emergency";
+  }
+
+  function renderIncoming(requests) {
+    const listEl = document.getElementById("incoming-list");
+    if (!listEl) return;
+
+    if (!Array.isArray(requests) || requests.length === 0) {
+      listEl.innerHTML = '<p style="margin:0; color: var(--color-text-muted);">No incoming emergency alerts for this hospital yet.</p>';
+      return;
+    }
+
+    listEl.innerHTML = requests.map(function (req) {
+      const isReady = req.status === "READY";
+      return (
+        '<div class="incoming-item">' +
+          '<div>' +
+            '<div class="badge-row">' +
+              '<span class="badge ' + (isReady ? "badge-ready" : "badge-danger") + '">' + escapeHtml(req.status) + "</span>" +
+              '<strong>' + escapeHtml(req.requestId) + "</strong>" +
+            "</div>" +
+            '<div>Condition: <strong>' + escapeHtml(formatConditionLabel(req.condition)) + "</strong> — ETA <strong>" + escapeHtml(req.etaMin) + " min</strong></div>" +
+          "</div>" +
+          (isReady
+            ? '<button type="button" class="btn btn-secondary-outline" disabled aria-disabled="true">Ready Confirmed</button>'
+            : '<button type="button" class="btn btn-primary ack-btn" data-req-id="' + escapeHtml(req.requestId) + '">Ready</button>') +
+        "</div>"
+      );
+    }).join("");
+
+    listEl.querySelectorAll(".ack-btn").forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        const reqId = btn.getAttribute("data-req-id");
+        btn.disabled = true;
+        btn.textContent = "Updating...";
+        try {
+          await window.MediRouteApi.ackEmergency(reqId);
+          showFeedback("success", "Marked request " + reqId + " as READY.");
+          fetchIncomingPatients();
+        } catch (err) {
+          showFeedback("error", (err && err.message) || "Unable to acknowledge request.");
+          btn.disabled = false;
+          btn.textContent = "Ready";
+        }
+      });
+    });
+  }
+
+  async function fetchIncomingPatients() {
+    if (!window.MediRouteApi) return;
+    try {
+      const data = await window.MediRouteApi.getHospitalIncoming(state.selectedHospitalId);
+      renderIncoming(data && data.requests ? data.requests : []);
+    } catch (err) {
+      showFeedback("error", (err && err.message) || "Failed to load incoming patients.");
+    }
+  }
+
+  function initHospitalControls() {
+    const select = document.getElementById("hospital-select");
+    const saveBtn = document.getElementById("save-hospital-btn");
+    const list = getHospitalList();
+
+    if (select) {
+      select.innerHTML = list.map(function (h) {
+        return '<option value="' + escapeHtml(h.hospitalId) + '">' + escapeHtml(h.name) + "</option>";
+      }).join("");
+      select.value = state.selectedHospitalId;
+      select.addEventListener("change", function () {
+        showFeedback("", "");
+        loadSelectedHospital(select.value);
+      });
+    }
+
+    document.querySelectorAll(".stepper-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const key = btn.getAttribute("data-bed");
+        const delta = Number(btn.getAttribute("data-delta")) || 0;
+        state.beds[key] = Math.max(0, (state.beds[key] || 0) + delta);
+        renderControls();
+      });
+    });
+
+    document.querySelectorAll(".doctor-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const docKey = btn.getAttribute("data-doctor");
+        state.doctors[docKey] = !state.doctors[docKey];
+        renderControls();
+      });
+    });
+
+    if (saveBtn) {
+      saveBtn.addEventListener("click", async function () {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+        showFeedback("", "");
+        try {
+          await window.MediRouteApi.updateHospitalStatus(state.selectedHospitalId, {
+            beds: state.beds,
+            doctors: state.doctors
+          });
+          showFeedback("success", "Hospital beds and duty specialist status saved.");
+        } catch (err) {
+          showFeedback("error", (err && err.message) || "Failed to save hospital status.");
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Hospital Status";
+        }
+      });
+    }
+
+    loadSelectedHospital(state.selectedHospitalId);
+    state.pollTimer = setInterval(fetchIncomingPatients, 5000);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initSharedChrome();
+    initHospitalControls();
+  });
+})();

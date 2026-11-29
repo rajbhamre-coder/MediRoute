@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediRoute — Hospital Staff Portal</title>
+  <meta name="description" content="Update live ICU, trauma, and general beds, specialist duty status, and acknowledge incoming emergency patients.">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/mock.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/hospital.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#hospital-main">Skip to Hospital Controls</a>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-group">
+        <span class="top-bar-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-10 6L2 7"/>
+          </svg>
+          <a href="mailto:care@mediroute.org">Send mail: care@mediroute.org</a>
+        </span>
+        <span class="top-bar-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.63 2.64a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.44-1.29a2 2 0 0 1 2.11-.45c.85.3 1.74.51 2.64.63A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <a href="tel:108">Emergency helpline 108 / 112</a>
+        </span>
+      </div>
+      <div class="top-bar-group">
+        <span class="top-bar-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Pune</span>
+        </span>
+        <span class="top-bar-item">Lang: Eng</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="site-header" class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+          <span>MediRoute</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <div class="nav-dropdown">
+            <a href="index.html" class="nav-link" aria-haspopup="true">
+              <span>Home</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="index.html" class="nav-link" role="menuitem">Home Overview</a>
+              <a href="index.html#finder" class="nav-link" role="menuitem">Emergency Finder</a>
+            </div>
+          </div>
+          <a href="index.html#about" class="nav-link">About</a>
+          <div class="nav-dropdown">
+            <a href="index.html#capabilities" class="nav-link" aria-haspopup="true">
+              <span>Services</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="index.html#capabilities" class="nav-link" role="menuitem">Emergency Capabilities</a>
+              <a href="index.html#how-it-works" class="nav-link" role="menuitem">How It Works</a>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <a href="hospital.html" class="nav-link is-active" aria-haspopup="true">
+              <span>Hospitals</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="index.html#finder" class="nav-link" role="menuitem">Live Emergency Finder</a>
+              <a href="hospital.html" class="nav-link is-active" role="menuitem">Hospital Staff Portal</a>
+              <a href="ambulance.html" class="nav-link" role="menuitem">Ambulance Fleet Portal</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:108" class="btn btn-emergency-outline header-cta-call" aria-label="Emergency helpline 108 or 112">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.63 2.64a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.44-1.29a2 2 0 0 1 2.11-.45c.85.3 1.74.51 2.64.63A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>Emergency</span>
+          </a>
+          <a href="index.html#finder" class="btn btn-primary header-cta-find">Find Hospital</a>
+          <button type="button" id="mobile-menu-btn" class="icon-btn menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#capabilities" class="nav-link">Services</a>
+        <a href="index.html#finder" class="nav-link">Find Hospitals</a>
+        <a href="hospital.html" class="nav-link is-active">Hospital Staff Portal</a>
+        <a href="ambulance.html" class="nav-link">Ambulance Fleet Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hospital-main">
+    <section class="portal-hero">
+      <div class="container">
+        <span class="eyebrow">// HOSPITAL STAFF PORTAL</span>
+        <h1>Manage Live Beds, Duty Specialists &amp; Incoming Alerts</h1>
+        <p>Keep emergency ward counts current and mark incoming patient alerts as ready once the receiving team is prepared.</p>
+      </div>
+    </section>
+
+    <section class="section-full section-soft">
+      <div class="container">
+        <div id="hospital-feedback" aria-live="polite"></div>
+
+        <div class="portal-grid">
+          <!-- Left: Bed & Doctor Controls -->
+          <div class="portal-card">
+            <h2>Hospital Readiness Update</h2>
+
+            <div class="form-field">
+              <label for="hospital-select">Select Hospital</label>
+              <select id="hospital-select" class="form-select"></select>
+            </div>
+
+            <h3>Available Beds</h3>
+            <div class="stepper-list" style="margin-bottom: 1.5rem;">
+              <div class="stepper-row">
+                <div>
+                  <strong>ICU Beds</strong>
+                  <div style="font-size:0.875rem; color: var(--color-text-muted);">Required for cardiac emergencies</div>
+                </div>
+                <div class="stepper-controls">
+                  <button type="button" class="stepper-btn" data-bed="icu" data-delta="-1" aria-label="Decrease ICU beds">−</button>
+                  <span id="bed-count-icu" class="stepper-count">0</span>
+                  <button type="button" class="stepper-btn" data-bed="icu" data-delta="1" aria-label="Increase ICU beds">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-row">
+                <div>
+                  <strong>Trauma Beds</strong>
+                  <div style="font-size:0.875rem; color: var(--color-text-muted);">Required for accident &amp; surgery cases</div>
+                </div>
+                <div class="stepper-controls">
+                  <button type="button" class="stepper-btn" data-bed="trauma" data-delta="-1" aria-label="Decrease Trauma beds">−</button>
+                  <span id="bed-count-trauma" class="stepper-count">0</span>
+                  <button type="button" class="stepper-btn" data-bed="trauma" data-delta="1" aria-label="Increase Trauma beds">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-row">
+                <div>
+                  <strong>General Emergency Beds</strong>
+                  <div style="font-size:0.875rem; color: var(--color-text-muted);">Used for general urgent admissions</div>
+                </div>
+                <div class="stepper-controls">
+                  <button type="button" class="stepper-btn" data-bed="general" data-delta="-1" aria-label="Decrease General beds">−</button>
+                  <span id="bed-count-general" class="stepper-count">0</span>
+                  <button type="button" class="stepper-btn" data-bed="general" data-delta="1" aria-label="Increase General beds">+</button>
+                </div>
+              </div>
+            </div>
+
+            <h3>Doctors on Duty</h3>
+            <div class="toggle-list" style="margin-bottom: 1.5rem;">
+              <div class="toggle-row">
+                <strong>Cardiologist on Duty</strong>
+                <button type="button" class="doctor-toggle" data-doctor="cardiologist" aria-pressed="false">
+                  <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                  <span class="doctor-toggle-text">Off Duty</span>
+                </button>
+              </div>
+
+              <div class="toggle-row">
+                <strong>Surgeon on Duty</strong>
+                <button type="button" class="doctor-toggle" data-doctor="surgeon" aria-pressed="false">
+                  <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                  <span class="doctor-toggle-text">Off Duty</span>
+                </button>
+              </div>
+
+              <div class="toggle-row">
+                <strong>Emergency Physician on Duty</strong>
+                <button type="button" class="doctor-toggle" data-doctor="physician" aria-pressed="false">
+                  <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                  <span class="doctor-toggle-text">Off Duty</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" id="save-hospital-btn" class="btn btn-primary" style="width: 100%;">Save Hospital Status</button>
+          </div>
+
+          <!-- Right: Incoming Patients -->
+          <div class="portal-card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:1rem;">
+              <h2 style="margin:0;">Incoming Patients</h2>
+              <span class="badge badge-primary">Auto-polls every 5s</span>
+            </div>
+            <p>Incoming emergency alerts routed to the selected hospital appear here. Tap <strong>Ready</strong> to notify the patient and ambulance crew.</p>
+            <div id="incoming-list" class="incoming-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>MediRoute</h2>
+          <p>Emergency hospital readiness routing built for rapid triage and pre-arrival coordination.</p>
+          <p><strong>Prototype with simulated data. Does not replace calling 108 or 112.</strong></p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#finder">Emergency Finder</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+            <li><a href="index.html#about">About MediRoute</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Staff Portals</h3>
+          <ul class="footer-links">
+            <li><a href="hospital.html">Hospital Dashboard</a></li>
+            <li><a href="ambulance.html">Ambulance Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Emergency Numbers</h3>
+          <ul class="footer-links">
+            <li><a href="tel:108">Ambulance Helpline: 108</a></li>
+            <li><a href="tel:112">National Emergency: 112</a></li>
+            <li><a href="mailto:care@mediroute.org">care@mediroute.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>MediRoute — Pune Emergency Routing Prototype</span>
+        <span>Prototype with simulated data. Does not replace calling 108 or 112.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+</body>
+</html>
