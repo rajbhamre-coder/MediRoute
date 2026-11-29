@@ -380,8 +380,21 @@ const server = http.createServer(async (req, res) => {
   let reqPath = pathname;
   if (reqPath === "/") reqPath = "/index.html";
 
+  // Allow /frontend/... or direct /... URLs
+  if (reqPath.startsWith("/frontend/")) {
+    reqPath = reqPath.slice("/frontend".length);
+  }
+
   const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, "");
-  const filePath = path.join(FRONTEND_DIR, safePath);
+
+  // Check frontend dir first, fallback to root dir (e.g. for images/ or root index.html)
+  let filePath = path.join(FRONTEND_DIR, safePath);
+  if (!fs.existsSync(filePath)) {
+    const rootPath = path.join(__dirname, safePath);
+    if (fs.existsSync(rootPath) && fs.statSync(rootPath).isFile()) {
+      filePath = rootPath;
+    }
+  }
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
@@ -418,23 +431,22 @@ server.on("error", (err) => {
 
 server.listen(PORT, () => {
   console.log("===============================================================");
-  console.log("🚑  MEDIROUTE BACKEND & FRONTEND SERVER RUNNING");
+  console.log("🚑  MEDIROUTE SERVER IS RUNNING LIVE");
   console.log(`🌐  Local URL:        http://localhost:${PORT}`);
   console.log(`☁️   AWS API Gateway:  ${awsApi.getApiUrl()}`);
   console.log("===============================================================");
   console.log("");
-  console.log("👉 1. PATIENT EMERGENCY PORTAL:");
-  console.log(`      http://localhost:${PORT}/index.html`);
-  console.log("");
-  console.log("👉 2. HOSPITAL STAFF & BED DETAILS:");
-  console.log(`      http://localhost:${PORT}/hospital.html`);
-  console.log("");
-  console.log("👉 3. AMBULANCE FLEET AVAILABILITY:");
-  console.log(`      http://localhost:${PORT}/ambulance.html`);
-  console.log("");
-  console.log("👉 4. AWS API GATEWAY HEALTH CHECK:");
-  console.log(`      http://localhost:${PORT}/api/aws/status`);
+  console.log("👉 1. PATIENT EMERGENCY PORTAL:    http://localhost:3000/index.html");
+  console.log("👉 2. HOSPITAL STAFF DASHBOARD:    http://localhost:3000/hospital.html");
+  console.log("👉 3. AMBULANCE FLEET DESK:        http://localhost:3000/ambulance.html");
+  console.log("👉 4. AWS API GATEWAY HEALTH:      http://localhost:3000/api/aws/status");
   console.log("");
   console.log("===============================================================");
-  console.log("Keep this command window open while testing.");
+  console.log("Opening web browser automatically...");
+
+  // Automatically open browser once server is listening
+  try {
+    const { exec } = require("child_process");
+    exec(`start http://localhost:${PORT}/index.html`);
+  } catch (_) {}
 });
