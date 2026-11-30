@@ -38,7 +38,7 @@
       if (window.AWSAuthExport && window.AWSAuthExport.AWSAuth) return window.AWSAuthExport.AWSAuth;
     }
     if (typeof global !== "undefined") {
-      if (getAuthModule()) return getAuthModule();
+      if (global.AWSAuthModule) return global.AWSAuthModule;
       if (global.AWSAuthExport && global.AWSAuthExport.AWSAuth) return global.AWSAuthExport.AWSAuth;
     }
     return null;

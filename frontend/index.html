@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MediRoute — Live Emergency Hospital Routing</title>
+  <title>MediRoute — Find. Reach. Heal. | Live Emergency Hospital Routing</title>
   <meta name="description" content="Find nearby hospitals that can treat your emergency right now, check live beds and duty specialists, and alert the hospital before arrival.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/mock.js"></script>
@@ -17,97 +20,42 @@
 <body>
   <a class="skip-link" href="#finder">Skip to Emergency Finder</a>
 
-  <!-- 1. PRELOADER -->
-  <div id="preloader" class="preloader" role="status" aria-label="Loading MediRoute. Tap anywhere to skip.">
-    <div class="preloader-brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M5 12h14"/>
-        </svg>
-      </span>
-      <span>MediRoute</span>
-    </div>
-    <svg class="preloader-ecg" viewBox="0 0 240 58" aria-hidden="true">
-      <path class="preloader-ecg-path" d="M4 32 H62 L76 14 L92 48 L108 8 L124 44 L138 24 L152 32 H236" />
-    </svg>
-    <p class="preloader-hint">Tap anywhere to skip</p>
-  </div>
-
-  <!-- 2. TOP BAR -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-group">
-        <span class="top-bar-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m22 7-10 6L2 7"/>
-          </svg>
-          <a href="mailto:care@mediroute.org">Send mail: care@mediroute.org</a>
-        </span>
-        <span class="top-bar-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.63 2.64a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.44-1.29a2 2 0 0 1 2.11-.45c.85.3 1.74.51 2.64.63A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <a href="tel:108">Emergency helpline 108 / 112</a>
-        </span>
-      </div>
-      <div class="top-bar-group">
-        <span class="top-bar-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-          <span>Pune</span>
-        </span>
-        <span class="top-bar-item" aria-label="Language: English">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-          <span>Lang: Eng</span>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. STICKY HEADER -->
+  <!-- STICKY HEADER -->
   <header id="site-header" class="site-header">
     <div class="container">
       <div class="header-inner">
-        <a href="index.html" class="brand-logo">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5v14M5 12h14"/>
-            </svg>
+        <a href="index.html" class="brand-logo" aria-label="MediRoute — Find. Reach. Heal.">
+          <svg class="brand-svg-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 3.5C15.44 3.5 8.5 10.44 8.5 19C8.5 29.35 21.85 39.85 23.15 40.85C23.65 41.24 24.35 41.24 24.85 40.85C26.15 39.85 39.5 29.35 39.5 19C39.5 10.44 32.56 3.5 24 3.5Z" fill="#0866D8"/>
+            <path d="M21.6 12H26.4V16.6H31V21.4H26.4V26H21.6V21.4H17V16.6H21.6V12Z" fill="#FFFFFF"/>
+            <path d="M9.5 34.5C13.8 38.6 19.3 41.5 24 41.5C30.2 41.5 36.2 38.2 39.8 33.4" stroke="#102B50" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M36.2 32.4L41.2 31.8L40.4 36.8" stroke="#0866D8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-name">Medi<span class="brand-name-accent">Route</span></span>
+            <span class="brand-tagline">Find. Reach. Heal.</span>
           </span>
-          <span>MediRoute</span>
         </a>
 
         <nav class="main-nav" aria-label="Primary navigation">
-          <div class="nav-dropdown">
-            <a href="#top" class="nav-link is-active" aria-haspopup="true">
-              <span>Home</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </a>
-            <div class="nav-dropdown-menu" role="menu">
-              <a href="#top" class="nav-link is-active" role="menuitem">Home Overview</a>
-              <a href="#finder" class="nav-link" role="menuitem">Emergency Finder</a>
-            </div>
-          </div>
+          <a href="#top" class="nav-link is-active">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3.2 3 10.5V21a1 1 0 0 0 1 1h5.5v-6.5h5V22H20a1 1 0 0 0 1-1V10.5L12 3.2Z"/>
+            </svg>
+            <span>Home</span>
+          </a>
 
           <a href="#about" class="nav-link">About</a>
 
           <div class="nav-dropdown">
             <a href="#capabilities" class="nav-link" aria-haspopup="true">
               <span>Services</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"/>
               </svg>
             </a>
             <div class="nav-dropdown-menu" role="menu">
-              <a href="#capabilities" class="nav-link" role="menuitem">Emergency Capabilities</a>
+              <a href="#capabilities" class="nav-link" role="menuitem">Specialty Readiness</a>
               <a href="#how-it-works" class="nav-link" role="menuitem">How It Works</a>
             </div>
           </div>
@@ -115,7 +63,7 @@
           <div class="nav-dropdown">
             <a href="#finder" class="nav-link" aria-haspopup="true">
               <span>Hospitals</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"/>
               </svg>
             </a>
@@ -125,34 +73,18 @@
               <a href="ambulance.html" class="nav-link" role="menuitem">Ambulance Fleet Portal</a>
             </div>
           </div>
+
+          <a href="#footer-contact" class="nav-link">Contact</a>
         </nav>
 
         <div class="header-actions">
-          <a href="/api/aws/status" target="_blank" class="badge badge-ready header-aws-badge" title="Live AWS API Gateway Connection (Click to test endpoint)" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:700; padding:6px 10px; border-radius:20px; font-size:0.75rem; border:1px solid #10b981; background:rgba(16,185,129,0.12); color:#065f46;">
-            <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; animation:pulse 2s infinite;"></span>
-            <span>AWS API Live</span>
-          </a>
-
-          <button type="button" id="search-toggle-btn" class="search-icon-btn" aria-label="Search emergency options" aria-expanded="false" aria-controls="header-search-bar">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/>
-              <path d="m21 21-4.3-4.3"/>
-            </svg>
-          </button>
+          <span class="header-divider" aria-hidden="true"></span>
 
           <a href="tel:108" class="btn btn-emergency-outline header-cta-call" aria-label="Emergency helpline 108 or 112">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.63 2.64a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.44-1.29a2 2 0 0 1 2.11-.45c.85.3 1.74.51 2.64.63A2 2 0 0 1 22 16.92z"/>
             </svg>
             <span>Emergency</span>
-          </a>
-
-          <a href="#finder" class="btn btn-primary header-cta-find">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2"/>
-              <path d="M16 2v4M8 2v4M3 10h18"/>
-            </svg>
-            <span>Find Hospital</span>
           </a>
 
           <!-- Authentication & Medical Profile Actions -->
@@ -161,7 +93,7 @@
               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
               <circle cx="12" cy="7" r="4"/>
             </svg>
-            <span>Log in</span>
+            <span>Login</span>
           </button>
 
           <span id="auth-guest-pill" class="badge badge-guest" style="display:none;" title="Active Guest Session">Guest</span>
@@ -180,158 +112,197 @@
         </div>
       </div>
 
-      <div id="header-search-bar" class="header-search-bar">
-        <form id="header-search-form" class="header-search-form">
-          <label for="header-search-input" class="sr-only">Search by emergency symptom or hospital</label>
-          <input id="header-search-input" type="search" placeholder="Search condition (e.g. heart, accident, fever)...">
-          <button type="submit" class="btn btn-primary">Search Finder</button>
-        </form>
-      </div>
-
       <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
         <a href="#top" class="nav-link is-active">Home</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#capabilities" class="nav-link">Services</a>
-        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#finder" class="nav-link">Find Hospitals</a>
         <a href="hospital.html" class="nav-link">Hospital Staff Portal</a>
         <a href="ambulance.html" class="nav-link">Ambulance Fleet Portal</a>
+        <a href="#footer-contact" class="nav-link">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- 4. HERO SLIDER -->
-    <section id="hero-section" class="hero-section" aria-label="Emergency routing highlights">
+    <!-- HERO SECTION -->
+    <section id="hero-section" class="hero-section" aria-label="MediRoute emergency hospital navigation">
       <div class="hero-bg-stack" aria-hidden="true">
-        <img class="hero-bg-img is-active" data-slide-bg="0" src="../images/Screenshot%202026-11-29%20173443.png" alt="Two emergency paramedics standing beside a yellow ambulance holding a red medical response bag" loading="lazy">
-        <img class="hero-bg-img" data-slide-bg="1" src="../images/Screenshot%202026-11-29%20173307.png" alt="Paramedics providing urgent trauma care to an accident patient beside an ambulance" loading="lazy">
-        <img class="hero-bg-img" data-slide-bg="2" src="../images/Screenshot%202026-11-29%20173343.png" alt="Emergency hospital doctors and nurses wheeling a patient on a stretcher down a hospital corridor" loading="lazy">
+        <img class="hero-bg-img" src="images/hero-hospital-doctor.jpg" alt="Modern glass hospital facility and physician in white coat with stethoscope" referrerpolicy="no-referrer">
       </div>
       <div class="hero-wash-overlay" aria-hidden="true"></div>
 
-      <svg class="decor-corner decor-top-left" width="160" height="160" viewBox="0 0 160 160" aria-hidden="true">
-        <circle cx="80" cy="80" r="70" fill="currentColor"/>
-      </svg>
-      <svg class="decor-corner decor-top-right" width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
-        <path d="M55 15v80M15 55h80" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
-      </svg>
-      <svg class="decor-corner decor-bottom-left" width="160" height="48" viewBox="0 0 160 48" aria-hidden="true">
-        <path d="M4 24 H44 L56 8 L68 40 L82 10 L96 34 L108 24 H156" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <svg class="decor-corner decor-bottom-right" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
-        <circle cx="75" cy="75" r="64" fill="currentColor"/>
+      <svg class="hero-ecg-connector" viewBox="0 0 420 54" fill="none" aria-hidden="true">
+        <path d="M0 28 H145 L162 28 L174 10 L188 46 L204 6 L218 40 L230 22 L242 28 H420" stroke="#0866D8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
       </svg>
 
       <div id="hero-slides" class="container hero-grid">
-        <div class="hero-copy-stack">
-          <!-- Slide 1 -->
-          <article class="hero-slide is-active" data-slide="0" aria-hidden="false">
-            <div class="hero-copy">
-              <span class="eyebrow">// LIVE EMERGENCY ROUTING</span>
-              <h1 class="hero-title">Nearest isn't always right. Find the hospital that can treat you now.</h1>
-              <p class="hero-subtitle">Travel time alone can send critical patients to full wards. MediRoute checks live beds and on-duty specialists across Pune before you leave.</p>
-              <div class="hero-cta-row">
-                <a href="#finder" class="btn btn-primary">Find a hospital now</a>
-                <span class="open-badge"><span class="status-dot" aria-hidden="true"></span> Open 24/7</span>
-              </div>
-            </div>
-          </article>
+        <!-- Hero Left Column -->
+        <div class="hero-left-col">
+          <div class="hero-verified-tag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2 4 5.5v6.2c0 5.2 3.4 9.9 8 11.3 4.6-1.4 8-6.1 8-11.3V5.5L12 2Zm-1.2 13.4-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7Z"/>
+            </svg>
+            <span>Verified &amp; Reliable Information</span>
+          </div>
 
-          <!-- Slide 2 -->
-          <article class="hero-slide" data-slide="1" aria-hidden="true">
-            <div class="hero-copy">
-              <span class="eyebrow">// VERIFIED TREATMENT CAPACITY</span>
-              <h1 class="hero-title">The right hospital, ready before you arrive.</h1>
-              <p class="hero-subtitle">Filter hospitals by ICU, trauma, or general capacity so every precious minute moves you toward real treatment.</p>
-              <div class="hero-cta-row">
-                <a href="#finder" class="btn btn-primary">Find a hospital now</a>
-                <span class="open-badge"><span class="status-dot" aria-hidden="true"></span> Open 24/7</span>
-              </div>
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              The right hospital, <span class="hero-title-accent">ready</span> before you arrive.
+            </h1>
+            <p class="hero-subtitle">
+              Find hospitals by location, get real-time availability and know if the required treatment is available — because <span class="hero-subtitle-accent">your health matters.</span>
+            </p>
+            <div class="hero-cta-row">
+              <a href="#finder" class="btn btn-hero-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <span>Find Hospital Now</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </a>
             </div>
-          </article>
+          </div>
 
-          <!-- Slide 3 -->
-          <article class="hero-slide" data-slide="2" aria-hidden="true">
-            <div class="hero-copy">
-              <span class="eyebrow">// PRE-ARRIVAL HOSPITAL ALERT</span>
-              <h1 class="hero-title">Your hospital is alerted before you reach the door.</h1>
-              <p class="hero-subtitle">Live ICU, trauma, and general beds plus the specialist doctor on duty are verified first, then an alert notifies the ER team ahead of arrival.</p>
-              <div class="hero-cta-row">
-                <a href="#finder" class="btn btn-primary">Find a hospital now</a>
-                <span class="open-badge"><span class="status-dot" aria-hidden="true"></span> Open 24/7</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Frosted Glass Instant Emergency Finder + Slider Controls -->
-        <div class="hero-widget-wrap">
-          <form id="instant-finder-form" class="glass-card" aria-label="Instant Emergency Finder">
-            <div class="glass-card-head">
-              <span class="status-dot status-dot-blue" aria-hidden="true"></span>
-              <h2>Instant Emergency Finder</h2>
-            </div>
-            <label for="instant-condition">Condition</label>
-            <select id="instant-condition" name="condition">
-              <option value="heart">Heart attack / Cardiac</option>
-              <option value="trauma">Accident / Trauma</option>
-              <option value="neuro">Stroke / Neurological</option>
-              <option value="other">General medical emergency</option>
-            </select>
-            <label for="instant-location">Location</label>
-            <div class="instant-loc-row">
-              <input id="instant-location" name="location" type="text" placeholder="e.g. Deccan, Erandwane, or GPS" autocomplete="street-address">
-              <button type="button" id="instant-gps-btn" class="btn btn-secondary-outline instant-gps-btn" aria-label="Use GPS location">GPS</button>
-            </div>
-            <button type="submit" class="btn btn-primary">Check Hospitals</button>
-          </form>
-
-          <div class="slider-controls" aria-label="Hero slide controls">
-            <button type="button" id="slider-prev" class="circle-arrow-btn" aria-label="Previous slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                <path d="m15 18-6-6 6-6"/>
-              </svg>
+          <!-- 3 Feature Cards -->
+          <div class="hero-features-grid" aria-label="Core MediRoute capabilities">
+            <button type="button" class="hero-feature-card" data-scroll-target="finder" data-focus-gps="true">
+              <span class="hero-feature-icon is-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/>
+                </svg>
+              </span>
+              <h2>Nearby Hospitals</h2>
+              <p>Find hospitals near your location</p>
             </button>
 
-            <div style="display:flex; flex-direction:column; align-items:center; gap:0.35rem;">
-              <span id="slider-counter" class="slider-counter" aria-live="polite">1 / 3</span>
-              <div class="slider-dots" role="tablist" aria-label="Select hero slide">
-                <button type="button" class="slider-dot is-active" data-slide-target="0" aria-label="Go to slide 1" aria-selected="true"></button>
-                <button type="button" class="slider-dot" data-slide-target="1" aria-label="Go to slide 2" aria-selected="false"></button>
-                <button type="button" class="slider-dot" data-slide-target="2" aria-label="Go to slide 3" aria-selected="false"></button>
-              </div>
-            </div>
+            <button type="button" class="hero-feature-card" data-scroll-target="finder">
+              <span class="hero-feature-icon is-teal" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3 7v11M21 18v-5a2 2 0 0 0-2-2H8v7M3 15h18M7 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+                </svg>
+              </span>
+              <h2>Treatment Availability</h2>
+              <p>Check required treatment status</p>
+            </button>
 
-            <button type="button" id="slider-next" class="circle-arrow-btn" aria-label="Next slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                <path d="m9 18 6-6-6-6"/>
-              </svg>
+            <button type="button" class="hero-feature-card" data-scroll-target="how-it-works">
+              <span class="hero-feature-icon is-indigo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2 4 5.5v6.2c0 5.2 3.4 9.9 8 11.3 4.6-1.4 8-6.1 8-11.3V5.5L12 2Zm-1.2 13.4-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7Z"/>
+                </svg>
+              </span>
+              <h2>Trusted &amp; Verified</h2>
+              <p>Reliable hospital information</p>
             </button>
           </div>
         </div>
+
+        <!-- Hero Right Column: Floating White Instant Emergency Finder -->
+        <div class="hero-widget-wrap">
+          <form id="instant-finder-form" class="glass-card" aria-label="Instant Emergency Finder">
+            <div class="glass-card-head">
+              <div class="glass-card-title-group">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#0866D8" aria-hidden="true">
+                  <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/>
+                </svg>
+                <h2>Instant Emergency Finder</h2>
+              </div>
+              <svg class="finder-card-ecg" viewBox="0 0 80 24" fill="none" aria-hidden="true">
+                <path d="M2 14 H22 L28 6 L34 21 L41 3 L48 18 L54 12 L58 14 H78" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="instant-fields-row">
+              <div class="instant-field-box">
+                <svg class="instant-field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                  <circle cx="20" cy="10" r="2"/>
+                </svg>
+                <div class="instant-field-inner">
+                  <label for="instant-condition">Condition</label>
+                  <select id="instant-condition" name="condition">
+                    <option value="heart">Heart attack / Cardiac</option>
+                    <option value="trauma">Accident / Trauma</option>
+                    <option value="neuro">Stroke / Neurological</option>
+                    <option value="other">General medical</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="instant-field-box">
+                <svg class="instant-field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <div class="instant-field-inner">
+                  <label for="instant-location">Location</label>
+                  <div class="instant-loc-wrap">
+                    <input id="instant-location" name="location" type="text" list="pune-areas-list" value="Pune" placeholder="Pune area or GPS" autocomplete="street-address">
+                    <datalist id="pune-areas-list">
+                      <option value="Pune Central"></option>
+                      <option value="Deccan Gymkhana"></option>
+                      <option value="Shivajinagar"></option>
+                      <option value="Camp"></option>
+                      <option value="Koregaon Park"></option>
+                      <option value="Baner"></option>
+                      <option value="Aundh"></option>
+                      <option value="Kothrud"></option>
+                      <option value="Yerwada"></option>
+                      <option value="Hadapsar"></option>
+                    </datalist>
+                    <button type="button" id="instant-gps-btn" class="instant-gps-btn" aria-label="Detect my GPS location">GPS</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-check-hospitals">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <span>Check Hospitals</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Tagline & Wave Transition -->
+      <div class="hero-bottom-strip">
+        <div class="hero-wave-tagline">
+          <span class="hero-wave-line" aria-hidden="true"></span>
+          <svg class="hero-wave-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6.3a5 5 0 0 1 7.5 6.3Z"/>
+          </svg>
+          <span>Because every second counts</span>
+          <span class="hero-wave-line is-right" aria-hidden="true"></span>
+        </div>
+        <svg class="hero-wave-svg" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,24 C320,64 620,0 960,28 C1180,46 1340,18 1440,10 L1440,64 L0,64 Z" fill="#93C5FD" opacity="0.45"/>
+          <path d="M0,38 C360,8 720,64 1080,26 C1250,8 1360,26 1440,34 L1440,64 L0,64 Z" fill="#0866D8"/>
+        </svg>
       </div>
     </section>
 
     <!-- 5. PROBLEM SECTION -->
     <section class="section-full section-white" aria-labelledby="problem-heading">
-      <svg class="decor-corner decor-top-right" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="10"/>
-      </svg>
-      <svg class="decor-corner decor-bottom-left" width="140" height="44" viewBox="0 0 140 44" aria-hidden="true">
-        <path d="M4 22 H38 L48 8 L60 36 L72 10 L84 30 L94 22 H136" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
       <div class="container section-content">
         <div class="problem-top reveal">
           <div>
-            <span class="eyebrow">// WHY MEDIROUTE MATTERS</span>
+            <span class="eyebrow">Why MediRoute Matters</span>
             <blockquote id="problem-heading" class="problem-quote">
               "Not every hospital can treat every emergency. We show you the one that can."
             </blockquote>
             <p>Going to the closest building without verifying bed availability and specialist duty coverage causes dangerous re-routing delays.</p>
           </div>
           <div class="problem-photo-card">
-            <img src="../images/Screenshot%202026-11-29%20173411.png" alt="Prepared hospital ward showing available clean medical beds with privacy curtains" loading="lazy">
+            <img src="images/Screenshot%202026-11-29%20173411.png" alt="Prepared hospital ward showing available clean medical beds with privacy curtains" loading="lazy" referrerpolicy="no-referrer">
           </div>
         </div>
 
@@ -376,16 +347,9 @@
 
     <!-- 6. EMERGENCY FINDER (CORE APP) -->
     <section id="finder" class="section-full section-soft" aria-labelledby="finder-heading">
-      <svg class="decor-corner decor-top-left" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
-        <path d="M60 20v80M20 60h80" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
-      </svg>
-      <svg class="decor-corner decor-bottom-right" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
-        <circle cx="75" cy="75" r="64" fill="currentColor"/>
-      </svg>
-
       <div class="container section-content">
         <div class="section-header reveal">
-          <span class="eyebrow">// LIVE HOSPITAL FINDER</span>
+          <span class="eyebrow">Live Hospital Finder (Demo Dataset — Pune)</span>
           <h2 id="finder-heading">Check eligible hospitals near you right now</h2>
           <p>Share your GPS location, pick the emergency condition, verify live beds &amp; duty doctors, and alert your chosen hospital before departure.</p>
         </div>
@@ -450,18 +414,11 @@
       </div>
     </section>
 
-    <!-- 7. CAPABILITY SERVICE-STYLE SECTIONS (CREAM BACKGROUND) -->
+    <!-- 7. CAPABILITY SERVICE-STYLE SECTIONS -->
     <section id="capabilities" class="section-full section-cream" aria-labelledby="capabilities-heading">
-      <svg class="decor-corner decor-top-left" width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">
-        <circle cx="65" cy="65" r="54" fill="currentColor"/>
-      </svg>
-      <svg class="decor-corner decor-bottom-right" width="140" height="44" viewBox="0 0 140 44" aria-hidden="true">
-        <path d="M4 22 H38 L48 8 L60 36 L72 10 L84 30 L94 22 H136" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-
       <div class="container section-content">
         <div class="section-header reveal">
-          <span class="eyebrow">// SPECIALTY READINESS</span>
+          <span class="eyebrow">Specialty Readiness</span>
           <h2 id="capabilities-heading">Matched to the care pathway you actually need</h2>
           <p>Each emergency type checks dedicated beds and duty specialists before recommending a hospital.</p>
         </div>
@@ -469,7 +426,7 @@
         <div class="capability-stack">
           <!-- Cardiac -->
           <article class="capability-item reveal" style="--reveal-delay: 50ms;">
-            <img class="capability-bg-img" src="../images/Screenshot%202026-11-29%20173343.png" alt="Hospital emergency cardiac team moving a patient quickly along a corridor" loading="lazy">
+            <img class="capability-bg-img" src="images/Screenshot%202026-11-29%20173343.png" alt="Hospital emergency cardiac team moving a patient quickly along a corridor" loading="lazy">
             <div class="capability-card">
               <div class="capability-card-head">
                 <span class="icon-tile" aria-hidden="true">
@@ -495,7 +452,7 @@
 
           <!-- Trauma and Surgery -->
           <article class="capability-item reveal" style="--reveal-delay: 110ms;">
-            <img class="capability-bg-img" src="../images/Screenshot%202026-11-29%20173307.png" alt="Paramedics stabilizing an injured trauma patient at an accident scene" loading="lazy">
+            <img class="capability-bg-img" src="images/Screenshot%202026-11-29%20173307.png" alt="Paramedics stabilizing an injured trauma patient at an accident scene" loading="lazy">
             <div class="capability-card">
               <div class="capability-card-head">
                 <span class="icon-tile" aria-hidden="true">
@@ -521,7 +478,7 @@
 
           <!-- Stroke and Neuro -->
           <article class="capability-item reveal" style="--reveal-delay: 170ms;">
-            <img class="capability-bg-img" src="../images/Screenshot%202026-11-29%20173411.png" alt="Clean hospital intensive care beds ready for emergency patient admission" loading="lazy">
+            <img class="capability-bg-img" src="images/Screenshot%202026-11-29%20173411.png" alt="Clean hospital intensive care beds ready for emergency patient admission" loading="lazy">
             <div class="capability-card">
               <div class="capability-card-head">
                 <span class="icon-tile" aria-hidden="true">
@@ -538,7 +495,7 @@
                 <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Direct ER phone fallback</li>
               </ul>
             </div>
-            <button type="button" class="capability-arrow-btn" data-jump-condition="other" aria-label="Find stroke and critical care hospitals">
+            <button type="button" class="capability-arrow-btn" data-jump-condition="neuro" aria-label="Find stroke and critical care hospitals">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>
@@ -547,7 +504,7 @@
 
           <!-- Maternity and Emergency Care -->
           <article class="capability-item reveal" style="--reveal-delay: 230ms;">
-            <img class="capability-bg-img" src="../images/Screenshot%202026-11-29%20173521.png" alt="Paramedics assisting and comforting a patient inside an ambulance during transport" loading="lazy">
+            <img class="capability-bg-img" src="images/Screenshot%202026-11-29%20173521.png" alt="Paramedics assisting and comforting a patient inside an ambulance during transport" loading="lazy">
             <div class="capability-card">
               <div class="capability-card-head">
                 <span class="icon-tile" aria-hidden="true">
@@ -579,7 +536,7 @@
     <section id="how-it-works" class="section-full section-white" aria-labelledby="how-heading">
       <div class="container section-content">
         <div class="section-header reveal">
-          <span class="eyebrow">// HOW IT WORKS</span>
+          <span class="eyebrow">How It Works</span>
           <h2 id="how-heading">Three checks behind every hospital recommendation</h2>
           <p>Explore how MediRoute evaluates readiness across beds, duty specialists, and essential emergency equipment.</p>
         </div>
@@ -603,7 +560,7 @@
                 </ul>
               </div>
               <div class="tab-photo">
-                <img src="../images/Screenshot%202026-11-29%20173411.png" alt="Clean hospital ward with multiple open beds ready for emergency patients" loading="lazy">
+                <img src="images/Screenshot%202026-11-29%20173411.png" alt="Clean hospital ward with multiple open beds ready for emergency patients" loading="lazy">
               </div>
             </div>
           </div>
@@ -620,7 +577,7 @@
                 </ul>
               </div>
               <div class="tab-photo">
-                <img src="../images/Screenshot%202026-11-29%20173443.png" alt="Emergency medical responders standing ready outside an ambulance" loading="lazy">
+                <img src="images/Screenshot%202026-11-29%20173443.png" alt="Emergency medical responders standing ready outside an ambulance" loading="lazy">
               </div>
             </div>
           </div>
@@ -691,48 +648,35 @@
 
     <!-- 9. ABOUT SECTION -->
     <section id="about" class="section-full section-soft" aria-labelledby="about-heading">
-      <svg class="decor-corner decor-top-left" width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">
-        <circle cx="65" cy="65" r="55" fill="currentColor"/>
-      </svg>
-      <svg class="decor-corner decor-top-right" width="140" height="44" viewBox="0 0 140 44" aria-hidden="true">
-        <path d="M4 22 H38 L48 8 L60 36 L72 10 L84 30 L94 22 H136" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <svg class="decor-corner decor-bottom-left" width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
-        <circle cx="55" cy="55" r="44" fill="none" stroke="currentColor" stroke-width="10"/>
-      </svg>
-      <svg class="decor-corner decor-bottom-right" width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
-        <path d="M55 15v80M15 55h80" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
-      </svg>
-
       <div class="container section-content">
         <div class="about-grid">
           <div class="reveal">
-            <span class="eyebrow">// OUR MISSION</span>
+            <span class="eyebrow">Our Mission</span>
             <h2 id="about-heading">About MediRoute</h2>
             <p>Travel time alone is not enough during a medical emergency. Reaching the nearest gate only to discover there are no open ICU beds or no specialist on duty costs critical time.</p>
             <p>MediRoute combines location distance with live hospital readiness and sends a pre-arrival alert so the receiving care team can prepare before the patient arrives.</p>
 
             <div class="counters-grid" id="about-counters">
               <div class="counter-card">
-                <div class="counter-value" data-count-target="4">0</div>
+                <div class="counter-value" data-count-target="7">0</div>
                 <div class="counter-label">Demo Hospitals</div>
-                <div class="counter-note">Demo placeholder (seeded Pune units)</div>
+                <div class="counter-note">Seeded Pune prototype dataset</div>
               </div>
               <div class="counter-card">
-                <div class="counter-value" data-count-target="3">0</div>
+                <div class="counter-value" data-count-target="9">0</div>
                 <div class="counter-label">Demo Ambulances</div>
-                <div class="counter-note">Demo placeholder (simulated fleet)</div>
+                <div class="counter-note">Simulated ALS &amp; BLS fleet</div>
               </div>
               <div class="counter-card">
                 <div class="counter-value" data-count-target="5">0</div>
                 <div class="counter-label">Sec Alert Polling</div>
-                <div class="counter-note">Demo placeholder (refresh interval)</div>
+                <div class="counter-note">Live readiness refresh interval</div>
               </div>
             </div>
           </div>
 
           <div class="about-photo reveal" style="--reveal-delay: 120ms;">
-            <img src="../images/Screenshot%202026-11-29%20173521.png" alt="Paramedics comforting and monitoring an emergency patient inside an ambulance" loading="lazy">
+            <img src="images/Screenshot%202026-11-29%20173521.png" alt="Paramedics comforting and monitoring an emergency patient inside an ambulance" loading="lazy" referrerpolicy="no-referrer">
           </div>
         </div>
       </div>
@@ -740,22 +684,34 @@
   </main>
 
   <!-- 10. FOOTER -->
-  <footer class="site-footer">
+  <footer id="footer-contact" class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h2>MediRoute</h2>
+          <a href="#top" class="brand-logo" style="margin-bottom: 0.75rem;">
+            <svg class="brand-svg-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 3.5C15.44 3.5 8.5 10.44 8.5 19C8.5 29.35 21.85 39.85 23.15 40.85C23.65 41.24 24.35 41.24 24.85 40.85C26.15 39.85 39.5 29.35 39.5 19C39.5 10.44 32.56 3.5 24 3.5Z" fill="#0866D8"/>
+              <path d="M21.6 12H26.4V16.6H31V21.4H26.4V26H21.6V21.4H17V16.6H21.6V12Z" fill="#FFFFFF"/>
+              <path d="M9.5 34.5C13.8 38.6 19.3 41.5 24 41.5C30.2 41.5 36.2 38.2 39.8 33.4" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M36.2 32.4L41.2 31.8L40.4 36.8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-name" style="color:#FFFFFF;">Medi<span style="color:#60A5FA;">Route</span></span>
+              <span class="brand-tagline" style="color:#CBD9EE;">Find. Reach. Heal.</span>
+            </span>
+          </a>
+          <span class="footer-brand-tagline">Because every second counts.</span>
           <p>Emergency hospital readiness routing built for rapid triage and pre-arrival coordination.</p>
-          <p><strong>Prototype with simulated data. Does not replace calling 108 or 112.</strong></p>
+          <p><strong>Prototype using demo Pune hospital data. Does not replace calling 108 or 112.</strong></p>
         </div>
 
         <div>
-          <h3>Quick Links</h3>
+          <h3>Navigation</h3>
           <ul class="footer-links">
             <li><a href="#top">Home</a></li>
-            <li><a href="#finder">Emergency Finder</a></li>
-            <li><a href="#how-it-works">How It Works</a></li>
             <li><a href="#about">About MediRoute</a></li>
+            <li><a href="#capabilities">Services &amp; Specialties</a></li>
+            <li><a href="#finder">Emergency Finder</a></li>
           </ul>
         </div>
 
@@ -763,23 +719,25 @@
           <h3>Staff Portals</h3>
           <ul class="footer-links">
             <li><a href="hospital.html">Hospital Dashboard</a></li>
-            <li><a href="ambulance.html">Ambulance Status</a></li>
+            <li><a href="ambulance.html">Ambulance Fleet Portal</a></li>
+            <li><a href="#how-it-works">How Readiness Works</a></li>
           </ul>
         </div>
 
         <div>
-          <h3>Emergency Numbers</h3>
+          <h3>Contact &amp; Emergency</h3>
           <ul class="footer-links">
             <li><a href="tel:108">Ambulance Helpline: 108</a></li>
             <li><a href="tel:112">National Emergency: 112</a></li>
             <li><a href="mailto:care@mediroute.org">care@mediroute.org</a></li>
+            <li><a href="#finder">Pune Region Coverage</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>MediRoute — Pune Emergency Routing Prototype</span>
-        <span>Prototype with simulated data. Does not replace calling 108 or 112.</span>
+        <span>MediRoute &middot; Find. Reach. Heal. &middot; Because every second counts.</span>
+        <span>Demo prototype dataset. In a real emergency, always call 108 or 112.</span>
       </div>
     </div>
   </footer>
@@ -885,12 +843,12 @@
           </div>
           <div class="form-group">
             <label for="reg-password" class="form-label">Password *</label>
-            <input type="password" id="reg-password" class="form-input" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="new-password">
+            <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required autocomplete="new-password">
             <small class="form-hint">Must be at least 8 characters with uppercase, lowercase, numbers, and symbols.</small>
           </div>
           <div class="form-group">
             <label for="reg-confirm-password" class="form-label">Confirm Password *</label>
-            <input type="password" id="reg-confirm-password" class="form-input" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="new-password">
+            <input type="password" id="reg-confirm-password" class="form-input" placeholder="••••••••" required autocomplete="new-password">
           </div>
           <button type="submit" id="reg-submit-btn" class="btn btn-primary btn-block">Sign Up with Cognito</button>
         </form>
@@ -914,7 +872,7 @@
               <label for="login-password" class="form-label">Password *</label>
               <button type="button" id="link-forgot-password" class="btn-text-link">Forgot password?</button>
             </div>
-            <input type="password" id="login-password" class="form-input" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="current-password">
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
           </div>
           <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Log In</button>
         </form>
@@ -991,7 +949,7 @@
     <div class="auth-modal-card auth-modal-card-lg">
       <div class="auth-modal-header">
         <div class="auth-modal-title-wrap">
-          <span class="auth-logo-pill">ðŸ©º Self-Reported History</span>
+          <span class="auth-logo-pill">Self-Reported History</span>
           <h2 id="med-form-title" class="auth-modal-title">Emergency Medical Profile</h2>
         </div>
         <button type="button" class="modal-close-trigger modal-close-btn" aria-label="Close modal">&times;</button>
@@ -1172,7 +1130,7 @@
             </span>
           </label>
           <p id="med-consent-error" class="consent-error-text" style="display:none;" role="alert">
-            âš ï¸  You must provide explicit opt-in consent to save your medical history in DynamoDB.
+            You must provide explicit opt-in consent to save your medical history in DynamoDB.
           </p>
         </div>
 
@@ -1190,7 +1148,7 @@
     <div class="auth-modal-card auth-modal-card-lg">
       <div class="auth-modal-header">
         <div class="auth-modal-title-wrap">
-          <span class="auth-logo-pill">ðŸ‘¤ User Profile</span>
+          <span class="auth-logo-pill">User Profile</span>
           <h2 id="view-profile-title" class="auth-modal-title">Medical History &amp; Alerts</h2>
         </div>
         <button type="button" class="modal-close-trigger modal-close-btn" aria-label="Close modal">&times;</button>
@@ -1213,7 +1171,7 @@
     <div class="auth-modal-card">
       <div class="auth-modal-header">
         <div class="auth-modal-title-wrap">
-          <span class="auth-logo-pill auth-icon-emergency">ðŸš‘ Emergency Transmission</span>
+          <span class="auth-logo-pill auth-icon-emergency">Emergency Transmission</span>
           <h2 id="summary-title" class="auth-modal-title">Pre-Arrival Triage Summary</h2>
         </div>
         <button type="button" class="modal-close-trigger modal-close-btn" aria-label="Close modal">&times;</button>
@@ -1247,7 +1205,7 @@
         </div>
 
         <p class="summary-notice">
-          âœ“ Self-reported background transmitting to hospital emergency department. Missing data will never block hospital routing.
+          Self-reported background transmitting to hospital emergency department. Missing data will never block hospital routing.
         </p>
 
         <button type="button" id="summary-confirm-dispatch-btn" class="btn btn-emergency btn-lg btn-block">

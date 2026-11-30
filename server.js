@@ -652,6 +652,9 @@ const server = http.createServer(async (req, res) => {
 
   // --- STATIC FILE SERVING FOR FRONTEND ---
   let reqPath = pathname;
+  try {
+    reqPath = decodeURIComponent(pathname);
+  } catch (_) {}
   if (reqPath === "/") reqPath = "/index.html";
 
   // Allow /frontend/... or direct /... URLs
@@ -703,7 +706,7 @@ server.on("error", (err) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
   console.log("===============================================================");
   console.log("🚑  MEDIROUTE SERVER IS RUNNING LIVE (Blueprint Pune Dataset)");
   console.log(`🌐  Local URL:        http://localhost:${PORT}`);

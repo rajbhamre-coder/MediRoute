@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MediRoute — Ambulance Fleet Portal</title>
+  <title>MediRoute — Ambulance Fleet Portal | Find. Reach. Heal.</title>
   <meta name="description" content="Toggle Pune ambulance availability between AVAILABLE and BUSY for live emergency dispatch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/mock.js"></script>
@@ -14,80 +17,50 @@
 <body>
   <a class="skip-link" href="#ambulance-main">Skip to Ambulance Controls</a>
 
-  <!-- TOP BAR -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-group">
-        <span class="top-bar-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m22 7-10 6L2 7"/>
-          </svg>
-          <a href="mailto:care@mediroute.org">Send mail: care@mediroute.org</a>
-        </span>
-        <span class="top-bar-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.63 2.64a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.44-1.29a2 2 0 0 1 2.11-.45c.85.3 1.74.51 2.64.63A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <a href="tel:108">Emergency helpline 108 / 112</a>
-        </span>
-      </div>
-      <div class="top-bar-group">
-        <span class="top-bar-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-          <span>Pune</span>
-        </span>
-        <span class="top-bar-item">Lang: Eng</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- HEADER -->
+  <!-- STICKY HEADER -->
   <header id="site-header" class="site-header">
     <div class="container">
       <div class="header-inner">
-        <a href="index.html" class="brand-logo">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5v14M5 12h14"/>
-            </svg>
+        <a href="index.html" class="brand-logo" aria-label="MediRoute — Find. Reach. Heal.">
+          <svg class="brand-svg-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 3.5C15.44 3.5 8.5 10.44 8.5 19C8.5 29.35 21.85 39.85 23.15 40.85C23.65 41.24 24.35 41.24 24.85 40.85C26.15 39.85 39.5 29.35 39.5 19C39.5 10.44 32.56 3.5 24 3.5Z" fill="#0866D8"/>
+            <path d="M21.6 12H26.4V16.6H31V21.4H26.4V26H21.6V21.4H17V16.6H21.6V12Z" fill="#FFFFFF"/>
+            <path d="M9.5 34.5C13.8 38.6 19.3 41.5 24 41.5C30.2 41.5 36.2 38.2 39.8 33.4" stroke="#102B50" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M36.2 32.4L41.2 31.8L40.4 36.8" stroke="#0866D8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-name">Medi<span class="brand-name-accent">Route</span></span>
+            <span class="brand-tagline">Find. Reach. Heal.</span>
           </span>
-          <span>MediRoute</span>
         </a>
 
         <nav class="main-nav" aria-label="Primary navigation">
-          <div class="nav-dropdown">
-            <a href="index.html" class="nav-link" aria-haspopup="true">
-              <span>Home</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </a>
-            <div class="nav-dropdown-menu" role="menu">
-              <a href="index.html" class="nav-link" role="menuitem">Home Overview</a>
-              <a href="index.html#finder" class="nav-link" role="menuitem">Emergency Finder</a>
-            </div>
-          </div>
+          <a href="index.html" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3.2 3 10.5V21a1 1 0 0 0 1 1h5.5v-6.5h5V22H20a1 1 0 0 0 1-1V10.5L12 3.2Z"/>
+            </svg>
+            <span>Home</span>
+          </a>
+
           <a href="index.html#about" class="nav-link">About</a>
+
           <div class="nav-dropdown">
             <a href="index.html#capabilities" class="nav-link" aria-haspopup="true">
               <span>Services</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"/>
               </svg>
             </a>
             <div class="nav-dropdown-menu" role="menu">
-              <a href="index.html#capabilities" class="nav-link" role="menuitem">Emergency Capabilities</a>
+              <a href="index.html#capabilities" class="nav-link" role="menuitem">Specialty Readiness</a>
               <a href="index.html#how-it-works" class="nav-link" role="menuitem">How It Works</a>
             </div>
           </div>
+
           <div class="nav-dropdown">
             <a href="ambulance.html" class="nav-link is-active" aria-haspopup="true">
               <span>Hospitals</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"/>
               </svg>
             </a>
@@ -97,20 +70,22 @@
               <a href="ambulance.html" class="nav-link is-active" role="menuitem">Ambulance Fleet Portal</a>
             </div>
           </div>
+
+          <a href="#footer-contact" class="nav-link">Contact</a>
         </nav>
 
         <div class="header-actions">
-          <a href="/api/aws/status" target="_blank" class="badge badge-ready header-aws-badge" title="Live AWS API Gateway Connection (Click to test endpoint)" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:700; padding:6px 10px; border-radius:20px; font-size:0.75rem; border:1px solid #10b981; background:rgba(16,185,129,0.12); color:#065f46;">
-            <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; animation:pulse 2s infinite;"></span>
-            <span>AWS API Live</span>
-          </a>
+          <span class="header-divider" aria-hidden="true"></span>
+
           <a href="tel:108" class="btn btn-emergency-outline header-cta-call" aria-label="Emergency helpline 108 or 112">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.63 2.64a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.44-1.29a2 2 0 0 1 2.11-.45c.85.3 1.74.51 2.64.63A2 2 0 0 1 22 16.92z"/>
             </svg>
             <span>Emergency</span>
           </a>
-          <a href="index.html#finder" class="btn btn-primary header-cta-find">Find Hospital</a>
+
+          <a href="index.html#finder" class="btn btn-login-nav">Find Hospital</a>
+
           <button type="button" id="mobile-menu-btn" class="icon-btn menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16"/>
@@ -126,6 +101,7 @@
         <a href="index.html#finder" class="nav-link">Find Hospitals</a>
         <a href="hospital.html" class="nav-link">Hospital Staff Portal</a>
         <a href="ambulance.html" class="nav-link is-active">Ambulance Fleet Portal</a>
+        <a href="#footer-contact" class="nav-link">Contact</a>
       </nav>
     </div>
   </header>
@@ -133,7 +109,7 @@
   <main id="ambulance-main">
     <section class="portal-hero">
       <div class="container">
-        <span class="eyebrow">// AMBULANCE FLEET PORTAL</span>
+        <span class="eyebrow">Ambulance Fleet Portal (Demo Dispatch Console)</span>
         <h1>Pune Ambulance Dispatch Status</h1>
         <p>Toggle each ambulance unit between AVAILABLE and BUSY so patient emergency alerts dispatch the nearest free unit.</p>
       </div>
@@ -147,42 +123,56 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer id="footer-contact" class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h2>MediRoute</h2>
+          <a href="index.html" class="brand-logo" style="margin-bottom: 0.75rem;">
+            <svg class="brand-svg-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 3.5C15.44 3.5 8.5 10.44 8.5 19C8.5 29.35 21.85 39.85 23.15 40.85C23.65 41.24 24.35 41.24 24.85 40.85C26.15 39.85 39.5 29.35 39.5 19C39.5 10.44 32.56 3.5 24 3.5Z" fill="#0866D8"/>
+              <path d="M21.6 12H26.4V16.6H31V21.4H26.4V26H21.6V21.4H17V16.6H21.6V12Z" fill="#FFFFFF"/>
+              <path d="M9.5 34.5C13.8 38.6 19.3 41.5 24 41.5C30.2 41.5 36.2 38.2 39.8 33.4" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M36.2 32.4L41.2 31.8L40.4 36.8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-name" style="color:#FFFFFF;">Medi<span style="color:#60A5FA;">Route</span></span>
+              <span class="brand-tagline" style="color:#CBD9EE;">Find. Reach. Heal.</span>
+            </span>
+          </a>
+          <span class="footer-brand-tagline">Because every second counts.</span>
           <p>Emergency hospital readiness routing built for rapid triage and pre-arrival coordination.</p>
-          <p><strong>Prototype with simulated data. Does not replace calling 108 or 112.</strong></p>
+          <p><strong>Prototype using demo Pune hospital data. Does not replace calling 108 or 112.</strong></p>
         </div>
         <div>
-          <h3>Quick Links</h3>
+          <h3>Navigation</h3>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#finder">Emergency Finder</a></li>
-            <li><a href="index.html#how-it-works">How It Works</a></li>
             <li><a href="index.html#about">About MediRoute</a></li>
+            <li><a href="index.html#capabilities">Services &amp; Specialties</a></li>
+            <li><a href="index.html#finder">Emergency Finder</a></li>
           </ul>
         </div>
         <div>
           <h3>Staff Portals</h3>
           <ul class="footer-links">
             <li><a href="hospital.html">Hospital Dashboard</a></li>
-            <li><a href="ambulance.html">Ambulance Status</a></li>
+            <li><a href="ambulance.html">Ambulance Fleet Portal</a></li>
+            <li><a href="index.html#how-it-works">How Readiness Works</a></li>
           </ul>
         </div>
         <div>
-          <h3>Emergency Numbers</h3>
+          <h3>Contact &amp; Emergency</h3>
           <ul class="footer-links">
             <li><a href="tel:108">Ambulance Helpline: 108</a></li>
             <li><a href="tel:112">National Emergency: 112</a></li>
             <li><a href="mailto:care@mediroute.org">care@mediroute.org</a></li>
+            <li><a href="index.html#finder">Pune Region Coverage</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>MediRoute — Pune Emergency Routing Prototype</span>
-        <span>Prototype with simulated data. Does not replace calling 108 or 112.</span>
+        <span>MediRoute &middot; Find. Reach. Heal. &middot; Because every second counts.</span>
+        <span>Demo prototype dataset. In a real emergency, always call 108 or 112.</span>
       </div>
     </div>
   </footer>

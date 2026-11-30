@@ -135,7 +135,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     3. Hero Slider (3 slides, auto-advance 5s, dots, arrows, swipe)
+     3. Instant Emergency Finder & Hero Actions
      -------------------------------------------------------------------------- */
   function initHeroSlider() {
     const container = document.getElementById("hero-slides");
@@ -145,85 +145,70 @@
     const counter = document.getElementById("slider-counter");
     const prevBtn = document.getElementById("slider-prev");
     const nextBtn = document.getElementById("slider-next");
-    if (!container || slides.length === 0) return;
 
-    function goToSlide(index) {
-      const total = slides.length;
-      state.activeSlide = ((index % total) + total) % total;
+    if (container && slides.length > 1) {
+      function goToSlide(index) {
+        const total = slides.length;
+        state.activeSlide = ((index % total) + total) % total;
 
-      slides.forEach(function (slide, idx) {
-        const active = idx === state.activeSlide;
-        slide.classList.toggle("is-active", active);
-        slide.setAttribute("aria-hidden", String(!active));
-      });
+        slides.forEach(function (slide, idx) {
+          const active = idx === state.activeSlide;
+          slide.classList.toggle("is-active", active);
+          slide.setAttribute("aria-hidden", String(!active));
+        });
 
-      bgImages.forEach(function (img, idx) {
-        img.classList.toggle("is-active", idx === state.activeSlide);
-      });
+        bgImages.forEach(function (img, idx) {
+          img.classList.toggle("is-active", idx === state.activeSlide);
+        });
 
-      dots.forEach(function (dot, idx) {
-        const active = idx === state.activeSlide;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", String(active));
-      });
+        dots.forEach(function (dot, idx) {
+          const active = idx === state.activeSlide;
+          dot.classList.toggle("is-active", active);
+          dot.setAttribute("aria-selected", String(active));
+        });
 
-      if (counter) {
-        counter.textContent = (state.activeSlide + 1) + " / " + total;
+        if (counter) {
+          counter.textContent = (state.activeSlide + 1) + " / " + total;
+        }
       }
-    }
 
-    function restartAutoAdvance() {
-      if (state.sliderTimer) clearInterval(state.sliderTimer);
-      if (prefersReducedMotion()) return;
-      state.sliderTimer = setInterval(function () {
-        goToSlide(state.activeSlide + 1);
-      }, 5000);
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        goToSlide(state.activeSlide - 1);
-        restartAutoAdvance();
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        goToSlide(state.activeSlide + 1);
-        restartAutoAdvance();
-      });
-    }
-
-    dots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        const idx = Number(dot.getAttribute("data-slide-target")) || 0;
-        goToSlide(idx);
-        restartAutoAdvance();
-      });
-    });
-
-    // Touch swipe support
-    let touchStartX = 0;
-    container.addEventListener("touchstart", function (e) {
-      if (e.touches && e.touches.length > 0) {
-        touchStartX = e.touches[0].clientX;
+      function restartAutoAdvance() {
+        if (state.sliderTimer) clearInterval(state.sliderTimer);
+        if (prefersReducedMotion()) return;
+        state.sliderTimer = setInterval(function () {
+          goToSlide(state.activeSlide + 1);
+        }, 5000);
       }
-    }, { passive: true });
 
-    container.addEventListener("touchend", function (e) {
-      if (!e.changedTouches || e.changedTouches.length === 0) return;
-      const diff = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(diff) > 45) {
-        goToSlide(diff < 0 ? state.activeSlide + 1 : state.activeSlide - 1);
-        restartAutoAdvance();
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          goToSlide(state.activeSlide - 1);
+          restartAutoAdvance();
+        });
       }
-    }, { passive: true });
 
-    goToSlide(0);
-    restartAutoAdvance();
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          goToSlide(state.activeSlide + 1);
+          restartAutoAdvance();
+        });
+      }
+
+      dots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          const idx = Number(dot.getAttribute("data-slide-target")) || 0;
+          goToSlide(idx);
+          restartAutoAdvance();
+        });
+      });
+
+      goToSlide(0);
+      restartAutoAdvance();
+    }
 
     // Instant Emergency Finder widget in hero
     const PUNE_AREAS = {
+      "pune": { lat: 18.5204, lon: 73.8567, label: "Pune Central" },
       "deccan": { lat: 18.5158, lon: 73.8414, label: "Deccan Gymkhana, Pune" },
       "erandwane": { lat: 18.5021, lon: 73.8331, label: "Erandwane, Pune" },
       "sassoon": { lat: 18.5335, lon: 73.8768, label: "Sassoon Road, Pune" },
@@ -233,7 +218,9 @@
       "camp": { lat: 18.5146, lon: 73.8794, label: "Camp, Pune" },
       "koregaon": { lat: 18.5362, lon: 73.8939, label: "Koregaon Park, Pune" },
       "baner": { lat: 18.5590, lon: 73.7868, label: "Baner, Pune" },
-      "hadapsar": { lat: 18.5089, lon: 73.9259, label: "Hadapsar, Pune" }
+      "hadapsar": { lat: 18.5089, lon: 73.9259, label: "Hadapsar, Pune" },
+      "yerwada": { lat: 18.5530, lon: 73.8870, label: "Yerwada, Pune" },
+      "aundh": { lat: 18.5590, lon: 73.8077, label: "Aundh, Pune" }
     };
 
     const instantForm = document.getElementById("instant-finder-form");
@@ -245,7 +232,7 @@
     if (instantGpsBtn) {
       instantGpsBtn.addEventListener("click", function () {
         const mainGpsBtn = document.getElementById("use-gps-btn");
-        if (instantLocation) instantLocation.value = "Using live GPS...";
+        if (instantLocation) instantLocation.value = "Detecting live GPS...";
         if (mainGpsBtn) mainGpsBtn.click();
       });
     }
@@ -278,6 +265,21 @@
         scrollToElement(document.getElementById("finder"));
       });
     }
+
+    // Hero feature card quick actions
+    document.querySelectorAll("[data-scroll-target]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        const targetId = card.getAttribute("data-scroll-target");
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (targetEl) {
+          scrollToElement(targetEl);
+        }
+        if (card.getAttribute("data-focus-gps") === "true") {
+          const locInput = document.getElementById("instant-location");
+          if (locInput) locInput.focus();
+        }
+      });
+    });
 
     // Capability arrow buttons
     document.querySelectorAll("[data-jump-condition]").forEach(function (btn) {
@@ -674,12 +676,18 @@
             state.lon = Number(pos.coords.longitude.toFixed(5));
             state.locationLabel = "GPS (" + state.lat + ", " + state.lon + ")";
             gpsText.querySelector("span").textContent = "Location: " + state.locationLabel;
+            const instantLoc = document.getElementById("instant-location");
+            if (instantLoc) instantLoc.value = state.locationLabel;
             gpsBtn.disabled = false;
             gpsBtn.textContent = "Refresh GPS";
             fetchAndRenderHospitals();
           },
           function () {
             gpsText.querySelector("span").textContent = "Location permission denied — using Pune Central (default)";
+            const instantLoc = document.getElementById("instant-location");
+            if (instantLoc && instantLoc.value.includes("Detecting")) {
+              instantLoc.value = "Pune Central";
+            }
             gpsBtn.disabled = false;
             gpsBtn.textContent = "Use My GPS Location";
           },
