@@ -185,6 +185,91 @@
         scrollToElement(document.getElementById("finder"));
       });
     }
+
+    initNavDropdowns();
+  }
+
+  function initNavDropdowns() {
+    const dropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
+    if (!dropdowns.length) return;
+
+    function closeAll(except) {
+      dropdowns.forEach(function (dd) {
+        if (dd === except) return;
+        dd.classList.remove("is-open");
+        dd.dataset.clickPinned = "false";
+        const trigger = dd.querySelector(':scope > .nav-link');
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    dropdowns.forEach(function (dd) {
+      const trigger = dd.querySelector(':scope > .nav-link');
+      const menu = dd.querySelector(':scope > .nav-dropdown-menu');
+      let closeTimer = null;
+
+      function openDropdown(pin) {
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        closeAll(dd);
+        dd.classList.add("is-open");
+        if (pin) dd.dataset.clickPinned = "true";
+        if (trigger) trigger.setAttribute("aria-expanded", "true");
+      }
+
+      function scheduleClose() {
+        if (dd.dataset.clickPinned === "true") return;
+        if (closeTimer) clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+          dd.classList.remove("is-open");
+          if (trigger) trigger.setAttribute("aria-expanded", "false");
+        }, 220);
+      }
+
+      dd.addEventListener("mouseenter", function () {
+        openDropdown(false);
+      });
+
+      dd.addEventListener("mouseleave", function () {
+        scheduleClose();
+      });
+
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const alreadyPinned = dd.classList.contains("is-open") && dd.dataset.clickPinned === "true";
+          if (alreadyPinned) {
+            closeAll(null);
+          } else {
+            openDropdown(true);
+          }
+        });
+      }
+
+      if (menu) {
+        menu.querySelectorAll("a").forEach(function (item) {
+          item.addEventListener("click", function () {
+            closeAll(null);
+          });
+        });
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".nav-dropdown")) {
+        closeAll(null);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAll(null);
+      }
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -702,9 +787,6 @@
       const data = await window.MediRouteApi.getHospitals(state.lat, state.lon, state.condition);
       state.lastHospitals = data && Array.isArray(data.hospitals) ? data.hospitals : [];
       renderHospitals(state.lastHospitals);
-      if (window.MediRouteMap && typeof window.MediRouteMap.updateHospitals === "function") {
-        window.MediRouteMap.updateHospitals(state.lastHospitals);
-      }
 
       if (state.hasCustomLocation && state.lastHospitals.length > 0) {
         const distances = state.lastHospitals
@@ -1030,11 +1112,6 @@
     state.activeRequestId = requestId;
     handleLatestEmergencyState(requestId, initialStatus);
 
-    if (window.MediRouteMap && typeof window.MediRouteMap.dispatchAmbulanceOnMap === "function" && initialStatus.ambulance) {
-      const chosenHosp = state.lastHospitals.find(function (h) { return h.hospitalId === initialStatus.hospitalId; });
-      window.MediRouteMap.dispatchAmbulanceOnMap(initialStatus.ambulance, state.lat, state.lon, chosenHosp);
-    }
-
     if (String(initialStatus.status || "").toUpperCase() === "READY") return;
 
     state.pollTimer = setInterval(checkActiveRequestNow, 2500);
@@ -1257,9 +1334,6 @@
       helpers.updateGpsStatusText("Location: " + label);
       helpers.setLocationInputs(label);
     }
-    if (window.MediRouteMap && typeof window.MediRouteMap.updatePatientLocation === "function") {
-      window.MediRouteMap.updatePatientLocation(state.lat, state.lon, state.locationLabel);
-    }
     if (!skipFetch) {
       fetchAndRenderHospitals();
     }
@@ -1398,10 +1472,6 @@
   }
 
   function initFinder() {
-    if (window.MediRouteMap && typeof window.MediRouteMap.initMap === "function") {
-      window.MediRouteMap.initMap();
-    }
-
     const gpsBtn = document.getElementById("use-gps-btn");
     const finderLocInput = document.getElementById("finder-location-input");
     const finderLocBtn = document.getElementById("finder-location-btn");

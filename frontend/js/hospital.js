@@ -101,6 +101,64 @@
         mobileBtn.setAttribute("aria-expanded", String(open));
       });
     }
+
+    const dropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
+    function closeAllDropdowns(except) {
+      dropdowns.forEach(function (dd) {
+        if (dd === except) return;
+        dd.classList.remove("is-open");
+        dd.dataset.clickPinned = "false";
+        const trigger = dd.querySelector(':scope > .nav-link');
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    }
+    dropdowns.forEach(function (dd) {
+      const trigger = dd.querySelector(':scope > .nav-link');
+      const menu = dd.querySelector(':scope > .nav-dropdown-menu');
+      let closeTimer = null;
+      dd.addEventListener("mouseenter", function () {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        closeAllDropdowns(dd);
+        dd.classList.add("is-open");
+        if (trigger) trigger.setAttribute("aria-expanded", "true");
+      });
+      dd.addEventListener("mouseleave", function () {
+        if (dd.dataset.clickPinned === "true") return;
+        if (closeTimer) clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+          dd.classList.remove("is-open");
+          if (trigger) trigger.setAttribute("aria-expanded", "false");
+        }, 220);
+      });
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const alreadyPinned = dd.classList.contains("is-open") && dd.dataset.clickPinned === "true";
+          if (alreadyPinned) {
+            closeAllDropdowns(null);
+          } else {
+            if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+            closeAllDropdowns(dd);
+            dd.classList.add("is-open");
+            dd.dataset.clickPinned = "true";
+            trigger.setAttribute("aria-expanded", "true");
+          }
+        });
+      }
+      if (menu) {
+        menu.querySelectorAll("a").forEach(function (item) {
+          item.addEventListener("click", function () { closeAllDropdowns(null); });
+        });
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".nav-dropdown")) closeAllDropdowns(null);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeAllDropdowns(null);
+    });
   }
 
   function getHospitalList() {
