@@ -702,6 +702,9 @@
       const data = await window.MediRouteApi.getHospitals(state.lat, state.lon, state.condition);
       state.lastHospitals = data && Array.isArray(data.hospitals) ? data.hospitals : [];
       renderHospitals(state.lastHospitals);
+      if (window.MediRouteMap && typeof window.MediRouteMap.updateHospitals === "function") {
+        window.MediRouteMap.updateHospitals(state.lastHospitals);
+      }
 
       if (state.hasCustomLocation && state.lastHospitals.length > 0) {
         const distances = state.lastHospitals
@@ -1027,6 +1030,11 @@
     state.activeRequestId = requestId;
     handleLatestEmergencyState(requestId, initialStatus);
 
+    if (window.MediRouteMap && typeof window.MediRouteMap.dispatchAmbulanceOnMap === "function" && initialStatus.ambulance) {
+      const chosenHosp = state.lastHospitals.find(function (h) { return h.hospitalId === initialStatus.hospitalId; });
+      window.MediRouteMap.dispatchAmbulanceOnMap(initialStatus.ambulance, state.lat, state.lon, chosenHosp);
+    }
+
     if (String(initialStatus.status || "").toUpperCase() === "READY") return;
 
     state.pollTimer = setInterval(checkActiveRequestNow, 2500);
@@ -1249,6 +1257,9 @@
       helpers.updateGpsStatusText("Location: " + label);
       helpers.setLocationInputs(label);
     }
+    if (window.MediRouteMap && typeof window.MediRouteMap.updatePatientLocation === "function") {
+      window.MediRouteMap.updatePatientLocation(state.lat, state.lon, state.locationLabel);
+    }
     if (!skipFetch) {
       fetchAndRenderHospitals();
     }
@@ -1387,6 +1398,10 @@
   }
 
   function initFinder() {
+    if (window.MediRouteMap && typeof window.MediRouteMap.initMap === "function") {
+      window.MediRouteMap.initMap();
+    }
+
     const gpsBtn = document.getElementById("use-gps-btn");
     const finderLocInput = document.getElementById("finder-location-input");
     const finderLocBtn = document.getElementById("finder-location-btn");

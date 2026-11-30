@@ -13,3 +13,10 @@ const API_URL = (typeof window !== "undefined" && window.location && window.loca
 
 const USE_MOCK = false;
 const DEMO_KEY = "demo-key";
+
+// AWS Amazon Location Service Configuration (ap-southeast-2 Sydney)
+const AWS_LOCATION_CONFIG = {
+  region: "ap-southeast-2",
+  apiKey: "v1.public.eyJqdGkiOiI3MTFhMDc0Yy1jYTVmLTQ1OWUtYWY2Ni1kZDE0ZDA5OWE4OTAifX32fJ84tG0IZtBTKYs4NwGcbX7ZUJSyeuep_ouMFCtggpm8KmaSQ72IZof9UyPY4CuqjpixV7qGWYUDkwMaStI6S7N4Lp_D9tTcz9qb6XRGi_ocinPsw06jGxIcYfJzWwTrEJhkZOR94sFu-7pAY2TzQSM7NToG5m-ttnHb3sfBGMVVvPVno7kwWlRjyNZTlrdpqHf9-G9D8_RdHWVFCsudGyWu2zn4FjEOa6yF0FBmPcrXZN7SrcqaQMyMHBtBz0iYrYABvcqMuxlXE8H9zU0UpFu_Q0vGfDHGdFAyeTxHAUmbOy84m-DixrxQndXrHm8mSGZTnkty2WrqaCtX10Q.ZTA2OTdiZTItNzgyYy00YWI5LWFmODQtZjdkYmJkODNkMmFh",
+  style: "Standard"
+};

@@ -11,14 +11,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=15">
-  <script defer src="js/config.js?v=15"></script>
-  <script defer src="js/mock.js?v=15"></script>
-  <script defer src="js/api.js?v=15"></script>
-  <script defer src="js/aws-auth-bundle.js?v=15"></script>
-  <script defer src="js/demo-profile.js?v=15"></script>
-  <script defer src="js/auth-controller.js?v=15"></script>
-  <script defer src="js/patient.js?v=15"></script>
+  <link rel="stylesheet" href="css/style.css?v=16">
+  <!-- Amazon Location Service Maps (MapLibre GL) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script defer src="js/config.js?v=16"></script>
+  <script defer src="js/mock.js?v=16"></script>
+  <script defer src="js/api.js?v=16"></script>
+  <script defer src="js/aws-auth-bundle.js?v=16"></script>
+  <script defer src="js/demo-profile.js?v=16"></script>
+  <script defer src="js/auth-controller.js?v=16"></script>
+  <script defer src="js/aws-map.js?v=16"></script>
+  <script defer src="js/patient.js?v=16"></script>
 </head>
 <body>
   <a class="skip-link" href="#finder">Skip to Emergency Finder</a>
@@ -561,6 +565,18 @@
               <button type="button" class="hospitals-filter-tab is-active" role="tab" aria-selected="true" data-hospital-filter="all">All Hospitals</button>
               <button type="button" class="hospitals-filter-tab" role="tab" aria-selected="false" data-hospital-filter="eligible">Eligible Only</button>
             </div>
+          </div>
+
+          <!-- Amazon Location Service Interactive Map -->
+          <div class="aws-map-container">
+            <div class="aws-map-header">
+              <div class="aws-map-title">
+                <span class="aws-map-live-dot"></span>
+                <span>Amazon Location Service — Live Emergency Radar</span>
+              </div>
+              <span class="aws-map-badge">AWS ap-southeast-2</span>
+            </div>
+            <div id="aws-live-map"></div>
           </div>
 
           <div id="hospital-results" class="hospital-list"></div>
