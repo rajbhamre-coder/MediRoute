@@ -294,6 +294,7 @@
     let bedsFree = 0;
     let doctorLabel = "";
     const cond = (condKey || "heart").toLowerCase();
+    const isMultispeciality = h.category === "Multispeciality";
 
     if (cond === "heart" || cond === "cardiac") {
       const cIcu = Number(h.beds.cardiac_icu) || 0;
@@ -308,11 +309,28 @@
       }
 
       if (cIcu <= 0 && gIcu <= 0) {
-        reasons.push("No cardiac ICU bed available (0 of 16 free)");
+        reasons.push("No cardiac ICU bed available (0 free)");
       }
 
       if (h.facilities && h.facilities.cath_lab === "OCCUPIED") {
         reasons.push("Cath lab OCCUPIED");
+      }
+
+    } else if (cond === "stroke" || cond === "neuro" || cond === "seizure") {
+      bedsFree = Number(h.beds.icu) || 0;
+      if (bedsFree <= 0) {
+        reasons.push("No ICU bed available");
+      }
+
+      if (!h.doctors.neurologist) {
+        reasons.push(h.hospitalId === "H09" ? "Neurologist not available (BUSY)" : "No neurologist available for emergency");
+        doctorLabel = h.hospitalId === "H09" ? "Neurologist busy in surgery" : "No neurologist";
+      } else {
+        doctorLabel = "Neurologist on duty";
+      }
+
+      if (!h.facilities || !h.facilities.ct_scan) {
+        reasons.push("No CT scan facility");
       }
 
     } else if (cond === "trauma" || cond === "accident") {
@@ -332,22 +350,92 @@
         reasons.push("No blood bank");
       }
 
-    } else if (cond === "neuro" || cond === "stroke") {
-      bedsFree = Number(h.beds.icu) || 0;
-      if (bedsFree <= 0) {
-        reasons.push("No ICU bed available");
-      }
-
-      if (!h.doctors.neurologist) {
-        reasons.push(h.hospitalId === "H09" ? "Neurologist not available (BUSY)" : "No neurologist available for emergency");
-        doctorLabel = h.hospitalId === "H09" ? "Neurologist busy in surgery" : "No neurologist";
+    } else if (cond === "bleeding") {
+      bedsFree = (Number(h.beds.trauma) || 0) + (Number(h.beds.icu) || 0);
+      if (bedsFree <= 0) reasons.push("No trauma or ICU bed available");
+      if (!h.facilities || !h.facilities.blood_bank) reasons.push("No blood bank");
+      if (!h.facilities || !h.facilities.emergency_ot) reasons.push("No emergency OT");
+      if (!h.doctors.surgeon && !h.doctors.emergency) {
+        reasons.push("No surgical or emergency specialist on duty");
+        doctorLabel = "No emergency specialist";
       } else {
-        doctorLabel = "Neurologist on duty";
+        doctorLabel = h.doctors.surgeon ? "Surgeon on duty" : "Emergency specialist on duty";
       }
 
-      if (!h.facilities || !h.facilities.ct_scan) {
-        reasons.push("No CT scan facility");
+    } else if (cond === "surgery") {
+      bedsFree = (Number(h.beds.trauma) || 0) + (Number(h.beds.icu) || 0);
+      if (bedsFree <= 0) reasons.push("No surgical / ICU bed available");
+      if (!h.doctors.surgeon) {
+        reasons.push(h.hospitalId === "H01" ? "Surgeon unavailable (in surgery)" : "No surgeon available on duty");
+        doctorLabel = h.hospitalId === "H01" ? "Surgeon in surgery" : "No surgeon on duty";
+      } else {
+        doctorLabel = "Surgeon on duty";
       }
+      if (!h.facilities || !h.facilities.emergency_ot) reasons.push("No emergency OT available");
+      if (!h.facilities || !h.facilities.blood_bank) reasons.push("No blood bank facility");
+
+    } else if (cond === "pregnancy") {
+      bedsFree = (Number(h.beds.general) || 0) + (Number(h.beds.icu) || 0);
+      if (!isMultispeciality) reasons.push("Specialty centre only — requires multispeciality maternity care");
+      if (!h.facilities || !h.facilities.emergency_ot) reasons.push("No emergency OT available");
+      if (!h.facilities || !h.facilities.blood_bank) reasons.push("No blood bank facility");
+      if (bedsFree <= 0) reasons.push("No general or ICU bed available");
+      doctorLabel = (h.doctors.general_physician || h.doctors.emergency) ? "Emergency / OB-ER duty" : "Emergency specialist";
+
+    } else if (cond === "fracture") {
+      bedsFree = Number(h.beds.trauma) || 0;
+      if (bedsFree <= 0) reasons.push("No trauma / orthopedic bed available");
+      if (!h.doctors.surgeon && !h.doctors.emergency) {
+        reasons.push("No orthopedic or trauma specialist on duty");
+        doctorLabel = "No trauma specialist";
+      } else {
+        doctorLabel = "Trauma / Orthopedic care on duty";
+      }
+
+    } else if (cond === "head_injury") {
+      bedsFree = (Number(h.beds.icu) || 0) + (Number(h.beds.trauma) || 0);
+      if (!h.facilities || !h.facilities.ct_scan) reasons.push("No CT scan facility");
+      if (bedsFree <= 0) reasons.push("No ICU or trauma bed available");
+      if (!h.doctors.neurologist && !h.doctors.surgeon && !h.doctors.emergency) {
+        reasons.push("No neuro or trauma specialist on duty");
+        doctorLabel = "No neuro/trauma specialist";
+      } else {
+        doctorLabel = h.doctors.neurologist ? "Neurologist on duty" : "Emergency / Trauma specialist";
+      }
+
+    } else if (cond === "burns") {
+      bedsFree = (Number(h.beds.trauma) || 0) + (Number(h.beds.icu) || 0);
+      if (bedsFree <= 0) reasons.push("No trauma or ICU bed available");
+      if (!h.facilities || !h.facilities.blood_bank) reasons.push("No blood bank facility");
+      doctorLabel = h.doctors.surgeon ? "Emergency / Surgical care" : "Emergency specialist on duty";
+
+    } else if (cond === "breathing" || cond === "allergy" || cond === "choking" || cond === "poisoning") {
+      bedsFree = (Number(h.beds.icu) || 0) + (Number(h.beds.general) || 0);
+      if ((Number(h.beds.icu) || 0) <= 0) reasons.push("No ICU monitoring bed available");
+      if (!h.doctors.emergency && !h.doctors.general_physician) {
+        reasons.push("No emergency specialist on duty");
+        doctorLabel = "No emergency specialist";
+      } else {
+        doctorLabel = "Emergency / Critical care on duty";
+      }
+
+    } else if (cond === "bite") {
+      bedsFree = (Number(h.beds.icu) || 0) + (Number(h.beds.general) || 0);
+      if (!h.facilities || !h.facilities.blood_bank) reasons.push("No blood bank / antivenom support");
+      if (bedsFree <= 0) reasons.push("No ICU or emergency bed available");
+      doctorLabel = "Emergency / Toxicology duty";
+
+    } else if (cond === "kidney") {
+      bedsFree = Number(h.beds.icu) || 0;
+      if (!isMultispeciality) reasons.push("Requires multispeciality renal / ICU support");
+      if (bedsFree <= 0) reasons.push("No ICU bed available");
+      doctorLabel = "Critical care / Physician on duty";
+
+    } else if (cond === "diabetic" || cond === "pediatric" || cond === "mental_health" || cond === "eye_injury" || cond === "ent") {
+      bedsFree = (Number(h.beds.general) || 0) + (Number(h.beds.icu) || 0);
+      if (!isMultispeciality) reasons.push("Specialty centre only — requires multispeciality hospital");
+      if (bedsFree <= 0) reasons.push("No emergency or general bed available");
+      doctorLabel = (h.doctors.general_physician || h.doctors.emergency) ? "Emergency / Multispeciality duty" : "Physician on duty";
 
     } else {
       bedsFree = (Number(h.beds.general) || 0) + (Number(h.beds.icu) || 0);
@@ -379,7 +467,7 @@
     const { pathname, params } = parseQuery(path);
     const upperMethod = String(method || "GET").toUpperCase();
 
-    // GET /hospitals?lat=&lon=&condition=heart|trauma|neuro|other
+    // GET /hospitals?lat=&lon=&condition=...
     if (upperMethod === "GET" && pathname === "/hospitals") {
       const lat = Number(params.get("lat")) || PUNE_CENTER.lat;
       const lon = Number(params.get("lon")) || PUNE_CENTER.lon;
@@ -421,7 +509,13 @@
       const condition = payload.condition || "heart";
       const hospital = state.hospitals.find((h) => h.hospitalId === payload.hospitalId) || state.hospitals[0];
 
-      const requiredType = (condition === "heart" || condition === "trauma" || condition === "neuro") ? "ALS" : null;
+      const alsConditions = new Set([
+        "heart", "cardiac", "stroke", "neuro", "trauma", "accident",
+        "breathing", "bleeding", "pregnancy", "surgery", "head_injury",
+        "burns", "poisoning", "bite", "seizure", "allergy", "choking",
+        "diabetic", "kidney", "pediatric"
+      ]);
+      const requiredType = alsConditions.has(String(condition).toLowerCase()) ? "ALS" : null;
 
       const availableAmbs = state.ambulances
         .filter((a) => a.status === "AVAILABLE")

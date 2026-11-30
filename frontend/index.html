@@ -11,14 +11,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=9">
-  <script defer src="js/config.js?v=9"></script>
-  <script defer src="js/mock.js?v=9"></script>
-  <script defer src="js/api.js?v=9"></script>
-  <script defer src="js/aws-auth-bundle.js?v=9"></script>
-  <script defer src="js/demo-profile.js?v=9"></script>
-  <script defer src="js/auth-controller.js?v=9"></script>
-  <script defer src="js/patient.js?v=9"></script>
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <script defer src="js/config.js?v=10"></script>
+  <script defer src="js/mock.js?v=10"></script>
+  <script defer src="js/api.js?v=10"></script>
+  <script defer src="js/aws-auth-bundle.js?v=10"></script>
+  <script defer src="js/demo-profile.js?v=10"></script>
+  <script defer src="js/auth-controller.js?v=10"></script>
+  <script defer src="js/patient.js?v=10"></script>
 </head>
 <body>
   <a class="skip-link" href="#finder">Skip to Emergency Finder</a>
@@ -230,10 +230,46 @@
                 <div class="instant-field-inner">
                   <label for="instant-condition">Condition</label>
                   <select id="instant-condition" name="condition">
-                    <option value="heart">Heart attack / Cardiac</option>
-                    <option value="trauma">Accident / Trauma</option>
-                    <option value="neuro">Stroke / Neurological</option>
-                    <option value="other">General medical</option>
+                    <optgroup label="Most Common Emergencies">
+                      <option value="heart">Heart attack / chest pain</option>
+                      <option value="stroke">Stroke</option>
+                      <option value="trauma">Accident / road trauma</option>
+                      <option value="breathing">Breathing difficulty / asthma attack</option>
+                      <option value="bleeding">Severe bleeding</option>
+                      <option value="pregnancy">Pregnancy / delivery emergency</option>
+                      <option value="surgery">Surgery required</option>
+                      <option value="not_sure">Not sure (nearest general ER)</option>
+                    </optgroup>
+                    <optgroup label="Injury">
+                      <option value="fracture">Fracture</option>
+                      <option value="head_injury">Head injury</option>
+                      <option value="burns">Burns</option>
+                    </optgroup>
+                    <optgroup label="Poisoning &amp; Bites">
+                      <option value="poisoning">Poisoning / overdose</option>
+                      <option value="bite">Snake or animal bite</option>
+                    </optgroup>
+                    <optgroup label="Neurological">
+                      <option value="seizure">Seizure / epilepsy</option>
+                    </optgroup>
+                    <optgroup label="Allergy &amp; Airway">
+                      <option value="allergy">Severe allergic reaction / anaphylaxis</option>
+                      <option value="choking">Choking</option>
+                    </optgroup>
+                    <optgroup label="Medical">
+                      <option value="diabetic">Diabetic emergency (high or low sugar)</option>
+                      <option value="kidney">Kidney / dialysis emergency</option>
+                    </optgroup>
+                    <optgroup label="Children">
+                      <option value="pediatric">Newborn / pediatric emergency</option>
+                    </optgroup>
+                    <optgroup label="Mental Health">
+                      <option value="mental_health">Mental health crisis</option>
+                    </optgroup>
+                    <optgroup label="Eye / ENT">
+                      <option value="eye_injury">Eye injury</option>
+                      <option value="ent">ENT emergency</option>
+                    </optgroup>
                   </select>
                 </div>
               </div>
@@ -370,44 +406,152 @@
             <button type="button" id="use-gps-btn" class="btn btn-secondary-outline">Use My GPS Location</button>
           </div>
 
-          <div class="condition-grid" role="group" aria-label="Select emergency condition">
-            <button type="button" class="condition-btn is-selected" data-condition="heart">
-              <span class="icon-tile" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6.3a5 5 0 0 1 7.5 6.3Z"/>
+          <!-- Condition Search + Compact Common Suggestions + Grouped More Emergencies -->
+          <div class="condition-selector-wrap">
+            <div class="condition-search-header">
+              <div class="condition-search-box">
+                <svg class="condition-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5"/>
                 </svg>
-              </span>
-              <span>Heart attack</span>
-            </button>
+                <label for="condition-search-input" class="skip-link">Search emergency condition</label>
+                <input
+                  type="search"
+                  id="condition-search-input"
+                  class="condition-search-input"
+                  placeholder="Search emergency condition (e.g. chest pain, asthma, fracture, snake bite, seizure, burns)..."
+                  autocomplete="off"
+                >
+                <button type="button" id="condition-search-clear" class="condition-search-clear" hidden aria-label="Clear condition search">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="active-condition-bar" aria-live="polite">
+                <span class="active-condition-prefix">Selected condition:</span>
+                <strong id="active-condition-label">Heart attack / chest pain</strong>
+              </div>
+            </div>
 
-            <button type="button" class="condition-btn" data-condition="trauma">
-              <span class="icon-tile" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M12 3v18M3 12h18"/>
-                </svg>
-              </span>
-              <span>Accident / Trauma</span>
-            </button>
+            <!-- Live search matches (shown while user types in condition search) -->
+            <div id="condition-search-results" class="condition-search-results" hidden aria-live="polite"></div>
 
-            <button type="button" class="condition-btn" data-condition="neuro">
-              <span class="icon-tile" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M12 7v5l3 3"/>
-                </svg>
-              </span>
-              <span>Stroke / Neuro</span>
-            </button>
+            <!-- Default compact common suggestions (1 to 8 in exact order) -->
+            <div id="condition-default-browser" class="condition-default-browser">
+              <div class="condition-suggestions-header">
+                <span class="condition-suggestions-label">Most common emergencies</span>
+                <span class="condition-suggestions-hint">Tap to filter hospitals</span>
+              </div>
 
-            <button type="button" class="condition-btn" data-condition="other">
-              <span class="icon-tile" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M12 8v4M12 16h.01"/>
-                </svg>
-              </span>
-              <span>General medical</span>
-            </button>
+              <div class="condition-suggestions-grid" role="group" aria-label="Most common emergency conditions">
+                <button type="button" class="condition-chip-btn is-selected" data-condition="heart" aria-pressed="true">
+                  <span>Heart attack / chest pain</span>
+                </button>
+                <button type="button" class="condition-chip-btn" data-condition="stroke" aria-pressed="false">
+                  <span>Stroke</span>
+                </button>
+                <button type="button" class="condition-chip-btn" data-condition="trauma" aria-pressed="false">
+                  <span>Accident / road trauma</span>
+                </button>
+                <button type="button" class="condition-chip-btn" data-condition="breathing" aria-pressed="false">
+                  <span>Breathing difficulty / asthma attack</span>
+                </button>
+                <button type="button" class="condition-chip-btn" data-condition="bleeding" aria-pressed="false">
+                  <span>Severe bleeding</span>
+                </button>
+                <button type="button" class="condition-chip-btn" data-condition="pregnancy" aria-pressed="false">
+                  <span>Pregnancy / delivery emergency</span>
+                </button>
+                <button type="button" class="condition-chip-btn" data-condition="surgery" aria-pressed="false">
+                  <span>Surgery required</span>
+                </button>
+                <button type="button" class="condition-chip-btn condition-chip-muted" data-condition="not_sure" aria-pressed="false" title="Routes to the nearest hospital with a general emergency department">
+                  <span>Not sure <small class="chip-subnote">(nearest general ER)</small></span>
+                </button>
+              </div>
+
+              <div class="more-emergencies-toggle-row">
+                <button
+                  type="button"
+                  id="more-emergencies-btn"
+                  class="more-emergencies-toggle"
+                  aria-expanded="false"
+                  aria-controls="more-emergencies-panel"
+                >
+                  <span id="more-emergencies-btn-label">More emergencies</span>
+                  <svg class="more-emergencies-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="more-emergencies-panel" class="more-emergencies-panel" hidden>
+                <div class="more-emergencies-groups">
+                  <div class="more-category-group">
+                    <h3 class="more-category-title">Injury</h3>
+                    <div class="more-category-items">
+                      <button type="button" class="condition-chip-btn" data-condition="fracture" aria-pressed="false">Fracture</button>
+                      <button type="button" class="condition-chip-btn" data-condition="head_injury" aria-pressed="false">Head injury</button>
+                      <button type="button" class="condition-chip-btn" data-condition="burns" aria-pressed="false">Burns</button>
+                    </div>
+                  </div>
+
+                  <div class="more-category-group">
+                    <h3 class="more-category-title">Poisoning and bites</h3>
+                    <div class="more-category-items">
+                      <button type="button" class="condition-chip-btn" data-condition="poisoning" aria-pressed="false">Poisoning / overdose</button>
+                      <button type="button" class="condition-chip-btn" data-condition="bite" aria-pressed="false">Snake or animal bite</button>
+                    </div>
+                  </div>
+
+                  <div class="more-category-group">
+                    <h3 class="more-category-title">Neurological</h3>
+                    <div class="more-category-items">
+                      <button type="button" class="condition-chip-btn" data-condition="seizure" aria-pressed="false">Seizure / epilepsy</button>
+                    </div>
+                  </div>
+
+                  <div class="more-category-group">
+                    <h3 class="more-category-title">Allergy</h3>
+                    <div class="more-category-items">
+                      <button type="button" class="condition-chip-btn" data-condition="allergy" aria-pressed="false">Severe allergic reaction / anaphylaxis</button>
+                      <button type="button" class="condition-chip-btn" data-condition="choking" aria-pressed="false">Choking</button>
+                    </div>
+                  </div>
+
+                  <div class="more-category-group">
+                    <h3 class="more-category-title">Medical</h3>
+                    <div class="more-category-items">
+                      <button type="button" class="condition-chip-btn" data-condition="diabetic" aria-pressed="false">Diabetic emergency (very high or low sugar)</button>
+                      <button type="button" class="condition-chip-btn" data-condition="kidney" aria-pressed="false">Kidney / dialysis emergency</button>
+                    </div>
+                  </div>
+
+                  <div class="more-category-group">
+                    <h3 class="more-category-title">Children</h3>
+                    <div class="more-category-items">
+                      <button type="button" class="condition-chip-btn" data-condition="pediatric" aria-pressed="false">Newborn / pediatric emergency</button>
+                    </div>
+                  </div>
+
+                  <div class="more-category-group">
+                    <h3 class="more-category-title">Mental health</h3>
+                    <div class="more-category-items">
+                      <button type="button" class="condition-chip-btn" data-condition="mental_health" aria-pressed="false">Mental health crisis</button>
+                    </div>
+                  </div>
+
+                  <div class="more-category-group">
+                    <h3 class="more-category-title">Eye / ENT</h3>
+                    <div class="more-category-items">
+                      <button type="button" class="condition-chip-btn" data-condition="eye_injury" aria-pressed="false">Eye injury</button>
+                      <button type="button" class="condition-chip-btn" data-condition="ent" aria-pressed="false">ENT emergency</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div id="finder-feedback" aria-live="polite"></div>
@@ -498,7 +642,7 @@
                 <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Direct ER phone fallback</li>
               </ul>
             </div>
-            <button type="button" class="capability-arrow-btn" data-jump-condition="neuro" aria-label="Find stroke and critical care hospitals">
+            <button type="button" class="capability-arrow-btn" data-jump-condition="stroke" aria-label="Find stroke and critical care hospitals">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>
@@ -525,7 +669,7 @@
                 <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live arrival status updates</li>
               </ul>
             </div>
-            <button type="button" class="capability-arrow-btn" data-jump-condition="other" aria-label="Find maternity and emergency care hospitals">
+            <button type="button" class="capability-arrow-btn" data-jump-condition="pregnancy" aria-label="Find maternity and emergency care hospitals">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>

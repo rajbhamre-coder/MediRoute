@@ -147,11 +147,38 @@
     fetchIncomingPatients();
   }
 
+  const CONDITION_LABELS = {
+    heart: "Heart attack / chest pain",
+    cardiac: "Heart attack / chest pain",
+    stroke: "Stroke",
+    neuro: "Stroke / Neurological",
+    trauma: "Accident / road trauma",
+    accident: "Accident / road trauma",
+    breathing: "Breathing difficulty / asthma attack",
+    bleeding: "Severe bleeding",
+    pregnancy: "Pregnancy / delivery emergency",
+    surgery: "Surgery required",
+    not_sure: "General emergency (Not sure)",
+    other: "General medical emergency",
+    fracture: "Fracture",
+    head_injury: "Head injury",
+    burns: "Burns",
+    poisoning: "Poisoning / overdose",
+    bite: "Snake or animal bite",
+    seizure: "Seizure / epilepsy",
+    allergy: "Severe allergic reaction / anaphylaxis",
+    choking: "Choking",
+    diabetic: "Diabetic emergency (very high or low sugar)",
+    kidney: "Kidney / dialysis emergency",
+    pediatric: "Newborn / pediatric emergency",
+    mental_health: "Mental health crisis",
+    eye_injury: "Eye injury",
+    ent: "ENT emergency"
+  };
+
   function formatConditionLabel(cond) {
-    if (cond === "heart") return "Heart attack / Cardiac";
-    if (cond === "trauma") return "Accident / Trauma";
-    if (cond === "neuro") return "Stroke / Neurological";
-    return "General medical emergency";
+    const key = String(cond || "").toLowerCase();
+    return CONDITION_LABELS[key] || "General medical emergency";
   }
 
   function renderIncoming(requests) {

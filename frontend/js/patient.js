@@ -120,14 +120,19 @@
     if (searchForm && searchInput) {
       searchForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const q = searchInput.value.trim().toLowerCase();
-        state.searchQuery = q;
-        if (q.includes("heart") || q.includes("cardiac") || q.includes("chest")) {
-          selectCondition("heart");
-        } else if (q.includes("accident") || q.includes("trauma") || q.includes("surgery") || q.includes("fracture")) {
-          selectCondition("trauma");
-        } else if (q.length > 0) {
-          fetchAndRenderHospitals();
+        const q = searchInput.value.trim();
+        const condSearch = document.getElementById("condition-search-input");
+        if (q) {
+          const matches = findMatchingConditions(q);
+          if (matches.length > 0) {
+            state.searchQuery = "";
+            if (condSearch) condSearch.value = q;
+            selectCondition(matches[0].id);
+            renderConditionSearch(q);
+          } else {
+            state.searchQuery = q.toLowerCase();
+            fetchAndRenderHospitals();
+          }
         }
         scrollToElement(document.getElementById("finder"));
       });
@@ -577,11 +582,59 @@
     if (box) box.innerHTML = "";
   }
 
+  const EMERGENCY_CONDITIONS = [
+    // Most common (1-8 in order)
+    { id: "heart", label: "Heart attack / chest pain", category: "Most common", keywords: "heart attack cardiac chest pain angina mi arrest palpitations" },
+    { id: "stroke", label: "Stroke", category: "Most common", keywords: "stroke brain neuro paralysis slurred speech face droop numbness tia" },
+    { id: "trauma", label: "Accident / road trauma", category: "Most common", keywords: "accident road trauma crash collision fall injury emergency" },
+    { id: "breathing", label: "Breathing difficulty / asthma attack", category: "Most common", keywords: "breathing difficulty shortness of breath asthma attack wheezing hypoxia oxygen respiratory copd" },
+    { id: "bleeding", label: "Severe bleeding", category: "Most common", keywords: "severe bleeding hemorrhage blood loss cut wound laceration" },
+    { id: "pregnancy", label: "Pregnancy / delivery emergency", category: "Most common", keywords: "pregnancy delivery labor maternity obstetric birth contractions water broke" },
+    { id: "surgery", label: "Surgery required", category: "Most common", keywords: "surgery required operation appendicitis acute abdomen ot surgeon" },
+    { id: "not_sure", label: "Not sure", category: "Most common", keywords: "not sure general emergency fever weakness fainting dizziness vomiting dehydration other" },
+    // Grouped under "More emergencies"
+    { id: "fracture", label: "Fracture", category: "Injury", keywords: "fracture broken bone dislocation ortho ankle arm leg spine" },
+    { id: "head_injury", label: "Head injury", category: "Injury", keywords: "head injury concussion skull trauma brain bleed fainting" },
+    { id: "burns", label: "Burns", category: "Injury", keywords: "burns fire scald chemical electrical burn skin" },
+    { id: "poisoning", label: "Poisoning / overdose", category: "Poisoning and bites", keywords: "poisoning overdose chemical toxin drug pills swallowed" },
+    { id: "bite", label: "Snake or animal bite", category: "Poisoning and bites", keywords: "snake bite dog bite animal bite scorpion sting venom rabies" },
+    { id: "seizure", label: "Seizure / epilepsy", category: "Neurological", keywords: "seizure epilepsy fits convulsions shaking unconscious" },
+    { id: "allergy", label: "Severe allergic reaction / anaphylaxis", category: "Allergy", keywords: "allergy allergic reaction anaphylaxis swelling hives rash throat closing" },
+    { id: "choking", label: "Choking", category: "Allergy", keywords: "choking airway blocked swallowed object cant breathe" },
+    { id: "diabetic", label: "Diabetic emergency (very high or low sugar)", category: "Medical", keywords: "diabetic diabetes blood sugar hypoglycemia hyperglycemia insulin ketoacidosis" },
+    { id: "kidney", label: "Kidney / dialysis emergency", category: "Medical", keywords: "kidney renal dialysis failure urine retention stone" },
+    { id: "pediatric", label: "Newborn / pediatric emergency", category: "Children", keywords: "newborn baby infant child pediatric kid high fever" },
+    { id: "mental_health", label: "Mental health crisis", category: "Mental health", keywords: "mental health crisis panic suicidal psychiatric distress" },
+    { id: "eye_injury", label: "Eye injury", category: "Eye / ENT", keywords: "eye injury vision chemical splash foreign object trauma" },
+    { id: "ent", label: "ENT emergency", category: "Eye / ENT", keywords: "ent ear nose throat nosebleed epistaxis ear pain tonsil" }
+  ];
+
+  function normalizeConditionId(cond) {
+    const key = String(cond || "heart").toLowerCase();
+    if (key === "neuro") return "stroke";
+    if (key === "other") return "not_sure";
+    if (key === "accident") return "trauma";
+    if (key === "cardiac") return "heart";
+    return key;
+  }
+
+  function getConditionMeta(cond) {
+    const id = normalizeConditionId(cond);
+    return EMERGENCY_CONDITIONS.find(function (c) { return c.id === id; }) || EMERGENCY_CONDITIONS[0];
+  }
+
   function formatConditionName(cond) {
-    if (cond === "heart") return "Heart attack / Cardiac";
-    if (cond === "trauma") return "Accident / Trauma";
-    if (cond === "neuro") return "Stroke / Neurological";
-    return "General medical";
+    return getConditionMeta(cond).label;
+  }
+
+  function findMatchingConditions(query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return [];
+    const tokens = q.split(/\s+/).filter(Boolean);
+    return EMERGENCY_CONDITIONS.filter(function (c) {
+      const haystack = (c.label + " " + c.category + " " + c.keywords).toLowerCase();
+      return tokens.every(function (tok) { return haystack.includes(tok); });
+    });
   }
 
   function formatTimeLabel(isoStr) {
@@ -914,28 +967,154 @@
     }
   }
 
+  function renderConditionSearch(query) {
+    const resultsBox = document.getElementById("condition-search-results");
+    const defaultBrowser = document.getElementById("condition-default-browser");
+    const clearBtn = document.getElementById("condition-search-clear");
+    if (!resultsBox || !defaultBrowser) return;
+
+    const trimmed = String(query || "").trim();
+    if (clearBtn) clearBtn.hidden = trimmed.length === 0;
+
+    if (!trimmed) {
+      resultsBox.hidden = true;
+      resultsBox.innerHTML = "";
+      defaultBrowser.hidden = false;
+      return;
+    }
+
+    defaultBrowser.hidden = true;
+    resultsBox.hidden = false;
+
+    const matches = findMatchingConditions(trimmed);
+    if (matches.length === 0) {
+      resultsBox.innerHTML =
+        '<div class="condition-search-empty">' +
+          '<span>No exact condition matched "' + escapeHtml(trimmed) + '". Use general emergency routing to reach the nearest open ER.</span>' +
+          '<button type="button" class="condition-chip-btn" id="search-fallback-not-sure">Route to Nearest General ER (Not sure)</button>' +
+        "</div>";
+      const fallbackBtn = document.getElementById("search-fallback-not-sure");
+      if (fallbackBtn) {
+        fallbackBtn.addEventListener("click", function () {
+          selectCondition("not_sure");
+        });
+      }
+      return;
+    }
+
+    resultsBox.innerHTML =
+      '<div class="condition-suggestions-header">' +
+        '<span class="condition-suggestions-label">Matching emergency conditions (' + matches.length + ")</span>" +
+        '<span class="condition-suggestions-hint">Tap any match to check hospitals</span>' +
+      "</div>" +
+      '<div class="condition-suggestions-grid" role="group" aria-label="Matching emergency conditions">' +
+        matches.map(function (c) {
+          const isSelected = c.id === state.condition;
+          return (
+            '<button type="button" class="condition-chip-btn ' + (isSelected ? "is-selected" : "") + '" data-condition="' + escapeHtml(c.id) + '" aria-pressed="' + String(isSelected) + '">' +
+              '<span>' + escapeHtml(c.label) + '</span>' +
+              '<span class="search-match-cat">' + escapeHtml(c.category) + "</span>" +
+            "</button>"
+          );
+        }).join("") +
+      "</div>";
+
+    resultsBox.querySelectorAll("[data-condition]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cond = btn.getAttribute("data-condition") || "not_sure";
+        state.searchQuery = "";
+        selectCondition(cond);
+        renderConditionSearch(trimmed);
+      });
+    });
+  }
+
   function selectCondition(cond) {
-    state.condition = cond;
-    document.querySelectorAll(".condition-btn").forEach(function (btn) {
-      const match = btn.getAttribute("data-condition") === cond;
+    const normalized = normalizeConditionId(cond);
+    state.condition = normalized;
+    const meta = getConditionMeta(normalized);
+
+    document.querySelectorAll("[data-condition]").forEach(function (btn) {
+      const match = btn.getAttribute("data-condition") === normalized;
       btn.classList.toggle("is-selected", match);
       btn.setAttribute("aria-pressed", String(match));
     });
+
+    const activeLabelEl = document.getElementById("active-condition-label");
+    if (activeLabelEl) {
+      activeLabelEl.textContent = meta.id === "not_sure"
+        ? "Not sure (nearest general emergency department)"
+        : meta.label;
+    }
+
     const instantSelect = document.getElementById("instant-condition");
-    if (instantSelect) instantSelect.value = cond;
+    if (instantSelect) instantSelect.value = normalized;
     fetchAndRenderHospitals();
   }
 
   function initFinder() {
     const gpsBtn = document.getElementById("use-gps-btn");
     const gpsText = document.getElementById("gps-status-text");
+    const searchInput = document.getElementById("condition-search-input");
+    const clearBtn = document.getElementById("condition-search-clear");
+    const moreBtn = document.getElementById("more-emergencies-btn");
+    const moreBtnLabel = document.getElementById("more-emergencies-btn-label");
+    const morePanel = document.getElementById("more-emergencies-panel");
 
-    document.querySelectorAll(".condition-btn").forEach(function (btn) {
+    document.querySelectorAll("[data-condition]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.searchQuery = "";
-        selectCondition(btn.getAttribute("data-condition") || "other");
+        selectCondition(btn.getAttribute("data-condition") || "not_sure");
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        renderConditionSearch(searchInput.value);
+      });
+      searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const matches = findMatchingConditions(searchInput.value);
+          if (matches.length > 0) {
+            selectCondition(matches[0].id);
+            renderConditionSearch(searchInput.value);
+          }
+        }
+      });
+    }
+
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        renderConditionSearch("");
+        searchInput.focus();
+      });
+    }
+
+    if (moreBtn && morePanel) {
+      moreBtn.addEventListener("click", function () {
+        const isExpanded = moreBtn.getAttribute("aria-expanded") === "true";
+        const nextExpanded = !isExpanded;
+        moreBtn.setAttribute("aria-expanded", String(nextExpanded));
+        if (moreBtnLabel) {
+          moreBtnLabel.textContent = nextExpanded ? "Fewer emergencies" : "More emergencies";
+        }
+        if (nextExpanded) {
+          morePanel.hidden = false;
+          requestAnimationFrame(function () {
+            morePanel.classList.add("is-open");
+          });
+        } else {
+          morePanel.classList.remove("is-open");
+          setTimeout(function () {
+            if (moreBtn.getAttribute("aria-expanded") !== "true") {
+              morePanel.hidden = true;
+            }
+          }, prefersReducedMotion() ? 0 : 200);
+        }
+      });
+    }
 
     if (gpsBtn && gpsText) {
       gpsBtn.addEventListener("click", function () {
