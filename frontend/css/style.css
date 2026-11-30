@@ -1407,6 +1407,59 @@ select {
   gap: 0.6rem;
   font-weight: 600;
   color: var(--color-heading);
+  flex: 1 1 260px;
+}
+
+.gps-actions-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 0 1 auto;
+}
+
+.gps-city-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.35rem 0.25rem 0.75rem;
+  min-height: 44px;
+}
+
+.gps-city-input-wrap:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(8, 102, 216, 0.14);
+}
+
+.gps-city-input {
+  border: 0;
+  background: transparent;
+  color: var(--color-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  min-width: 195px;
+  outline: none;
+}
+
+.gps-city-input::placeholder {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .gps-actions-wrap {
+    width: 100%;
+  }
+  .gps-city-input-wrap {
+    flex: 1 1 100%;
+  }
+  .gps-city-input {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .condition-selector-wrap {

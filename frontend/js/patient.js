@@ -4,12 +4,59 @@
 (function () {
   "use strict";
 
-  const DEFAULT_COORDS = { lat: 18.5204, lon: 73.8567, label: "Pune Station (default)" };
+  const DEFAULT_COORDS = { lat: 18.5204, lon: 73.8567 };
+
+  const KNOWN_LOCATIONS = {
+    "mumbai": { lat: 19.0760, lon: 72.8777, label: "Mumbai, Maharashtra" },
+    "navi mumbai": { lat: 19.0330, lon: 73.0297, label: "Navi Mumbai, Maharashtra" },
+    "thane": { lat: 19.2183, lon: 72.9781, label: "Thane, Maharashtra" },
+    "andheri": { lat: 19.1136, lon: 72.8697, label: "Andheri, Mumbai" },
+    "bandra": { lat: 19.0596, lon: 72.8295, label: "Bandra, Mumbai" },
+    "delhi": { lat: 28.6139, lon: 77.2090, label: "New Delhi" },
+    "new delhi": { lat: 28.6139, lon: 77.2090, label: "New Delhi" },
+    "connaught place": { lat: 28.6315, lon: 77.2167, label: "Connaught Place, New Delhi" },
+    "gurugram": { lat: 28.4595, lon: 77.0266, label: "Gurugram, Haryana" },
+    "gurgaon": { lat: 28.4595, lon: 77.0266, label: "Gurugram, Haryana" },
+    "noida": { lat: 28.5355, lon: 77.3910, label: "Noida, Uttar Pradesh" },
+    "bengaluru": { lat: 12.9716, lon: 77.5946, label: "Bengaluru, Karnataka" },
+    "bangalore": { lat: 12.9716, lon: 77.5946, label: "Bengaluru, Karnataka" },
+    "indiranagar": { lat: 12.9784, lon: 77.6408, label: "Indiranagar, Bengaluru" },
+    "hyderabad": { lat: 17.3850, lon: 78.4867, label: "Hyderabad, Telangana" },
+    "chennai": { lat: 13.0827, lon: 80.2707, label: "Chennai, Tamil Nadu" },
+    "kolkata": { lat: 22.5726, lon: 88.3639, label: "Kolkata, West Bengal" },
+    "ahmedabad": { lat: 23.0225, lon: 72.5714, label: "Ahmedabad, Gujarat" },
+    "surat": { lat: 21.1702, lon: 72.8311, label: "Surat, Gujarat" },
+    "nashik": { lat: 19.9975, lon: 73.7898, label: "Nashik, Maharashtra" },
+    "nagpur": { lat: 21.1458, lon: 79.0882, label: "Nagpur, Maharashtra" },
+    "jaipur": { lat: 26.9124, lon: 75.7873, label: "Jaipur, Rajasthan" },
+    "lucknow": { lat: 26.8467, lon: 80.9462, label: "Lucknow, Uttar Pradesh" },
+    "chandigarh": { lat: 30.7333, lon: 76.7794, label: "Chandigarh" },
+    "kochi": { lat: 9.9312, lon: 76.2673, label: "Kochi, Kerala" },
+    "indore": { lat: 22.7196, lon: 75.8577, label: "Indore, Madhya Pradesh" },
+    "bhopal": { lat: 23.2599, lon: 77.4126, label: "Bhopal, Madhya Pradesh" },
+    "goa": { lat: 15.2993, lon: 74.1240, label: "Goa" },
+    "pune": { lat: 18.5204, lon: 73.8567, label: "Pune, Maharashtra" },
+    "deccan": { lat: 18.5158, lon: 73.8414, label: "Deccan Gymkhana, Pune" },
+    "erandwane": { lat: 18.5021, lon: 73.8331, label: "Erandwane, Pune" },
+    "sassoon": { lat: 18.5335, lon: 73.8768, label: "Sassoon Road, Pune" },
+    "bund garden": { lat: 18.5308, lon: 73.8780, label: "Bund Garden, Pune" },
+    "kothrud": { lat: 18.5074, lon: 73.8077, label: "Kothrud, Pune" },
+    "shivajinagar": { lat: 18.5308, lon: 73.8475, label: "Shivajinagar, Pune" },
+    "camp": { lat: 18.5146, lon: 73.8794, label: "Camp, Pune" },
+    "koregaon": { lat: 18.5362, lon: 73.8939, label: "Koregaon Park, Pune" },
+    "baner": { lat: 18.5590, lon: 73.7868, label: "Baner, Pune" },
+    "hadapsar": { lat: 18.5089, lon: 73.9259, label: "Hadapsar, Pune" },
+    "yerwada": { lat: 18.5530, lon: 73.8870, label: "Yerwada, Pune" },
+    "aundh": { lat: 18.5590, lon: 73.8077, label: "Aundh, Pune" },
+    "wakad": { lat: 18.5987, lon: 73.7615, label: "Wakad, Pune" },
+    "hinjewadi": { lat: 18.5913, lon: 73.7389, label: "Hinjewadi, Pune" }
+  };
 
   const state = {
     lat: DEFAULT_COORDS.lat,
     lon: DEFAULT_COORDS.lon,
-    locationLabel: DEFAULT_COORDS.label,
+    locationLabel: "",
+    hasCustomLocation: false,
     condition: "heart",
     searchQuery: "",
     activeSlide: 0,
@@ -212,28 +259,30 @@
       restartAutoAdvance();
     }
 
-    // Instant Emergency Finder widget in hero
-    const PUNE_AREAS = {
-      "pune": { lat: 18.5204, lon: 73.8567, label: "Pune Central" },
-      "deccan": { lat: 18.5158, lon: 73.8414, label: "Deccan Gymkhana, Pune" },
-      "erandwane": { lat: 18.5021, lon: 73.8331, label: "Erandwane, Pune" },
-      "sassoon": { lat: 18.5335, lon: 73.8768, label: "Sassoon Road, Pune" },
-      "bund garden": { lat: 18.5308, lon: 73.8780, label: "Bund Garden, Pune" },
-      "kothrud": { lat: 18.5074, lon: 73.8077, label: "Kothrud, Pune" },
-      "shivajinagar": { lat: 18.5308, lon: 73.8475, label: "Shivajinagar, Pune" },
-      "camp": { lat: 18.5146, lon: 73.8794, label: "Camp, Pune" },
-      "koregaon": { lat: 18.5362, lon: 73.8939, label: "Koregaon Park, Pune" },
-      "baner": { lat: 18.5590, lon: 73.7868, label: "Baner, Pune" },
-      "hadapsar": { lat: 18.5089, lon: 73.9259, label: "Hadapsar, Pune" },
-      "yerwada": { lat: 18.5530, lon: 73.8870, label: "Yerwada, Pune" },
-      "aundh": { lat: 18.5590, lon: 73.8077, label: "Aundh, Pune" }
+    function setLocationInputs(val) {
+      const heroInput = document.getElementById("instant-location");
+      const finderInput = document.getElementById("finder-location-input");
+      if (heroInput) heroInput.value = val;
+      if (finderInput) finderInput.value = val;
+    }
+
+    function updateGpsStatusText(text) {
+      const gpsText = document.getElementById("gps-status-text");
+      if (gpsText && gpsText.querySelector("span")) {
+        gpsText.querySelector("span").textContent = text;
+      }
+    }
+
+    // Expose location helpers on window-local scope via closure-safe references
+    window.__mediRouteLocationHelpers = {
+      setLocationInputs: setLocationInputs,
+      updateGpsStatusText: updateGpsStatusText
     };
 
     const instantForm = document.getElementById("instant-finder-form");
     const instantSelect = document.getElementById("instant-condition");
     const instantLocation = document.getElementById("instant-location");
     const instantGpsBtn = document.getElementById("instant-gps-btn");
-    const gpsText = document.getElementById("gps-status-text");
 
     if (instantGpsBtn) {
       instantGpsBtn.addEventListener("click", function () {
@@ -247,27 +296,11 @@
       instantForm.addEventListener("submit", function (e) {
         e.preventDefault();
         state.searchQuery = "";
-        if (instantLocation) {
-          const rawLoc = instantLocation.value.trim().toLowerCase();
-          if (rawLoc && !rawLoc.includes("gps")) {
-            const matchedKey = Object.keys(PUNE_AREAS).find(function (k) {
-              return rawLoc.includes(k);
-            });
-            if (matchedKey) {
-              state.lat = PUNE_AREAS[matchedKey].lat;
-              state.lon = PUNE_AREAS[matchedKey].lon;
-              state.locationLabel = PUNE_AREAS[matchedKey].label;
-            } else {
-              state.lat = DEFAULT_COORDS.lat;
-              state.lon = DEFAULT_COORDS.lon;
-              state.locationLabel = instantLocation.value.trim() + " (Pune area)";
-            }
-            if (gpsText && gpsText.querySelector("span")) {
-              gpsText.querySelector("span").textContent = "Location: " + state.locationLabel;
-            }
-          }
-        }
+        const rawText = instantLocation ? instantLocation.value.trim() : "";
         selectCondition(instantSelect.value || "heart");
+        if (rawText && !rawText.toLowerCase().includes("detecting")) {
+          resolveAndApplyLocation(rawText);
+        }
         scrollToElement(document.getElementById("finder"));
       });
     }
@@ -669,6 +702,21 @@
       const data = await window.MediRouteApi.getHospitals(state.lat, state.lon, state.condition);
       state.lastHospitals = data && Array.isArray(data.hospitals) ? data.hospitals : [];
       renderHospitals(state.lastHospitals);
+
+      if (state.hasCustomLocation && state.lastHospitals.length > 0) {
+        const distances = state.lastHospitals
+          .map(function (h) { return Number(h.km); })
+          .filter(function (km) { return Number.isFinite(km); });
+        const minKm = distances.length > 0 ? Math.min.apply(null, distances) : 0;
+        if (minKm > 50) {
+          renderFeedback(
+            "warning",
+            "Showing distance from " + (state.locationLabel || "your location") +
+            ". Live hospital capacity in this demo network is currently seeded in Pune (~" +
+            Math.round(minKm) + " km away) — call 108 or 112 for local emergency dispatch."
+          );
+        }
+      }
     } catch (err) {
       container.innerHTML = renderFallback108Card();
       renderFeedback("error", err && err.message ? err.message : "Could not load hospitals right now.");
@@ -1190,9 +1238,158 @@
     fetchAndRenderHospitals();
   }
 
+  function applyResolvedLocation(lat, lon, label, skipFetch) {
+    state.lat = Number(Number(lat).toFixed(5));
+    state.lon = Number(Number(lon).toFixed(5));
+    state.locationLabel = label;
+    state.hasCustomLocation = true;
+
+    const helpers = window.__mediRouteLocationHelpers;
+    if (helpers) {
+      helpers.updateGpsStatusText("Location: " + label);
+      helpers.setLocationInputs(label);
+    }
+    if (!skipFetch) {
+      fetchAndRenderHospitals();
+    }
+  }
+
+  async function resolveAndApplyLocation(rawQuery) {
+    const trimmed = String(rawQuery || "").trim();
+    if (!trimmed) return;
+    const lower = trimmed.toLowerCase();
+    const helpers = window.__mediRouteLocationHelpers;
+
+    // 1. Check exact / substring match against known Indian cities & areas
+    const sortedKeys = Object.keys(KNOWN_LOCATIONS).sort(function (a, b) {
+      return b.length - a.length;
+    });
+    const matchedKey = sortedKeys.find(function (k) {
+      return lower === k || lower.includes(k);
+    });
+    if (matchedKey) {
+      const loc = KNOWN_LOCATIONS[matchedKey];
+      applyResolvedLocation(loc.lat, loc.lon, loc.label);
+      return;
+    }
+
+    // 2. Forward-geocode any city, town, or street address via OpenStreetMap Nominatim
+    if (helpers) {
+      helpers.updateGpsStatusText("Looking up \"" + trimmed + "\"...");
+    }
+    try {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
+      const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(trimmed);
+      const res = await fetch(url, {
+        headers: { "Accept": "application/json" },
+        signal: controller ? controller.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        const results = await res.json();
+        if (Array.isArray(results) && results.length > 0 && results[0].lat && results[0].lon) {
+          const shortName = String(results[0].display_name || trimmed)
+            .split(",")
+            .slice(0, 2)
+            .map(function (part) { return part.trim(); })
+            .filter(Boolean)
+            .join(", ");
+          applyResolvedLocation(results[0].lat, results[0].lon, shortName || trimmed);
+          return;
+        }
+      }
+    } catch (_) {
+      // Network offline or timeout
+    }
+
+    if (helpers) {
+      helpers.updateGpsStatusText("Could not locate \"" + trimmed + "\" — try a city name or tap Use My GPS Location");
+    }
+  }
+
+  async function reverseGeocodeCoords(lat, lon) {
+    const fallbackLabel = "GPS (" + lat.toFixed(4) + ", " + lon.toFixed(4) + ")";
+    try {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(function () { controller.abort(); }, 4500) : null;
+      const url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon);
+      const res = await fetch(url, {
+        headers: { "Accept": "application/json" },
+        signal: controller ? controller.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        const addr = data && data.address ? data.address : {};
+        const area = addr.suburb || addr.neighbourhood || addr.city_district || addr.town || addr.village || "";
+        const city = addr.city || addr.state_district || addr.county || addr.state || "";
+        const parts = [area, city].filter(Boolean);
+        const unique = parts.filter(function (item, idx) {
+          return parts.indexOf(item) === idx;
+        });
+        if (unique.length > 0) {
+          return unique.join(", ");
+        }
+      }
+    } catch (_) {
+      // Offline or rate-limited — fall back to coordinates
+    }
+    return fallbackLabel;
+  }
+
+  function triggerGpsDetection(options) {
+    const opts = options || {};
+    const gpsBtn = document.getElementById("use-gps-btn");
+    const helpers = window.__mediRouteLocationHelpers;
+
+    if (!navigator.geolocation) {
+      if (!opts.silentOnDenied && helpers) {
+        helpers.updateGpsStatusText("GPS not supported in this browser — enter any city or area");
+      }
+      return;
+    }
+
+    if (gpsBtn) {
+      gpsBtn.disabled = true;
+      gpsBtn.textContent = "Locating...";
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      async function (pos) {
+        const lat = Number(pos.coords.latitude.toFixed(5));
+        const lon = Number(pos.coords.longitude.toFixed(5));
+        applyResolvedLocation(lat, lon, "GPS (" + lat.toFixed(4) + ", " + lon.toFixed(4) + ")");
+        if (gpsBtn) {
+          gpsBtn.disabled = false;
+          gpsBtn.textContent = "Refresh GPS";
+        }
+        const readableName = await reverseGeocodeCoords(lat, lon);
+        if (readableName && state.lat === lat && state.lon === lon) {
+          applyResolvedLocation(lat, lon, readableName, true);
+        }
+      },
+      function () {
+        if (!opts.silentOnDenied && helpers) {
+          helpers.updateGpsStatusText("Location permission denied — enter any city or area manually");
+          const instantLoc = document.getElementById("instant-location");
+          if (instantLoc && instantLoc.value.includes("Detecting")) {
+            instantLoc.value = "";
+          }
+        }
+        if (gpsBtn) {
+          gpsBtn.disabled = false;
+          gpsBtn.textContent = "Use My GPS Location";
+        }
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  }
+
   function initFinder() {
     const gpsBtn = document.getElementById("use-gps-btn");
-    const gpsText = document.getElementById("gps-status-text");
+    const finderLocInput = document.getElementById("finder-location-input");
+    const finderLocBtn = document.getElementById("finder-location-btn");
     const searchInput = document.getElementById("condition-search-input");
     const clearBtn = document.getElementById("condition-search-clear");
     const moreBtn = document.getElementById("more-emergencies-btn");
@@ -1254,38 +1451,30 @@
       });
     }
 
-    if (gpsBtn && gpsText) {
-      gpsBtn.addEventListener("click", function () {
-        if (!navigator.geolocation) {
-          gpsText.querySelector("span").textContent = "GPS not supported in this browser — using Pune Central";
-          return;
-        }
-        gpsBtn.disabled = true;
-        gpsBtn.textContent = "Locating...";
-        navigator.geolocation.getCurrentPosition(
-          function (pos) {
-            state.lat = Number(pos.coords.latitude.toFixed(5));
-            state.lon = Number(pos.coords.longitude.toFixed(5));
-            state.locationLabel = "GPS (" + state.lat + ", " + state.lon + ")";
-            gpsText.querySelector("span").textContent = "Location: " + state.locationLabel;
-            const instantLoc = document.getElementById("instant-location");
-            if (instantLoc) instantLoc.value = state.locationLabel;
-            gpsBtn.disabled = false;
-            gpsBtn.textContent = "Refresh GPS";
-            fetchAndRenderHospitals();
-          },
-          function () {
-            gpsText.querySelector("span").textContent = "Location permission denied — using Pune Central (default)";
-            const instantLoc = document.getElementById("instant-location");
-            if (instantLoc && instantLoc.value.includes("Detecting")) {
-              instantLoc.value = "Pune Central";
-            }
-            gpsBtn.disabled = false;
-            gpsBtn.textContent = "Use My GPS Location";
-          },
-          { enableHighAccuracy: true, timeout: 8000 }
-        );
+    if (finderLocBtn && finderLocInput) {
+      finderLocBtn.addEventListener("click", function () {
+        resolveAndApplyLocation(finderLocInput.value);
       });
+      finderLocInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          resolveAndApplyLocation(finderLocInput.value);
+        }
+      });
+    }
+
+    if (gpsBtn) {
+      gpsBtn.addEventListener("click", function () {
+        triggerGpsDetection({ silentOnDenied: false });
+      });
+    }
+
+    if (navigator.permissions && typeof navigator.permissions.query === "function") {
+      navigator.permissions.query({ name: "geolocation" }).then(function (perm) {
+        if (perm && perm.state === "granted") {
+          triggerGpsDetection({ silentOnDenied: true });
+        }
+      }).catch(function () {});
     }
 
     document.querySelectorAll("[data-hospital-filter]").forEach(function (tabBtn) {

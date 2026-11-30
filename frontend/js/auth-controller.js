@@ -315,8 +315,24 @@
   }
 
   // --- 7. MODALS CONTROLLER ---
+  function syncPregnancyFieldVisibility() {
+    const genderSelect = document.getElementById("med-gender");
+    const pregnancyGroup = document.getElementById("med-pregnancy-group");
+    const pregnancySelect = document.getElementById("med-pregnancy");
+    if (!genderSelect || !pregnancyGroup) return;
+
+    const isFemale = genderSelect.value === "Female";
+    pregnancyGroup.style.display = isFemale ? "" : "none";
+    if (!isFemale && pregnancySelect) {
+      pregnancySelect.value = "None";
+    }
+  }
+
   function openModal(modalId) {
     closeAllModals();
+    if (modalId === "modal-profile-form") {
+      syncPregnancyFieldVisibility();
+    }
     const modal = document.getElementById(modalId);
     if (modal) {
       modal.classList.add("is-open");
@@ -481,7 +497,7 @@
         </div>
         <div class="profile-detail-item">
           <span>Gender</span>
-          <strong>${escapeHtml(profile.gender || "—")}${profile.pregnancyStatus && profile.pregnancyStatus !== "None" ? ` (${escapeHtml(profile.pregnancyStatus)})` : ""}</strong>
+          <strong>${escapeHtml(profile.gender || "—")}${profile.gender === "Female" && profile.pregnancyStatus && profile.pregnancyStatus !== "None" ? ` (${escapeHtml(profile.pregnancyStatus)})` : ""}</strong>
         </div>
         <div class="profile-detail-item">
           <span>Known Allergies</span>
@@ -563,6 +579,8 @@
     loadAwsConfig();
     restoreSession();
     initChipSelectors();
+    syncPregnancyFieldVisibility();
+    document.getElementById("med-gender")?.addEventListener("change", syncPregnancyFieldVisibility);
 
     // Open Main Auth Modal
     document.getElementById("auth-login-btn")?.addEventListener("click", () => {
@@ -875,12 +893,13 @@
       saveBtn.disabled = true;
       saveBtn.textContent = "Saving to DynamoDB...";
 
+      const selectedGender = document.getElementById("med-gender").value;
       const profileData = {
         fullName: document.getElementById("med-fullname").value.trim(),
         age: Number(document.getElementById("med-age").value) || null,
         weight: Number(document.getElementById("med-weight").value) || null,
-        gender: document.getElementById("med-gender").value,
-        pregnancyStatus: document.getElementById("med-pregnancy").value,
+        gender: selectedGender,
+        pregnancyStatus: selectedGender === "Female" ? document.getElementById("med-pregnancy").value : "None",
         bloodGroup: getSelectedChips("group-blood")[0] || "Don't know",
         allergies: getSelectedChips("group-allergies"),
         allergiesOther: document.getElementById("med-allergies-other").value.trim(),
@@ -928,7 +947,9 @@
         document.getElementById("med-age").value = state.profile.age || "";
         document.getElementById("med-weight").value = state.profile.weight || "";
         document.getElementById("med-gender").value = state.profile.gender || "Prefer not to say";
-        document.getElementById("med-pregnancy").value = state.profile.pregnancyStatus || "None";
+        document.getElementById("med-pregnancy").value =
+          state.profile.gender === "Female" ? (state.profile.pregnancyStatus || "None") : "None";
+        syncPregnancyFieldVisibility();
         setSelectedChips("group-blood", [state.profile.bloodGroup]);
         setSelectedChips("group-allergies", state.profile.allergies || []);
         document.getElementById("med-allergies-other").value = state.profile.allergiesOther || "";

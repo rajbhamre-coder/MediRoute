@@ -11,14 +11,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=14">
-  <script defer src="js/config.js?v=14"></script>
-  <script defer src="js/mock.js?v=14"></script>
-  <script defer src="js/api.js?v=14"></script>
-  <script defer src="js/aws-auth-bundle.js?v=14"></script>
-  <script defer src="js/demo-profile.js?v=14"></script>
-  <script defer src="js/auth-controller.js?v=14"></script>
-  <script defer src="js/patient.js?v=14"></script>
+  <link rel="stylesheet" href="css/style.css?v=15">
+  <script defer src="js/config.js?v=15"></script>
+  <script defer src="js/mock.js?v=15"></script>
+  <script defer src="js/api.js?v=15"></script>
+  <script defer src="js/aws-auth-bundle.js?v=15"></script>
+  <script defer src="js/demo-profile.js?v=15"></script>
+  <script defer src="js/auth-controller.js?v=15"></script>
+  <script defer src="js/patient.js?v=15"></script>
 </head>
 <body>
   <a class="skip-link" href="#finder">Skip to Emergency Finder</a>
@@ -250,18 +250,27 @@
                 <div class="instant-field-inner">
                   <label for="instant-location">Location</label>
                   <div class="instant-loc-wrap">
-                    <input id="instant-location" name="location" type="text" list="pune-areas-list" value="Pune" placeholder="Pune area or GPS" autocomplete="street-address">
-                    <datalist id="pune-areas-list">
-                      <option value="Pune Central"></option>
-                      <option value="Deccan Gymkhana"></option>
-                      <option value="Shivajinagar"></option>
-                      <option value="Camp"></option>
-                      <option value="Koregaon Park"></option>
-                      <option value="Baner"></option>
-                      <option value="Aundh"></option>
-                      <option value="Kothrud"></option>
-                      <option value="Yerwada"></option>
-                      <option value="Hadapsar"></option>
+                    <input id="instant-location" name="location" type="text" list="location-suggestions" value="" placeholder="Enter city, area, or tap GPS" autocomplete="street-address">
+                    <datalist id="location-suggestions">
+                      <option value="Mumbai"></option>
+                      <option value="Delhi"></option>
+                      <option value="Bengaluru"></option>
+                      <option value="Hyderabad"></option>
+                      <option value="Chennai"></option>
+                      <option value="Kolkata"></option>
+                      <option value="Pune"></option>
+                      <option value="Ahmedabad"></option>
+                      <option value="Nashik"></option>
+                      <option value="Nagpur"></option>
+                      <option value="Jaipur"></option>
+                      <option value="Surat"></option>
+                      <option value="Lucknow"></option>
+                      <option value="Chandigarh"></option>
+                      <option value="Kochi"></option>
+                      <option value="Deccan Gymkhana, Pune"></option>
+                      <option value="Shivajinagar, Pune"></option>
+                      <option value="Koregaon Park, Pune"></option>
+                      <option value="Baner, Pune"></option>
                     </datalist>
                     <button type="button" id="instant-gps-btn" class="instant-gps-btn" aria-label="Detect my GPS location">GPS</button>
                   </div>
@@ -367,7 +376,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/>
             </svg>
-            <span>Live Hospital Finder &middot; Pune</span>
+            <span>Live Hospital Finder</span>
           </div>
           <h2 id="finder-heading" class="section-display-title">Check eligible hospitals <span class="hero-title-accent">near you right now</span></h2>
           <p class="section-lead">Share your GPS location, pick the emergency condition, verify live beds &amp; duty doctors, and <span class="hero-subtitle-accent">alert your chosen hospital</span> before departure.</p>
@@ -381,9 +390,16 @@
                 <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
                 <circle cx="12" cy="12" r="8"/>
               </svg>
-              <span>Location: Pune Central (default) — tap GPS for exact distance</span>
+              <span>Location: Not set — enter any city/area or tap Use My GPS Location</span>
             </div>
-            <button type="button" id="use-gps-btn" class="btn btn-secondary-outline">Use My GPS Location</button>
+            <div class="gps-actions-wrap">
+              <div class="gps-city-input-wrap">
+                <label for="finder-location-input" class="sr-only">Enter city or area</label>
+                <input id="finder-location-input" type="text" list="location-suggestions" class="gps-city-input" placeholder="Enter city or area (e.g. Mumbai, Delhi)" autocomplete="street-address">
+                <button type="button" id="finder-location-btn" class="btn btn-secondary-outline btn-sm">Set</button>
+              </div>
+              <button type="button" id="use-gps-btn" class="btn btn-secondary-outline">Use My GPS Location</button>
+            </div>
           </div>
 
           <!-- Condition Search + Compact Common Suggestions + Grouped More Emergencies -->
@@ -1141,8 +1157,8 @@
                 <option value="Prefer not to say" selected>Prefer not to say</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="med-pregnancy" class="form-label">Pregnancy Status (if applicable)</label>
+            <div class="form-group" id="med-pregnancy-group" style="display: none;">
+              <label for="med-pregnancy" class="form-label">Pregnancy Status</label>
               <select id="med-pregnancy" class="form-select">
                 <option value="None" selected>None / Not applicable</option>
                 <option value="1st Trimester">1st Trimester</option>
