@@ -11,14 +11,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
-  <script defer src="js/config.js?v=11"></script>
-  <script defer src="js/mock.js?v=11"></script>
-  <script defer src="js/api.js?v=11"></script>
-  <script defer src="js/aws-auth-bundle.js?v=11"></script>
-  <script defer src="js/demo-profile.js?v=11"></script>
-  <script defer src="js/auth-controller.js?v=11"></script>
-  <script defer src="js/patient.js?v=11"></script>
+  <link rel="stylesheet" href="css/style.css?v=12">
+  <script defer src="js/config.js?v=12"></script>
+  <script defer src="js/mock.js?v=12"></script>
+  <script defer src="js/api.js?v=12"></script>
+  <script defer src="js/aws-auth-bundle.js?v=12"></script>
+  <script defer src="js/demo-profile.js?v=12"></script>
+  <script defer src="js/auth-controller.js?v=12"></script>
+  <script defer src="js/patient.js?v=12"></script>
 </head>
 <body>
   <a class="skip-link" href="#finder">Skip to Emergency Finder</a>
@@ -297,26 +297,33 @@
       </div>
     </section>
 
-    <!-- 5. PROBLEM SECTION -->
-    <section class="section-full section-white" aria-labelledby="problem-heading">
+    <!-- 5. PROBLEM SECTION (WHY MEDIROUTE MATTERS) -->
+    <section id="why-mediroute" class="section-full section-white problem-section" aria-labelledby="problem-heading">
       <div class="container section-content">
         <div class="problem-top reveal">
-          <div>
-            <span class="eyebrow">Why MediRoute Matters</span>
-            <blockquote id="problem-heading" class="problem-quote">
-              "Not every hospital can treat every emergency. We show you the one that can."
-            </blockquote>
-            <p>Going to the closest building without verifying bed availability and specialist duty coverage causes dangerous re-routing delays.</p>
+          <div class="problem-copy">
+            <div class="hero-verified-tag">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2 4 5.5v6.2c0 5.2 3.4 9.9 8 11.3 4.6-1.4 8-6.1 8-11.3V5.5L12 2Zm-1.2 13.4-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7Z"/>
+              </svg>
+              <span>Why MediRoute Matters</span>
+            </div>
+            <h2 id="problem-heading" class="problem-headline">
+              Not every hospital can treat every emergency. <span class="hero-title-accent">We show you the one that can.</span>
+            </h2>
+            <p class="problem-subtitle">
+              Going to the closest building without verifying bed availability and specialist duty coverage causes <span class="hero-subtitle-accent">dangerous re-routing delays.</span>
+            </p>
           </div>
           <div class="problem-photo-card">
-            <img src="images/Screenshot%202026-11-29%20173411.png" alt="Prepared hospital ward showing available clean medical beds with privacy curtains" loading="lazy" referrerpolicy="no-referrer">
+            <img src="images/why-mediroute-hospital.jpg" alt="Emergency ambulance arriving at a modern hospital entrance with duty specialists ready to receive the patient" loading="lazy" referrerpolicy="no-referrer">
           </div>
         </div>
 
         <div class="card-grid-3">
-          <article class="info-card reveal" style="--reveal-delay: 60ms;">
-            <span class="icon-tile" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <article class="info-card problem-card reveal" style="--reveal-delay: 60ms;">
+            <span class="hero-feature-icon is-blue" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/>
                 <path d="M2 14h20M4 11V7a2 2 0 0 1 2-2h5v6"/>
                 <path d="m15 5 4 4M19 5l-4 4"/>
@@ -326,9 +333,9 @@
             <p>An emergency ward or ICU that is already at capacity forces patients to transfer elsewhere after arriving.</p>
           </article>
 
-          <article class="info-card reveal" style="--reveal-delay: 140ms;">
-            <span class="icon-tile" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <article class="info-card problem-card reveal" style="--reveal-delay: 140ms;">
+            <span class="hero-feature-icon is-teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="12" cy="8" r="4"/>
                 <path d="M4 20a8 8 0 0 1 16 0"/>
                 <path d="m17 14 4 4M21 14l-4 4"/>
@@ -338,9 +345,9 @@
             <p>Cardiac or severe trauma cases require an on-site cardiologist or trauma surgeon — not just an open lobby.</p>
           </article>
 
-          <article class="info-card reveal" style="--reveal-delay: 220ms;">
-            <span class="icon-tile" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <article class="info-card problem-card reveal" style="--reveal-delay: 220ms;">
+            <span class="hero-feature-icon is-indigo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="12" cy="12" r="9"/>
                 <path d="M12 7v5l3 2"/>
               </svg>
@@ -523,6 +530,18 @@
           </div>
 
           <div id="finder-feedback" aria-live="polite"></div>
+
+          <div id="hospitals-toolbar" class="hospitals-toolbar">
+            <div class="hospitals-toolbar-left">
+              <h3 class="hospitals-toolbar-title">Available Hospitals</h3>
+              <span id="hospitals-count-summary" class="hospitals-count-summary">Checking nearby hospitals...</span>
+            </div>
+            <div class="hospitals-filter-tabs" role="tablist" aria-label="Filter available hospitals">
+              <button type="button" class="hospitals-filter-tab is-active" role="tab" aria-selected="true" data-hospital-filter="all">All Hospitals</button>
+              <button type="button" class="hospitals-filter-tab" role="tab" aria-selected="false" data-hospital-filter="eligible">Eligible Only</button>
+            </div>
+          </div>
+
           <div id="hospital-results" class="hospital-list"></div>
           <div id="emergency-tracking" aria-live="polite"></div>
         </div>

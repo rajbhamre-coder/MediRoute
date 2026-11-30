@@ -16,6 +16,7 @@
     sliderTimer: null,
     pollTimer: null,
     activeRequestId: null,
+    hospitalFilter: "all",
     lastHospitals: []
   };
 
@@ -445,6 +446,7 @@
 
   function renderHospitals(hospitals) {
     const container = document.getElementById("hospital-results");
+    const countEl = document.getElementById("hospitals-count-summary");
     if (!container) return;
 
     let list = Array.isArray(hospitals) ? hospitals.slice() : [];
@@ -456,13 +458,21 @@
     }
 
     if (list.length === 0) {
+      if (countEl) countEl.textContent = "0 hospitals found";
       container.innerHTML = renderFallback108Card();
       return;
     }
 
     const eligibleList = list.filter(function (h) { return Boolean(h.eligible); });
     const ineligibleList = list.filter(function (h) { return !h.eligible; });
-    const ordered = eligibleList.concat(ineligibleList);
+
+    if (countEl) {
+      countEl.textContent = list.length + " nearby · " + eligibleList.length + " eligible now";
+    }
+
+    const ordered = state.hospitalFilter === "eligible"
+      ? eligibleList
+      : eligibleList.concat(ineligibleList);
 
     let html = "";
     if (eligibleList.length === 0) {
@@ -1277,6 +1287,19 @@
         );
       });
     }
+
+    document.querySelectorAll("[data-hospital-filter]").forEach(function (tabBtn) {
+      tabBtn.addEventListener("click", function () {
+        const nextFilter = tabBtn.getAttribute("data-hospital-filter") === "eligible" ? "eligible" : "all";
+        state.hospitalFilter = nextFilter;
+        document.querySelectorAll("[data-hospital-filter]").forEach(function (btn) {
+          const active = btn.getAttribute("data-hospital-filter") === nextFilter;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        renderHospitals(state.lastHospitals);
+      });
+    });
 
     selectCondition("heart");
   }
