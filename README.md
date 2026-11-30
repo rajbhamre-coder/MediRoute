@@ -1,6 +1,15 @@
-# MediRoute
+# MediRoute 🚑
 
-Project repository for **MediRoute**, built for the AWS Cloud Hackathon.
+> **Live 24/7 Web Application**: [https://main.d275xuq1w01tkj.amplifyapp.com/](https://main.d275xuq1w01tkj.amplifyapp.com/)
+
+Official project repository for **MediRoute** — Live Emergency Hospital Routing System built for the AWS Cloud Hackathon.
+
+### 🌐 Live 24/7 Links
+* **Patient Emergency Portal & Auth**: [https://main.d275xuq1w01tkj.amplifyapp.com/](https://main.d275xuq1w01tkj.amplifyapp.com/)
+* **Hospital Staff Dashboard**: [https://main.d275xuq1w01tkj.amplifyapp.com/hospital.html](https://main.d275xuq1w01tkj.amplifyapp.com/hospital.html)
+* **Ambulance Fleet Desk**: [https://main.d275xuq1w01tkj.amplifyapp.com/ambulance.html](https://main.d275xuq1w01tkj.amplifyapp.com/ambulance.html)
+
+---
 
 ## Folder Structure
 
