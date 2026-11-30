@@ -1627,40 +1627,160 @@ select {
   color: var(--color-secondary);
 }
 
-.hospital-results-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.1rem;
-}
-
-@media (min-width: 820px) {
-  .hospital-results-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.hospital-card {
+.hospital-list {
   display: flex;
   flex-direction: column;
+  gap: 0.6rem;
+}
+
+.hospital-row {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  height: 100%;
-  padding: 1.35rem;
-  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
   border: 1.5px solid var(--color-border);
   background: var(--color-bg);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hospital-row:hover {
+  border-color: var(--color-primary);
+  background: #F8FBFF;
   box-shadow: var(--color-shadow-sm);
 }
 
-.hospital-card.is-recommended {
-  border-color: var(--color-primary);
-  box-shadow: var(--color-shadow-md);
+.hospital-row:focus-visible {
+  outline: 3px solid rgba(8, 102, 216, 0.35);
+  outline-offset: 2px;
 }
 
-.hospital-card.is-ineligible {
+.hospital-row.is-recommended {
+  border-color: var(--color-primary);
+  background: #F6FAFF;
+}
+
+.hospital-row.is-ineligible {
   background: var(--color-disabled-bg);
   border-style: dashed;
-  opacity: 0.9;
+  opacity: 0.92;
+}
+
+.hospital-row.is-ineligible:hover {
+  background: #EDF2F9;
+}
+
+.hospital-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.hospital-row-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.hospital-row-name {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 1.3;
+}
+
+.hospital-row-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.hospital-row-status.is-recommended {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.hospital-row-status.is-eligible {
+  background: var(--color-secondary-soft);
+  color: var(--color-secondary);
+}
+
+.hospital-row-status.is-ineligible {
+  background: var(--color-emergency-soft);
+  color: var(--color-emergency-dark);
+}
+
+.hospital-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hospital-row-meta strong {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.hospital-row-reason {
+  color: var(--color-emergency-dark);
+  font-weight: 600;
+}
+
+.hospital-row-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface-alt);
+  color: var(--color-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.hospital-row:hover .hospital-row-arrow-btn,
+.hospital-row-arrow-btn:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: translateX(2px);
+}
+
+.hospital-details-modal-card {
+  max-width: 560px;
+}
+
+.hosp-modal-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.hosp-modal-address {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.hosp-modal-meta-footer {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
 }
 
 .badge-row {
@@ -1701,38 +1821,12 @@ select {
   color: var(--color-emergency-dark);
 }
 
-.hospital-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem 0.9rem;
-  padding-block: 0.75rem;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  font-size: 0.92rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.hospital-meta-item strong {
-  display: block;
-  color: var(--color-heading);
-}
-
 .reason-list {
   margin: 0.25rem 0 0;
   padding-left: 1.15rem;
   color: var(--color-emergency-dark);
   font-weight: 600;
   font-size: 0.92rem;
-}
-
-.hospital-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.hospital-card-actions .btn {
-  flex: 1 1 160px;
 }
 
 .tracking-card {

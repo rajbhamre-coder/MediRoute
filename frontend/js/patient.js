@@ -474,57 +474,178 @@
       const isEligible = Boolean(h.eligible);
       if (isEligible) eligibleRank += 1;
       const isRecommended = isEligible && eligibleRank === 1;
-      const freshness = formatMinutesAgo(h.lastUpdated);
-      const cardClass = [
-        "hospital-card",
+      const rowClass = [
+        "hospital-row",
         isRecommended ? "is-recommended" : "",
         !isEligible ? "is-ineligible" : ""
       ].filter(Boolean).join(" ");
 
-      const reasonsHtml = !isEligible && Array.isArray(h.reasons) && h.reasons.length > 0
-        ? '<ul class="reason-list">' + h.reasons.map(function (r) {
-            return "<li>" + escapeHtml(r) + "</li>";
-          }).join("") + "</ul>"
-        : "";
+      const statusBadge = isRecommended
+        ? '<span class="hospital-row-status is-recommended">Recommended #1</span>'
+        : isEligible
+          ? '<span class="hospital-row-status is-eligible">Eligible</span>'
+          : '<span class="hospital-row-status is-ineligible">Not Eligible</span>';
+
+      const summaryTail = isEligible
+        ? '<span><strong>' + escapeHtml(h.bedsFree) + '</strong> beds free</span><span aria-hidden="true">&middot;</span><span>' + escapeHtml(h.doctorOnDuty) + '</span>'
+        : '<span class="hospital-row-reason">' + escapeHtml((Array.isArray(h.reasons) && h.reasons[0]) || "Unavailable for this condition") + '</span>';
 
       html +=
-        '<article class="' + cardClass + '">' +
-          '<div>' +
-            '<div class="badge-row">' +
-              (isRecommended ? '<span class="badge badge-primary">Recommended #1</span>' : "") +
-              (isEligible
-                ? '<span class="badge badge-ready">Eligible Now</span>'
-                : '<span class="badge badge-danger">Not Eligible</span>') +
-              (freshness.stale
-                ? '<span class="badge badge-warning">Stale (&gt;10 min): ' + escapeHtml(freshness.label) + "</span>"
-                : '<span class="badge badge-primary">' + escapeHtml(freshness.label) + "</span>") +
-            "</div>" +
-            '<h3>' + escapeHtml(h.name) + "</h3>" +
-            '<div class="hospital-meta">' +
-              '<div class="hospital-meta-item"><span>Distance</span><strong>' + escapeHtml(h.km) + " km</strong></div>" +
-              '<div class="hospital-meta-item"><span>Travel ETA</span><strong>' + escapeHtml(h.etaMin) + " min</strong></div>" +
-              '<div class="hospital-meta-item"><span>Matching Beds</span><strong>' + escapeHtml(h.bedsFree) + " free</strong></div>" +
-              '<div class="hospital-meta-item"><span>Doctor on Duty</span><strong>' + escapeHtml(h.doctorOnDuty) + "</strong></div>" +
-            "</div>" +
-            reasonsHtml +
-          "</div>" +
-          '<div class="hospital-card-actions">' +
-            '<a class="btn btn-secondary-outline" href="tel:' + escapeHtml(h.phone) + '">Call Hospital</a>' +
-            (isEligible
-              ? '<button type="button" class="btn btn-primary confirm-hospital-btn" data-hospital-id="' + escapeHtml(h.hospitalId) + '">Confirm &amp; Alert</button>'
-              : '<button type="button" class="btn btn-secondary-outline" disabled aria-disabled="true">Unavailable for Condition</button>') +
-          "</div>" +
-        "</article>";
+        '<div class="' + rowClass + '" role="button" tabindex="0" data-hospital-id="' + escapeHtml(h.hospitalId) + '" aria-label="View details for ' + escapeHtml(h.name) + '">' +
+          '<div class="hospital-row-main">' +
+            '<div class="hospital-row-title-line">' +
+              '<h3 class="hospital-row-name">' + escapeHtml(h.name) + '</h3>' +
+              statusBadge +
+            '</div>' +
+            '<div class="hospital-row-meta">' +
+              '<span><strong>' + escapeHtml(h.km) + ' km</strong></span>' +
+              '<span aria-hidden="true">&middot;</span>' +
+              '<span>~<strong>' + escapeHtml(h.etaMin) + ' min</strong> ETA</span>' +
+              '<span aria-hidden="true">&middot;</span>' +
+              summaryTail +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="hospital-row-arrow-btn" data-hospital-id="' + escapeHtml(h.hospitalId) + '" aria-label="Open details for ' + escapeHtml(h.name) + '">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M5 12h14M13 6l6 6-6 6"/>' +
+            '</svg>' +
+          '</button>' +
+        '</div>';
     });
 
     container.innerHTML = html;
 
-    container.querySelectorAll(".confirm-hospital-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const hospitalId = btn.getAttribute("data-hospital-id");
-        confirmAndAlertHospital(hospitalId, btn);
+    container.querySelectorAll(".hospital-row").forEach(function (row) {
+      const hospitalId = row.getAttribute("data-hospital-id");
+      row.addEventListener("click", function () {
+        openHospitalDetailsModal(hospitalId);
+      });
+      row.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openHospitalDetailsModal(hospitalId);
+        }
       });
     });
+  }
+
+  let currentModalHospitalId = null;
+
+  function closeHospitalDetailsModal() {
+    const modal = document.getElementById("modal-hospital-details");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    currentModalHospitalId = null;
+  }
+
+  function openHospitalDetailsModal(hospitalId) {
+    const modal = document.getElementById("modal-hospital-details");
+    if (!modal || !hospitalId) return;
+    const list = Array.isArray(state.lastHospitals) ? state.lastHospitals : [];
+    const h = list.find(function (item) { return item.hospitalId === hospitalId; });
+    if (!h) return;
+
+    currentModalHospitalId = h.hospitalId;
+    const eligibleList = list.filter(function (item) { return Boolean(item.eligible); });
+    const isEligible = Boolean(h.eligible);
+    const isRecommended = isEligible && eligibleList.length > 0 && eligibleList[0].hospitalId === h.hospitalId;
+    const freshness = formatMinutesAgo(h.lastUpdated);
+
+    const badgesEl = document.getElementById("hosp-modal-badges");
+    const nameEl = document.getElementById("hosp-modal-name");
+    const addrEl = document.getElementById("hosp-modal-address");
+    const kmEl = document.getElementById("hosp-modal-km");
+    const etaEl = document.getElementById("hosp-modal-eta");
+    const bedsEl = document.getElementById("hosp-modal-beds");
+    const docEl = document.getElementById("hosp-modal-doctor");
+    const reasonsBox = document.getElementById("hosp-modal-reasons-box");
+    const reasonsList = document.getElementById("hosp-modal-reasons-list");
+    const freshEl = document.getElementById("hosp-modal-freshness");
+    const callBtn = document.getElementById("hosp-modal-call-btn");
+    const confirmBtn = document.getElementById("hosp-modal-confirm-btn");
+
+    if (badgesEl) {
+      badgesEl.innerHTML =
+        (isRecommended ? '<span class="badge badge-primary">Recommended #1</span>' : "") +
+        (isEligible
+          ? '<span class="badge badge-ready">Eligible Now</span>'
+          : '<span class="badge badge-danger">Not Eligible</span>') +
+        (h.category ? '<span class="badge badge-primary">' + escapeHtml(h.category) + "</span>" : "");
+    }
+    if (nameEl) nameEl.textContent = h.name || "Hospital";
+    if (addrEl) addrEl.textContent = h.address || "";
+    if (kmEl) kmEl.textContent = (h.km != null ? h.km : "—") + " km";
+    if (etaEl) etaEl.textContent = (h.etaMin != null ? h.etaMin : "—") + " min";
+    if (bedsEl) bedsEl.textContent = (h.bedsFree != null ? h.bedsFree : 0) + " free";
+    if (docEl) docEl.textContent = h.doctorOnDuty || "On-duty specialist";
+
+    if (reasonsBox && reasonsList) {
+      if (!isEligible && Array.isArray(h.reasons) && h.reasons.length > 0) {
+        reasonsList.innerHTML = h.reasons.map(function (r) {
+          return "<li>" + escapeHtml(r) + "</li>";
+        }).join("");
+        reasonsBox.style.display = "block";
+      } else {
+        reasonsList.innerHTML = "";
+        reasonsBox.style.display = "none";
+      }
+    }
+
+    if (freshEl) {
+      freshEl.textContent = freshness.stale
+        ? "Capacity status: Stale (>10 min) — " + freshness.label
+        : "Capacity status: Live (" + freshness.label + ")";
+    }
+
+    if (callBtn) {
+      const phone = h.phone || "108";
+      callBtn.setAttribute("href", "tel:" + phone);
+      callBtn.textContent = "Call (" + phone + ")";
+    }
+
+    if (confirmBtn) {
+      if (isEligible) {
+        confirmBtn.disabled = false;
+        confirmBtn.removeAttribute("aria-disabled");
+        confirmBtn.className = "btn btn-primary";
+        confirmBtn.textContent = "Confirm & Alert Hospital";
+      } else {
+        confirmBtn.disabled = true;
+        confirmBtn.setAttribute("aria-disabled", "true");
+        confirmBtn.className = "btn btn-secondary-outline";
+        confirmBtn.textContent = "Unavailable for Condition";
+      }
+    }
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function initHospitalDetailsModal() {
+    const modal = document.getElementById("modal-hospital-details");
+    const closeBtn = document.getElementById("hosp-modal-close");
+    const confirmBtn = document.getElementById("hosp-modal-confirm-btn");
+
+    if (closeBtn) closeBtn.addEventListener("click", closeHospitalDetailsModal);
+    if (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeHospitalDetailsModal();
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+        closeHospitalDetailsModal();
+      }
+    });
+    if (confirmBtn) {
+      confirmBtn.addEventListener("click", function () {
+        const hid = currentModalHospitalId;
+        if (!hid) return;
+        closeHospitalDetailsModal();
+        confirmAndAlertHospital(hid, confirmBtn);
+      });
+    }
   }
 
   async function fetchAndRenderHospitals() {
@@ -1048,7 +1169,14 @@
     }
 
     const instantSelect = document.getElementById("instant-condition");
-    if (instantSelect) instantSelect.value = normalized;
+    if (instantSelect) {
+      const hasOption = Array.from(instantSelect.options).some(function (opt) {
+        return opt.value === normalized;
+      });
+      if (hasOption) {
+        instantSelect.value = normalized;
+      }
+    }
     fetchAndRenderHospitals();
   }
 
@@ -1160,6 +1288,7 @@
     initHowItWorksTabs();
     initScrollRevealAndCounters();
     initAcceptancePopupAndTab();
+    initHospitalDetailsModal();
     initFinder();
   });
 })();

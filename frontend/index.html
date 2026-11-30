@@ -11,14 +11,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10">
-  <script defer src="js/config.js?v=10"></script>
-  <script defer src="js/mock.js?v=10"></script>
-  <script defer src="js/api.js?v=10"></script>
-  <script defer src="js/aws-auth-bundle.js?v=10"></script>
-  <script defer src="js/demo-profile.js?v=10"></script>
-  <script defer src="js/auth-controller.js?v=10"></script>
-  <script defer src="js/patient.js?v=10"></script>
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <script defer src="js/config.js?v=11"></script>
+  <script defer src="js/mock.js?v=11"></script>
+  <script defer src="js/api.js?v=11"></script>
+  <script defer src="js/aws-auth-bundle.js?v=11"></script>
+  <script defer src="js/demo-profile.js?v=11"></script>
+  <script defer src="js/auth-controller.js?v=11"></script>
+  <script defer src="js/patient.js?v=11"></script>
 </head>
 <body>
   <a class="skip-link" href="#finder">Skip to Emergency Finder</a>
@@ -230,46 +230,14 @@
                 <div class="instant-field-inner">
                   <label for="instant-condition">Condition</label>
                   <select id="instant-condition" name="condition">
-                    <optgroup label="Most Common Emergencies">
-                      <option value="heart">Heart attack / chest pain</option>
-                      <option value="stroke">Stroke</option>
-                      <option value="trauma">Accident / road trauma</option>
-                      <option value="breathing">Breathing difficulty / asthma attack</option>
-                      <option value="bleeding">Severe bleeding</option>
-                      <option value="pregnancy">Pregnancy / delivery emergency</option>
-                      <option value="surgery">Surgery required</option>
-                      <option value="not_sure">Not sure (nearest general ER)</option>
-                    </optgroup>
-                    <optgroup label="Injury">
-                      <option value="fracture">Fracture</option>
-                      <option value="head_injury">Head injury</option>
-                      <option value="burns">Burns</option>
-                    </optgroup>
-                    <optgroup label="Poisoning &amp; Bites">
-                      <option value="poisoning">Poisoning / overdose</option>
-                      <option value="bite">Snake or animal bite</option>
-                    </optgroup>
-                    <optgroup label="Neurological">
-                      <option value="seizure">Seizure / epilepsy</option>
-                    </optgroup>
-                    <optgroup label="Allergy &amp; Airway">
-                      <option value="allergy">Severe allergic reaction / anaphylaxis</option>
-                      <option value="choking">Choking</option>
-                    </optgroup>
-                    <optgroup label="Medical">
-                      <option value="diabetic">Diabetic emergency (high or low sugar)</option>
-                      <option value="kidney">Kidney / dialysis emergency</option>
-                    </optgroup>
-                    <optgroup label="Children">
-                      <option value="pediatric">Newborn / pediatric emergency</option>
-                    </optgroup>
-                    <optgroup label="Mental Health">
-                      <option value="mental_health">Mental health crisis</option>
-                    </optgroup>
-                    <optgroup label="Eye / ENT">
-                      <option value="eye_injury">Eye injury</option>
-                      <option value="ent">ENT emergency</option>
-                    </optgroup>
+                    <option value="heart">Heart attack / chest pain</option>
+                    <option value="stroke">Stroke</option>
+                    <option value="trauma">Accident / road trauma</option>
+                    <option value="breathing">Breathing difficulty / asthma attack</option>
+                    <option value="bleeding">Severe bleeding</option>
+                    <option value="pregnancy">Pregnancy / delivery emergency</option>
+                    <option value="surgery">Surgery required</option>
+                    <option value="not_sure">Not sure (nearest general ER)</option>
                   </select>
                 </div>
               </div>
@@ -414,7 +382,7 @@
                   <circle cx="11" cy="11" r="7"/>
                   <path d="m20 20-3.5-3.5"/>
                 </svg>
-                <label for="condition-search-input" class="skip-link">Search emergency condition</label>
+                <label for="condition-search-input" class="sr-only">Search emergency condition</label>
                 <input
                   type="search"
                   id="condition-search-input"
@@ -555,7 +523,7 @@
           </div>
 
           <div id="finder-feedback" aria-live="polite"></div>
-          <div id="hospital-results" class="hospital-results-grid"></div>
+          <div id="hospital-results" class="hospital-list"></div>
           <div id="emergency-tracking" aria-live="polite"></div>
         </div>
       </div>
@@ -1431,6 +1399,55 @@
           <a id="accepted-call-hospital-btn" href="tel:108" class="btn btn-primary" style="flex: 1 1 170px;">Call Hospital ER</a>
           <button type="button" id="accepted-view-tracker-btn" class="btn btn-secondary-outline" style="flex: 1 1 170px;">View Live Tracker</button>
           <button type="button" id="accepted-close-btn" class="btn btn-secondary-outline">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Hospital Details & Confirmation Popup -->
+  <div id="modal-hospital-details" class="auth-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="hosp-modal-name">
+    <div class="auth-modal-card hospital-details-modal-card">
+      <div class="auth-modal-header">
+        <div class="auth-modal-title-wrap">
+          <div id="hosp-modal-badges" class="hosp-modal-status-row"></div>
+          <h2 id="hosp-modal-name" class="auth-modal-title">Hospital Name</h2>
+          <p id="hosp-modal-address" class="hosp-modal-address"></p>
+        </div>
+        <button type="button" id="hosp-modal-close" class="modal-close-btn" aria-label="Close hospital details">&times;</button>
+      </div>
+
+      <div class="summary-card-body">
+        <div class="summary-grid hosp-modal-metrics">
+          <div class="summary-field">
+            <span>Distance</span>
+            <strong id="hosp-modal-km">—</strong>
+          </div>
+          <div class="summary-field">
+            <span>Travel ETA</span>
+            <strong id="hosp-modal-eta">—</strong>
+          </div>
+          <div class="summary-field">
+            <span>Matching Beds</span>
+            <strong id="hosp-modal-beds">—</strong>
+          </div>
+          <div class="summary-field">
+            <span>Doctor on Duty</span>
+            <strong id="hosp-modal-doctor">—</strong>
+          </div>
+        </div>
+
+        <div id="hosp-modal-reasons-box" class="alert-banner alert-error" style="display:none; margin-bottom:0;" role="note">
+          <strong>Why this hospital is not eligible:</strong>
+          <ul id="hosp-modal-reasons-list" class="reason-list" style="margin-top:0.35rem;"></ul>
+        </div>
+
+        <div class="hosp-modal-meta-footer">
+          <span id="hosp-modal-freshness"></span>
+        </div>
+
+        <div class="med-form-actions" style="margin-top: 2px;">
+          <a id="hosp-modal-call-btn" href="tel:108" class="btn btn-secondary-outline" style="flex: 1 1 150px;">Call Hospital</a>
+          <button type="button" id="hosp-modal-confirm-btn" class="btn btn-primary" style="flex: 1.3 1 190px;">Confirm &amp; Alert Hospital</button>
         </div>
       </div>
     </div>
