@@ -203,7 +203,10 @@
     if (!window.MediRouteApi) return;
     try {
       const data = await window.MediRouteApi.getHospitalIncoming(state.selectedHospitalId);
-      renderIncoming(data && data.requests ? data.requests : []);
+      const list = Array.isArray(data)
+        ? data
+        : (data && Array.isArray(data.requests) ? data.requests : []);
+      renderIncoming(list);
     } catch (err) {
       showFeedback("error", (err && err.message) || "Failed to load incoming patients.");
     }

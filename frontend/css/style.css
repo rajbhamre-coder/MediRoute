@@ -2891,3 +2891,132 @@ select {
   line-height: 1.4;
 }
 
+/* ==========================================================================
+   Floating Emergency Request Status Tab & Accepted Popup Modal
+   ========================================================================== */
+.btn-sm {
+  min-height: 36px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.request-status-tab {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 960;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  max-width: min(440px, calc(100vw - 2rem));
+  padding: 0.85rem 1rem;
+  background: #FFFFFF;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--color-shadow-lg);
+}
+
+.request-status-tab.is-ready {
+  border-color: var(--color-secondary);
+  background: #F4FBF9;
+}
+
+.request-status-tab-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.request-status-tab-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.request-tab-id {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.request-tab-hospital {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.request-tab-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.request-status-tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.request-tab-dismiss {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  color: var(--color-text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.request-tab-dismiss:hover {
+  color: var(--color-emergency-dark);
+  border-color: var(--color-emergency);
+}
+
+.accepted-modal-card {
+  border-top: 4px solid var(--color-secondary);
+}
+
+.accepted-pill {
+  background: var(--color-secondary-soft);
+  color: var(--color-secondary);
+}
+
+.accepted-modal-banner {
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-secondary-soft);
+  border: 1px solid rgba(11, 122, 110, 0.28);
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+@media (max-width: 639px) {
+  .request-status-tab {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 4.5rem;
+    max-width: none;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .request-status-tab-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+

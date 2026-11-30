@@ -682,10 +682,12 @@ const server = http.createServer(async (req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const isCodeAsset = ext === ".html" || ext === ".css" || ext === ".js";
 
     res.writeHead(200, {
       "Content-Type": contentType,
-      "Access-Control-Allow-Origin": "*"
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": isCodeAsset ? "no-cache, no-store, must-revalidate" : "public, max-age=3600"
     });
 
     const stream = fs.createReadStream(filePath);

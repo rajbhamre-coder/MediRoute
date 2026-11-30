@@ -493,6 +493,7 @@
       const target = state.requests.find((r) => r.requestId === reqId);
       if (!target) throw new Error("Emergency request not found.");
       target.status = "READY";
+      target.ackAt = new Date().toISOString();
       saveState(state);
       return target;
     }

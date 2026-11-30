@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>MediRoute — Find. Reach. Heal. | Live Emergency Hospital Routing</title>
   <meta name="description" content="Find nearby hospitals that can treat your emergency right now, check live beds and duty specialists, and alert the hospital before arrival.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script defer src="js/config.js"></script>
-  <script defer src="js/mock.js"></script>
-  <script defer src="js/api.js"></script>
-  <script defer src="js/aws-auth-bundle.js?v=7"></script>
-  <script defer src="js/demo-profile.js"></script>
-  <script defer src="js/auth-controller.js?v=7"></script>
-  <script defer src="js/patient.js"></script>
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <script defer src="js/config.js?v=9"></script>
+  <script defer src="js/mock.js?v=9"></script>
+  <script defer src="js/api.js?v=9"></script>
+  <script defer src="js/aws-auth-bundle.js?v=9"></script>
+  <script defer src="js/demo-profile.js?v=9"></script>
+  <script defer src="js/auth-controller.js?v=9"></script>
+  <script defer src="js/patient.js?v=9"></script>
 </head>
 <body>
   <a class="skip-link" href="#finder">Skip to Emergency Finder</a>
@@ -1211,6 +1214,80 @@
         <button type="button" id="summary-confirm-dispatch-btn" class="btn btn-emergency btn-lg btn-block">
           Confirm &amp; Alert Hospital Now &rarr;
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Live Emergency Request Status Tab (Persists across navigation & pops when accepted) -->
+  <aside id="request-status-tab" class="request-status-tab" style="display:none;" role="status" aria-live="polite" aria-label="Active emergency request status">
+    <div class="request-status-tab-main">
+      <div class="request-status-tab-top">
+        <span id="request-tab-badge" class="badge badge-primary">Alert Sent</span>
+        <span id="request-tab-id" class="request-tab-id">REQ-0000</span>
+      </div>
+      <strong id="request-tab-hospital" class="request-tab-hospital">Selected Hospital</strong>
+      <p id="request-tab-sub" class="request-tab-sub">Waiting for hospital confirmation...</p>
+    </div>
+    <div class="request-status-tab-actions">
+      <button type="button" id="request-tab-open-btn" class="btn btn-primary btn-sm">View Details</button>
+      <button type="button" id="request-tab-dismiss-btn" class="request-tab-dismiss" aria-label="Dismiss request status tab">&times;</button>
+    </div>
+  </aside>
+
+  <!-- Modal 5: Hospital Accepted / Request Confirmed Popup -->
+  <div id="modal-hospital-accepted" class="auth-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="accepted-modal-title">
+    <div class="auth-modal-card accepted-modal-card">
+      <div class="auth-modal-header">
+        <div class="auth-modal-title-wrap">
+          <span id="accepted-status-pill" class="auth-logo-pill accepted-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            Hospital Accepted Request
+          </span>
+          <h2 id="accepted-modal-title" class="auth-modal-title">Hospital Is Ready For Your Arrival</h2>
+        </div>
+        <button type="button" id="accepted-modal-close" class="modal-close-btn" aria-label="Close hospital confirmation popup">&times;</button>
+      </div>
+
+      <div class="accepted-modal-banner">
+        The receiving emergency department has confirmed your pre-arrival alert and is preparing your bed and duty team.
+      </div>
+
+      <div class="summary-card-body">
+        <div class="summary-target-info">
+          <span>Confirmed Receiving Hospital</span>
+          <strong id="accepted-hospital-name" class="summary-hospital-highlight">Selected Hospital</strong>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-field">
+            <span>Request ID</span>
+            <strong id="accepted-request-id">REQ-0000</strong>
+          </div>
+          <div class="summary-field">
+            <span>Status</span>
+            <strong id="accepted-request-status" style="color: var(--color-secondary);">ACCEPTED / READY</strong>
+          </div>
+          <div class="summary-field">
+            <span>Confirmed At</span>
+            <strong id="accepted-confirmed-time">Just now</strong>
+          </div>
+          <div class="summary-field">
+            <span>Estimated Travel ETA</span>
+            <strong id="accepted-eta">—</strong>
+          </div>
+          <div class="summary-field" style="grid-column: 1 / -1;">
+            <span>Assigned Ambulance</span>
+            <strong id="accepted-ambulance">Checking dispatch status...</strong>
+          </div>
+        </div>
+
+        <div class="med-form-actions" style="margin-top: 4px;">
+          <a id="accepted-call-hospital-btn" href="tel:108" class="btn btn-primary" style="flex: 1 1 170px;">Call Hospital ER</a>
+          <button type="button" id="accepted-view-tracker-btn" class="btn btn-secondary-outline" style="flex: 1 1 170px;">View Live Tracker</button>
+          <button type="button" id="accepted-close-btn" class="btn btn-secondary-outline">Close</button>
+        </div>
       </div>
     </div>
   </div>

@@ -539,12 +539,172 @@
     }
   }
 
+  const ACTIVE_REQUEST_STORAGE_KEY = "mediroute_active_request_v1";
+
+  function loadStoredActiveRequest() {
+    try {
+      const raw = window.localStorage && window.localStorage.getItem(ACTIVE_REQUEST_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.requestId ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveStoredActiveRequest(data) {
+    try {
+      if (window.localStorage && data && data.requestId) {
+        window.localStorage.setItem(ACTIVE_REQUEST_STORAGE_KEY, JSON.stringify(data));
+      }
+    } catch (_) {}
+  }
+
+  function clearStoredActiveRequest() {
+    if (state.pollTimer) {
+      clearInterval(state.pollTimer);
+      state.pollTimer = null;
+    }
+    state.activeRequestId = null;
+    try {
+      if (window.localStorage) {
+        window.localStorage.removeItem(ACTIVE_REQUEST_STORAGE_KEY);
+      }
+    } catch (_) {}
+    const tab = document.getElementById("request-status-tab");
+    if (tab) tab.style.display = "none";
+    const box = document.getElementById("emergency-tracking");
+    if (box) box.innerHTML = "";
+  }
+
+  function formatConditionName(cond) {
+    if (cond === "heart") return "Heart attack / Cardiac";
+    if (cond === "trauma") return "Accident / Trauma";
+    if (cond === "neuro") return "Stroke / Neurological";
+    return "General medical";
+  }
+
+  function formatTimeLabel(isoStr) {
+    if (!isoStr) return "Just now";
+    try {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return "Just now";
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } catch (_) {
+      return "Just now";
+    }
+  }
+
+  function updateRequestStatusTab(requestId, statusData) {
+    const tab = document.getElementById("request-status-tab");
+    if (!tab || !requestId || !statusData) return;
+
+    const isReady = String(statusData.status || "").toUpperCase() === "READY";
+    const badgeEl = document.getElementById("request-tab-badge");
+    const idEl = document.getElementById("request-tab-id");
+    const hospEl = document.getElementById("request-tab-hospital");
+    const subEl = document.getElementById("request-tab-sub");
+    const openBtn = document.getElementById("request-tab-open-btn");
+
+    tab.style.display = "flex";
+    tab.classList.toggle("is-ready", isReady);
+
+    if (badgeEl) {
+      badgeEl.className = "badge " + (isReady ? "badge-ready" : "badge-primary");
+      badgeEl.textContent = isReady ? "Accepted & Ready" : "Alert Sent";
+    }
+    if (idEl) idEl.textContent = requestId;
+    if (hospEl) hospEl.textContent = statusData.hospitalName || "Selected Hospital";
+    if (subEl) {
+      subEl.textContent = isReady
+        ? "Hospital confirmed your request and is ready for admission."
+        : "Waiting for hospital staff to confirm...";
+    }
+    if (openBtn) {
+      openBtn.textContent = isReady ? "View Confirmation" : "View Status";
+    }
+  }
+
+  function closeHospitalAcceptedModal() {
+    const modal = document.getElementById("modal-hospital-accepted");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  function openHospitalAcceptedModal(requestId, statusData) {
+    const modal = document.getElementById("modal-hospital-accepted");
+    if (!modal || !statusData) return;
+
+    const isReady = String(statusData.status || "").toUpperCase() === "READY";
+    const pillEl = document.getElementById("accepted-status-pill");
+    const titleEl = document.getElementById("accepted-modal-title");
+    const bannerEl = modal.querySelector(".accepted-modal-banner");
+    const hospEl = document.getElementById("accepted-hospital-name");
+    const idEl = document.getElementById("accepted-request-id");
+    const statusEl = document.getElementById("accepted-request-status");
+    const timeEl = document.getElementById("accepted-confirmed-time");
+    const etaEl = document.getElementById("accepted-eta");
+    const ambEl = document.getElementById("accepted-ambulance");
+    const callBtn = document.getElementById("accepted-call-hospital-btn");
+
+    if (pillEl) {
+      pillEl.textContent = isReady ? "Hospital Accepted Request" : "Emergency Alert Sent";
+      pillEl.className = "auth-logo-pill " + (isReady ? "accepted-pill" : "");
+    }
+    if (titleEl) {
+      titleEl.textContent = isReady
+        ? "Hospital Is Ready For Your Arrival"
+        : "Waiting For Hospital Confirmation";
+    }
+    if (bannerEl) {
+      bannerEl.textContent = isReady
+        ? "The receiving emergency department has confirmed your pre-arrival alert and is preparing your bed and duty team."
+        : "Your emergency alert has been delivered to the hospital staff portal. This page updates automatically as soon as they tap Ready.";
+    }
+    if (hospEl) hospEl.textContent = statusData.hospitalName || "Selected Hospital";
+    if (idEl) idEl.textContent = requestId || "—";
+    if (statusEl) {
+      statusEl.textContent = isReady ? "ACCEPTED / READY" : "ALERTED (WAITING)";
+      statusEl.style.color = isReady ? "var(--color-secondary)" : "var(--color-primary)";
+    }
+    if (timeEl) {
+      timeEl.textContent = isReady
+        ? formatTimeLabel(statusData.ackAt || new Date().toISOString())
+        : "Pending";
+    }
+    if (etaEl) {
+      const etaVal = statusData.etaMin || statusData.hospitalEtaMin;
+      etaEl.textContent = etaVal ? etaVal + " min" : formatConditionName(statusData.condition);
+    }
+
+    const amb = statusData.ambulance || statusData.ambulanceInfo;
+    if (ambEl) {
+      ambEl.textContent = amb
+        ? amb.operator + " (ETA " + amb.etaMin + " min, " + amb.phone + ")"
+        : "No unit assigned in demo — call 108 / 112 if transport needed";
+    }
+
+    const stored = loadStoredActiveRequest();
+    const hospPhone = statusData.hospitalPhone || (stored && stored.hospitalPhone) || "108";
+    if (callBtn) {
+      callBtn.setAttribute("href", "tel:" + hospPhone);
+      callBtn.textContent = hospPhone === "108" ? "Call 108 Emergency" : "Call Hospital (" + hospPhone + ")";
+    }
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
   function renderTrackingStatus(requestId, statusData) {
     const box = document.getElementById("emergency-tracking");
+    const isReady = String(statusData.status || "").toUpperCase() === "READY";
+    const amb = statusData.ambulance || statusData.ambulanceInfo;
+
+    updateRequestStatusTab(requestId, statusData);
+
     if (!box) return;
 
-    const isReady = statusData.status === "READY";
-    const amb = statusData.ambulance;
     const ambHtml = amb
       ? '<p><strong>Assigned Ambulance:</strong> ' + escapeHtml(amb.operator) +
         ' — ETA <strong>' + escapeHtml(amb.etaMin) + ' min</strong> ' +
@@ -556,19 +716,75 @@
         '<div class="tracking-header">' +
           '<div>' +
             '<span class="badge ' + (isReady ? "badge-ready" : "badge-primary") + '">' +
-              (isReady ? "Hospital is ready" : "Alert Sent — Polling every 5s") +
+              (isReady ? "Accepted — Hospital is ready" : "Alert Sent — Polling every 2.5s") +
             "</span>" +
             '<h3 style="margin-top:0.5rem;">' + escapeHtml(statusData.hospitalName || "Selected Hospital") + "</h3>" +
           "</div>" +
-          '<strong>Request ' + escapeHtml(requestId) + "</strong>" +
+          '<div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">' +
+            '<strong>Request ' + escapeHtml(requestId) + "</strong>" +
+            (isReady ? '<button type="button" id="open-accepted-popup-btn" class="btn btn-primary btn-sm">View Acceptance Card</button>' : "") +
+            '<button type="button" id="clear-tracking-btn" class="btn btn-secondary-outline btn-sm">Dismiss</button>' +
+          "</div>" +
         "</div>" +
         ambHtml +
         '<p style="margin-bottom:0;">' +
           (isReady
-            ? "The emergency team has acknowledged your pre-arrival alert and is prepared for admission."
+            ? "The emergency team has accepted your pre-arrival alert and is prepared for admission."
             : "Waiting for hospital staff acknowledgement in the Hospital Portal...") +
         "</p>" +
       "</div>";
+
+    const popupBtn = document.getElementById("open-accepted-popup-btn");
+    if (popupBtn) {
+      popupBtn.addEventListener("click", function () {
+        const latestStored = loadStoredActiveRequest() || statusData;
+        openHospitalAcceptedModal(requestId, latestStored);
+      });
+    }
+
+    const clearBtn = document.getElementById("clear-tracking-btn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        clearStoredActiveRequest();
+      });
+    }
+  }
+
+  function handleLatestEmergencyState(requestId, latest) {
+    if (!requestId || !latest) return;
+    const prev = loadStoredActiveRequest() || {};
+    const merged = Object.assign({}, prev, latest, { requestId: requestId });
+    const isReady = String(merged.status || "").toUpperCase() === "READY";
+
+    if (isReady && !prev.ackPopupShown) {
+      merged.ackPopupShown = true;
+      saveStoredActiveRequest(merged);
+      renderTrackingStatus(requestId, merged);
+      openHospitalAcceptedModal(requestId, merged);
+    } else {
+      saveStoredActiveRequest(merged);
+      renderTrackingStatus(requestId, merged);
+    }
+
+    if (isReady && state.pollTimer) {
+      clearInterval(state.pollTimer);
+      state.pollTimer = null;
+    }
+  }
+
+  async function checkActiveRequestNow() {
+    if (!state.activeRequestId || !window.MediRouteApi) return;
+    try {
+      const latest = await window.MediRouteApi.getEmergency(state.activeRequestId);
+      handleLatestEmergencyState(state.activeRequestId, latest);
+    } catch (err) {
+      const msg = (err && err.message) ? err.message.toLowerCase() : "";
+      if (msg.includes("not found")) {
+        clearStoredActiveRequest();
+      } else {
+        renderFeedback("warning", (err && err.message) || "Status refresh delayed. Retrying...");
+      }
+    }
   }
 
   function startEmergencyPolling(requestId, initialStatus) {
@@ -577,23 +793,74 @@
       state.pollTimer = null;
     }
     state.activeRequestId = requestId;
-    renderTrackingStatus(requestId, initialStatus);
+    handleLatestEmergencyState(requestId, initialStatus);
 
-    if (initialStatus.status === "READY") return;
+    if (String(initialStatus.status || "").toUpperCase() === "READY") return;
 
-    state.pollTimer = setInterval(async function () {
-      if (!state.activeRequestId) return;
-      try {
-        const latest = await window.MediRouteApi.getEmergency(state.activeRequestId);
-        renderTrackingStatus(state.activeRequestId, latest);
-        if (latest && latest.status === "READY") {
-          clearInterval(state.pollTimer);
-          state.pollTimer = null;
-        }
-      } catch (err) {
-        renderFeedback("warning", (err && err.message) || "Status refresh delayed. Retrying...");
+    state.pollTimer = setInterval(checkActiveRequestNow, 2500);
+  }
+
+  function initAcceptancePopupAndTab() {
+    const closeBtn = document.getElementById("accepted-modal-close");
+    const closeFooterBtn = document.getElementById("accepted-close-btn");
+    const viewTrackerBtn = document.getElementById("accepted-view-tracker-btn");
+    const modal = document.getElementById("modal-hospital-accepted");
+    const tabOpenBtn = document.getElementById("request-tab-open-btn");
+    const tabDismissBtn = document.getElementById("request-tab-dismiss-btn");
+
+    if (closeBtn) closeBtn.addEventListener("click", closeHospitalAcceptedModal);
+    if (closeFooterBtn) closeFooterBtn.addEventListener("click", closeHospitalAcceptedModal);
+    if (viewTrackerBtn) {
+      viewTrackerBtn.addEventListener("click", function () {
+        closeHospitalAcceptedModal();
+        scrollToElement(document.getElementById("emergency-tracking"));
+      });
+    }
+    if (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeHospitalAcceptedModal();
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+        closeHospitalAcceptedModal();
       }
-    }, 5000);
+    });
+
+    if (tabOpenBtn) {
+      tabOpenBtn.addEventListener("click", function () {
+        const stored = loadStoredActiveRequest();
+        if (stored) {
+          openHospitalAcceptedModal(stored.requestId, stored);
+        }
+      });
+    }
+    if (tabDismissBtn) {
+      tabDismissBtn.addEventListener("click", function () {
+        clearStoredActiveRequest();
+      });
+    }
+
+    window.addEventListener("focus", checkActiveRequestNow);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) checkActiveRequestNow();
+    });
+    window.addEventListener("storage", function (e) {
+      if (!e || !e.key) return;
+      if (e.key === "mediroute_blueprint_pune_v2" || e.key === ACTIVE_REQUEST_STORAGE_KEY) {
+        checkActiveRequestNow();
+      }
+    });
+
+    const saved = loadStoredActiveRequest();
+    if (saved && saved.requestId) {
+      state.activeRequestId = saved.requestId;
+      renderTrackingStatus(saved.requestId, saved);
+      checkActiveRequestNow();
+      if (String(saved.status || "").toUpperCase() !== "READY") {
+        state.pollTimer = setInterval(checkActiveRequestNow, 2500);
+      }
+    }
   }
 
   async function confirmAndAlertHospital(hospitalId, buttonEl) {
@@ -616,10 +883,18 @@
         });
 
         const initialData = {
+          requestId: created.requestId,
           status: created.status || "ALERTED",
-          hospitalName: chosenHosp ? chosenHosp.name : hospitalId,
-          ambulance: created.ambulance || null
+          hospitalId: hospitalId,
+          hospitalName: created.hospitalName || (chosenHosp ? chosenHosp.name : hospitalId),
+          hospitalPhone: (chosenHosp && chosenHosp.phone) || "108",
+          condition: state.condition,
+          etaMin: created.etaMin || (chosenHosp && chosenHosp.etaMin) || null,
+          ambulance: created.ambulance || null,
+          createdAt: created.createdAt || new Date().toISOString(),
+          ackPopupShown: false
         };
+        saveStoredActiveRequest(initialData);
         startEmergencyPolling(created.requestId, initialData);
         scrollToElement(document.getElementById("emergency-tracking"));
       } catch (err) {
@@ -705,6 +980,7 @@
     initHeroSlider();
     initHowItWorksTabs();
     initScrollRevealAndCounters();
+    initAcceptancePopupAndTab();
     initFinder();
   });
 })();
