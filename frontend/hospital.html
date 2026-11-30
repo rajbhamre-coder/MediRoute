@@ -11,11 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=12">
-  <script defer src="js/config.js?v=12"></script>
-  <script defer src="js/mock.js?v=12"></script>
-  <script defer src="js/api.js?v=12"></script>
-  <script defer src="js/hospital.js?v=12"></script>
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <script defer src="js/config.js?v=14"></script>
+  <script defer src="js/mock.js?v=14"></script>
+  <script defer src="js/api.js?v=14"></script>
+  <script defer src="js/hospital.js?v=14"></script>
 </head>
 <body>
   <a class="skip-link" href="#hospital-main">Skip to Hospital Controls</a>
@@ -112,9 +112,14 @@
   <main id="hospital-main">
     <section class="portal-hero">
       <div class="container">
-        <span class="eyebrow">Hospital Staff Portal (Demo Readiness Console)</span>
-        <h1>Manage Live Beds, Duty Specialists &amp; Incoming Alerts</h1>
-        <p>Keep emergency ward counts current and mark incoming patient alerts as ready once the receiving team is prepared.</p>
+        <div class="hero-verified-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2 4 5.5v6.2c0 5.2 3.4 9.9 8 11.3 4.6-1.4 8-6.1 8-11.3V5.5L12 2Zm-1.2 13.4-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7Z"/>
+          </svg>
+          <span>Hospital Staff Portal &middot; Live Console</span>
+        </div>
+        <h1 class="section-display-title portal-title">Manage Live Beds, <span class="hero-title-accent">Duty Specialists</span> &amp; Incoming Alerts</h1>
+        <p class="section-lead">Keep emergency ward counts current and mark incoming patient alerts as <span class="hero-subtitle-accent">ready before arrival</span>.</p>
       </div>
     </section>
 
