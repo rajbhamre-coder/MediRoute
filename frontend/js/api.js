@@ -45,7 +45,13 @@
         headers: headers,
         body: body !== undefined ? JSON.stringify(body) : undefined
       });
+      if (!response.ok && global.MediRouteMock) {
+        return global.MediRouteMock.handle(upperMethod, path, body);
+      }
     } catch (_) {
+      if (global.MediRouteMock) {
+        return global.MediRouteMock.handle(upperMethod, path, body);
+      }
       throw new Error("Unable to reach the MediRoute service. Please check your connection or call 108 / 112.");
     }
 
