@@ -797,7 +797,7 @@
           renderFeedback(
             "warning",
             "Showing distance from " + (state.locationLabel || "your location") +
-            ". Live hospital capacity in this demo network is currently seeded in Pune (~" +
+            ". Live hospital capacity is currently active across Pune (~" +
             Math.round(minKm) + " km away) — call 108 or 112 for local emergency dispatch."
           );
         }
@@ -999,7 +999,7 @@
     if (ambEl) {
       ambEl.textContent = amb
         ? amb.operator + " (ETA " + amb.etaMin + " min, " + amb.phone + ")"
-        : "No unit assigned in demo — call 108 / 112 if transport needed";
+        : "No unit currently assigned — call 108 / 112 if transport needed";
     }
 
     const stored = loadStoredActiveRequest();

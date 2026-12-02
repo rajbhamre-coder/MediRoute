@@ -7,7 +7,7 @@
   const SEED_AMBULANCES = [
     {
       ambulanceId: "A01",
-      unitCode: "MR-DEMO-0001",
+      unitCode: "MR-UNIT-0001",
       operator: "H01 Sanjeevani ALS Unit (Critical Care)",
       phone: "+91 20 5550 0101",
       status: "AVAILABLE",
@@ -18,7 +18,7 @@
     },
     {
       ambulanceId: "A02",
-      unitCode: "MR-DEMO-0002",
+      unitCode: "MR-UNIT-0002",
       operator: "H02 Heartline BLS Van (Emergency)",
       phone: "+91 20 5550 0102",
       status: "AVAILABLE",
@@ -29,7 +29,7 @@
     },
     {
       ambulanceId: "A03",
-      unitCode: "MR-DEMO-0003",
+      unitCode: "MR-UNIT-0003",
       operator: "H03 Lifebridge ALS Unit (Trauma)",
       phone: "+91 20 5550 0103",
       status: "AVAILABLE",
@@ -40,7 +40,7 @@
     },
     {
       ambulanceId: "A04",
-      unitCode: "MR-DEMO-0004",
+      unitCode: "MR-UNIT-0004",
       operator: "H04 Greenfield Basic Emergency Van",
       phone: "+91 20 5550 0104",
       status: "AVAILABLE",
@@ -51,7 +51,7 @@
     },
     {
       ambulanceId: "A06",
-      unitCode: "MR-DEMO-0006",
+      unitCode: "MR-UNIT-0006",
       operator: "H06 Riverside Emergency BLS",
       phone: "+91 20 5550 0106",
       status: "AVAILABLE",
@@ -62,7 +62,7 @@
     },
     {
       ambulanceId: "A09",
-      unitCode: "MR-DEMO-0009",
+      unitCode: "MR-UNIT-0009",
       operator: "H09 Careway Critical Response ALS",
       phone: "+91 20 5550 0109",
       status: "AVAILABLE",
@@ -73,7 +73,7 @@
     },
     {
       ambulanceId: "A11",
-      unitCode: "MR-DEMO-0011",
+      unitCode: "MR-UNIT-0011",
       operator: "SafeWay Ambulance Services (Private ALS)",
       phone: "+91 98220 90011",
       status: "AVAILABLE",
@@ -84,7 +84,7 @@
     },
     {
       ambulanceId: "A12",
-      unitCode: "MR-DEMO-0012",
+      unitCode: "MR-UNIT-0012",
       operator: "CityCare Transport (Private Basic)",
       phone: "+91 98220 90012",
       status: "AVAILABLE",
@@ -95,7 +95,7 @@
     },
     {
       ambulanceId: "A17",
-      unitCode: "MR-DEMO-0017",
+      unitCode: "MR-UNIT-0017",
       operator: "H06 Riverside ALS Fleet",
       phone: "+91 20 5550 0106",
       status: "AVAILABLE",

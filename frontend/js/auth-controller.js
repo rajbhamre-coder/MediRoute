@@ -299,8 +299,8 @@
       banner.className = "demo-top-banner";
       banner.innerHTML = `
         <div class="container demo-banner-content">
-          <span>🧪 <strong>DEMO MODE ACTIVE</strong> — Sample medical profile loaded (Self-Reported). No AWS calls or login required.</span>
-          <button type="button" id="exit-demo-btn" class="btn btn-sm btn-outline-white">Exit Demo</button>
+          <span>🧪 <strong>SAMPLE PROFILE ACTIVE</strong> — Sample medical profile loaded (Self-Reported).</span>
+          <button type="button" id="exit-demo-btn" class="btn btn-sm btn-outline-white">Exit Sample</button>
         </div>
       `;
       document.body.prepend(banner);
@@ -481,7 +481,7 @@
         <div class="profile-user-info">
           <h3>${escapeHtml(profile.fullName || "User")}</h3>
           <span class="badge ${state.mode === "demo" ? "badge-primary" : "badge-ready"}">
-            ${state.mode === "demo" ? "DEMO DATA" : state.mode === "guest" ? "GUEST SESSION" : "VERIFIED USER"} • SELF-REPORTED
+            ${state.mode === "demo" ? "SAMPLE PROFILE" : state.mode === "guest" ? "GUEST SESSION" : "VERIFIED USER"} • SELF-REPORTED
           </span>
         </div>
         <div class="profile-blood-pill">

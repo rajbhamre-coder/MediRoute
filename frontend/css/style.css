@@ -816,10 +816,10 @@ select {
 .hero-section {
   position: relative;
   width: 100%;
-  min-height: min(680px, calc(100svh - 76px));
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   overflow: hidden;
   background: linear-gradient(180deg, #F7FAFF 0%, #EDF5FF 100%);
 }
@@ -842,7 +842,7 @@ select {
 
 @media (min-width: 960px) {
   .hero-section {
-    min-height: max(640px, min(720px, calc(100svh - 76px)));
+    min-height: 0;
   }
   .hero-bg-img {
     inset: 0;
@@ -857,8 +857,8 @@ select {
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.98) 0%,
-    rgba(248, 251, 255, 0.94) 40%,
-    rgba(241, 247, 255, 0.48) 54%,
+    rgba(248, 251, 255, 0.93) 40%,
+    rgba(241, 247, 255, 0.45) 55%,
     rgba(241, 247, 255, 0) 68%
   );
   z-index: 1;
@@ -894,14 +894,20 @@ select {
 
 .hero-ecg-connector {
   position: absolute;
-  left: 44%;
-  right: 40%;
-  top: 56%;
+  left: 53.5%;
+  right: 40.5%;
+  top: 75%;
   height: 54px;
   z-index: 2;
   pointer-events: none;
   display: none;
-  opacity: 0.7;
+  opacity: 0.45;
+}
+
+@media (min-width: 1180px) {
+  .hero-ecg-connector {
+    display: block;
+  }
 }
 
 .hero-grid {
@@ -917,17 +923,11 @@ select {
 
 @media (min-width: 960px) {
   .hero-grid {
-    grid-template-columns: minmax(0, min(640px, 56%)) 1fr;
-    grid-template-rows: auto auto;
-    align-items: start;
-    gap: 1.15rem;
-    padding-block: 2rem 1.25rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 680px) 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(350px, 0.95fr);
+    grid-template-rows: auto;
+    align-items: end;
+    gap: clamp(1.25rem, 2.4vw, 2.75rem);
+    padding-block: 1.5rem 0.85rem;
   }
 }
 
@@ -1092,7 +1092,7 @@ select {
   flex-direction: column;
   align-items: stretch;
   width: 100%;
-  max-width: 680px;
+  max-width: 520px;
   justify-self: start;
 }
 
@@ -1100,21 +1100,38 @@ select {
   .hero-left-col {
     grid-column: 1;
     grid-row: 1;
+    align-self: end;
+    justify-content: flex-end;
+  }
+  .hero-cta-row {
+    margin-bottom: 1.35rem;
+  }
+  .hero-features-grid {
+    margin-top: 0;
+    align-items: stretch;
+  }
+  .hero-feature-card {
+    min-height: 180px;
+    justify-content: center;
+    padding: 1.15rem 1rem;
   }
   .hero-widget-wrap {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: stretch;
-    align-self: start;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: end;
+    max-width: 475px;
+    margin-top: clamp(315px, 25.5vw, 375px);
   }
 }
 
 .glass-card {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
   border: 1px solid rgba(226, 234, 245, 0.95);
   border-radius: var(--radius-lg);
-  padding: 1.4rem 1.5rem 1.5rem;
-  box-shadow: 0 22px 54px rgba(16, 43, 80, 0.15);
+  padding: 0.95rem 1.25rem 1.05rem;
+  box-shadow: 0 22px 54px rgba(16, 43, 80, 0.16);
 }
 
 .glass-card-head {
@@ -1122,7 +1139,7 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1.05rem;
+  margin-bottom: 0.72rem;
 }
 
 .glass-card-title-group {
@@ -1151,7 +1168,7 @@ select {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
 }
 
 @media (min-width: 520px) {
@@ -1243,8 +1260,8 @@ select {
 .glass-card .btn-check-hospitals {
   width: 100%;
   border-radius: var(--radius-pill);
-  min-height: 48px;
-  font-size: 1rem;
+  min-height: 44px;
+  font-size: 0.98rem;
   background: linear-gradient(180deg, #0E74EC 0%, #0866D8 100%);
   box-shadow: 0 8px 20px rgba(8, 102, 216, 0.25);
 }
@@ -1258,7 +1275,7 @@ select {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-top: 0.5rem;
+  padding-top: 0.15rem;
 }
 
 .hero-wave-tagline {
@@ -1267,7 +1284,7 @@ select {
   justify-content: center;
   gap: 0.85rem;
   max-width: 680px;
-  margin: 0 auto 0.35rem;
+  margin: 0 auto 0.2rem;
   padding-inline: 1rem;
   color: var(--color-heading);
   font-size: 0.95rem;
@@ -1293,7 +1310,7 @@ select {
 .hero-wave-svg {
   display: block;
   width: 100%;
-  height: 54px;
+  height: 44px;
 }
 
 /* ==========================================================================
@@ -2138,6 +2155,7 @@ select {
   width: 100%;
   height: 220px;
   object-fit: cover;
+  object-position: 75% center;
   display: block;
 }
 
