@@ -176,7 +176,7 @@ select {
 }
 
 /* ==========================================================================
-   Preloader (index.html only, ~1.5s, tap to skip)
+   Preloader (index.html only, ~1.5s heartbeat reload animation, tap to skip)
    ========================================================================== */
 .preloader {
   position: fixed;
@@ -186,8 +186,8 @@ select {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  background: var(--color-bg);
+  gap: 0.85rem;
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EDF5FF 100%);
   color: var(--color-heading);
   cursor: pointer;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
@@ -197,6 +197,38 @@ select {
   transform: translateY(-100%);
   opacity: 0;
   pointer-events: none;
+}
+
+.preloader-heart-stage {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(8, 102, 216, 0.34);
+  animation: heartbeat-ring 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.preloader-pulse-ring.is-delayed {
+  animation-delay: 0.32s;
+}
+
+.preloader-heart-icon {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  color: var(--color-primary);
+  filter: drop-shadow(0 6px 16px rgba(8, 102, 216, 0.28));
+  animation: heartbeat-lubdub 0.9s ease-in-out infinite;
+  transform-origin: center;
 }
 
 .preloader-brand {
@@ -209,24 +241,65 @@ select {
 }
 
 .preloader-ecg {
-  width: 240px;
-  height: 58px;
+  width: min(300px, 78vw);
+  height: 62px;
+}
+
+.preloader-ecg-track {
+  fill: none;
+  stroke: rgba(8, 102, 216, 0.16);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .preloader-ecg-path {
   fill: none;
   stroke: var(--color-primary);
-  stroke-width: 3.5;
+  stroke-width: 3.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  animation: ecg-draw 1.25s ease forwards;
+  stroke-dasharray: 560;
+  stroke-dashoffset: 560;
+  filter: drop-shadow(0 0 8px rgba(8, 102, 216, 0.3));
+  animation: ecg-draw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .preloader-hint {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--color-text-muted);
+  margin: 0;
+}
+
+@keyframes heartbeat-lubdub {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.24);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  70%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heartbeat-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
 }
 
 @keyframes ecg-draw {

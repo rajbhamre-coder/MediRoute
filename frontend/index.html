@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=22">
   <script defer src="js/config.js?v=15"></script>
   <script defer src="js/mock.js?v=15"></script>
   <script defer src="js/api.js?v=15"></script>
@@ -21,6 +21,25 @@
   <script defer src="js/patient.js?v=15"></script>
 </head>
 <body>
+  <!-- HEARTBEAT RELOAD PRELOADER (~1.5s, tap or press key to skip) -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading MediRoute emergency routing">
+    <div class="preloader-heart-stage" aria-hidden="true">
+      <span class="preloader-pulse-ring"></span>
+      <span class="preloader-pulse-ring is-delayed"></span>
+      <svg class="preloader-heart-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </div>
+    <div class="preloader-brand">
+      <span class="brand-name">Medi<span class="brand-name-accent">Route</span></span>
+    </div>
+    <svg class="preloader-ecg" viewBox="0 0 320 64" fill="none" aria-hidden="true">
+      <path class="preloader-ecg-track" d="M4 36 H56 L70 36 L80 20 L92 52 L106 10 L120 46 L130 30 L142 36 H182 L196 36 L206 20 L218 52 L232 10 L246 46 L256 30 L268 36 H316"/>
+      <path class="preloader-ecg-path" d="M4 36 H56 L70 36 L80 20 L92 52 L106 10 L120 46 L130 30 L142 36 H182 L196 36 L206 20 L218 52 L232 10 L246 46 L256 30 L268 36 H316"/>
+    </svg>
+    <p class="preloader-hint">Because every second counts · Tap anywhere to skip</p>
+  </div>
+
   <a class="skip-link" href="#finder">Skip to Emergency Finder</a>
 
   <!-- STICKY HEADER -->
